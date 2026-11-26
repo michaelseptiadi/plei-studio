@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Official Plei Studio brand typefaces
+   --------------------------------------------------------------------------
+   The brand guideline specifies three typefaces:
+
+   1. Loisa's Handwriting — expressive headlines & handwritten accents
+      (the custom hand-lettering used in the Plei Studio logo)
+   2. AC Real Adult        — subheadings & editorial titles
+   3. Lekton               — body copy (already loaded from Google Fonts in
+                             src/app/fonts.ts, nothing to do)
+
+   Font files for (1) and (2) were not included with the project, so the site
+   currently uses the closest available fallbacks:
+     Loisa's Handwriting → Nanum Pen Script
+     AC Real Adult       → Shadows Into Light
+
+   HOW TO ADD THE REAL FONTS
+   1. Put the licensed web font files in /public/fonts/ using the file names
+      below (.woff2 preferred).
+   2. Uncomment the matching @font-face block(s).
+   That's it — the font stacks in globals.css already list these family names
+   first, so they take over automatically. You may want to fine-tune the
+   headline sizes afterwards, as every handwriting font has its own scale.
+   ========================================================================== */
+
+/*
+@font-face {
+  font-family: "Loisa's Handwriting";
+  src: url("/fonts/loisas-handwriting.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/*
+@font-face {
+  font-family: "AC Real Adult";
+  src: url("/fonts/ac-real-adult.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/

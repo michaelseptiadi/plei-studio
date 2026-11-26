@@ -1,0 +1,404 @@
+@import "tailwindcss";
+@import "./brand-fonts.css";
+
+/* ==========================================================================
+   Plei Studio — design tokens
+   Colors are the exact values from the Plei Studio Brand Guideline v1.0.
+   ========================================================================== */
+
+@theme {
+  /* Primary colors */
+  --color-ink: #000000;
+  --color-paper: #fdf9f3;
+  --color-turquoise: #4ecdc4;
+  --color-oat: #f1edea;
+
+  /* Support colors */
+  --color-sage: #cbddc1;
+  --color-blush: #e8cbcb;
+  --color-butter: #fff298;
+  --color-leaf: #448221;
+
+  /* Turquoise text tone used for labels in the guideline.
+     Decorative / large text only — it does not meet AA contrast for body copy. */
+  --color-teal: #3ea69f;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --shadow-print: 4px 4px 0 0 #000;
+  --shadow-print-lg: 7px 7px 0 0 #000;
+  --shadow-print-turquoise: 5px 5px 0 0 #4ecdc4;
+
+  --breakpoint-xs: 30rem;
+}
+
+/* Font stacks. The real brand typefaces are listed first: once their files are
+   added in src/styles/brand-fonts.css they take over automatically. Until then the
+   closest Google Fonts fallbacks (loaded in src/app/fonts.ts) are used. */
+@theme inline {
+  --font-display: "Loisa's Handwriting", var(--font-loisa-fallback), "Bradley Hand", cursive;
+  --font-heading: "AC Real Adult", var(--font-ac-real-adult-fallback), "Bradley Hand", cursive;
+  --font-body: var(--font-lekton), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+:root {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .28 0 0 0 0 .22 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --paper-crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .28 -.55 0 0 0 .5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10'%3E%3Cpath d='M1 6c7-6 13 4 20 0s13-6 20 0 12 4 18-1' fill='none' stroke='%234ecdc4' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10'%3E%3Cpath d='M1 6c7-6 13 4 20 0s13-6 20 0 12 4 18-1' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    background-image: var(--paper-grain), var(--paper-crumple);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-turquoise);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2.5px dashed var(--color-ink);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* ==========================================================================
+   Brand components
+   ========================================================================== */
+
+@layer components {
+  /* Page gutter + max width */
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* Small uppercase label — Lekton, like the guideline's "Primary Colors" captions */
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Hand-drawn squiggle underline for links & highlighted words */
+  .squiggle {
+    background-image: var(--squiggle);
+    background-repeat: repeat-x;
+    background-size: 1.5em 0.24em;
+    background-position: 0 96%;
+    padding-bottom: 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .squiggle-ink {
+    background-image: var(--squiggle-ink);
+    background-repeat: repeat-x;
+    background-size: 1.75em 0.32em;
+    background-position: 0 100%;
+    padding-bottom: 0.22em;
+  }
+
+  /* Hover underline that draws in from the left */
+  .link-draw {
+    background-image: var(--squiggle-ink);
+    background-repeat: repeat-x;
+    background-size: 1.6em 0.3em;
+    background-position: 0 100%;
+    padding-bottom: 0.25em;
+    clip-path: inset(0 0 0 0);
+    transition: background-size 0.3s var(--ease-soft);
+  }
+
+  /* Translucent washi tape strip */
+  .tape {
+    position: absolute;
+    z-index: 2;
+    width: 6.5rem;
+    height: 1.6rem;
+    background: color-mix(in oklab, var(--tape-color, var(--color-butter)) 82%, transparent);
+    clip-path: polygon(3% 0, 97% 4%, 100% 22%, 96% 45%, 100% 70%, 97% 100%, 2% 96%, 0 74%, 4% 50%, 0 24%);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  /* Polaroid / printed photo frame */
+  .polaroid {
+    background: #fff;
+    padding: 0.7rem 0.7rem 2.6rem;
+    border: 1.5px solid var(--color-ink);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 14px 30px -18px rgb(0 0 0 / 0.45);
+  }
+
+  /* Lined notebook paper */
+  .lined-paper {
+    background-color: #fff;
+    background-image:
+      linear-gradient(90deg, transparent 2.75rem, color-mix(in oklab, var(--color-blush) 100%, transparent) 2.75rem, color-mix(in oklab, var(--color-blush) 100%, transparent) calc(2.75rem + 1.5px), transparent calc(2.75rem + 1.5px)),
+      repeating-linear-gradient(180deg, transparent 0 calc(2rem - 1px), color-mix(in oklab, var(--color-turquoise) 45%, transparent) calc(2rem - 1px) 2rem);
+    background-position: 0 0, 0 1.1rem;
+  }
+
+  /* Picnic gingham — nostalgic tablecloth pattern */
+  .gingham {
+    --g: color-mix(in oklab, var(--gingham-color, var(--color-blush)) 55%, transparent);
+    background-color: #fffdf9;
+    background-image:
+      linear-gradient(90deg, var(--g) 50%, transparent 50%),
+      linear-gradient(0deg, var(--g) 50%, transparent 50%);
+    background-size: var(--gingham-size, 2.25rem) var(--gingham-size, 2.25rem);
+  }
+
+  /* Dotted grid paper */
+  .dot-grid {
+    background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 22%, transparent) 1px, transparent 1.2px);
+    background-size: 1.1rem 1.1rem;
+  }
+
+  /* Printed "card" — thin ink border with rounded corners like the guideline swatches */
+  .card-print {
+    border: 1.5px solid var(--color-ink);
+    border-radius: 0.75rem;
+  }
+
+  /* Rubber-stamp label (used to flag placeholder content) */
+  .stamp {
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1.5px dashed currentColor;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    line-height: 1.2;
+  }
+
+  /* Placeholder text that still needs real content */
+  .fillable {
+    border-bottom: 1.5px dashed var(--color-teal);
+    background: color-mix(in oklab, var(--color-turquoise) 12%, transparent);
+    padding-inline: 0.2em;
+    border-radius: 2px;
+  }
+
+  /* Wobbly hand-cut edges for color bands */
+  .edge-wobble-top {
+    -webkit-mask: linear-gradient(#000 0 0) 0 14px / 100% calc(100% - 14px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V9c20-6 40 4 60 0s40-8 60-2 40 6 60 0 40-7 60-1v10z'/%3E%3C/svg%3E") 0 0 / 240px 16px repeat-x;
+    mask: linear-gradient(#000 0 0) 0 14px / 100% calc(100% - 14px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V9c20-6 40 4 60 0s40-8 60-2 40 6 60 0 40-7 60-1v10z'/%3E%3C/svg%3E") 0 0 / 240px 16px repeat-x;
+  }
+  .edge-wobble-y {
+    -webkit-mask: linear-gradient(#000 0 0) 0 14px / 100% calc(100% - 28px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V9c20-6 40 4 60 0s40-8 60-2 40 6 60 0 40-7 60-1v10z'/%3E%3C/svg%3E") 0 0 / 240px 16px repeat-x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0v7c20 6 40-4 60 0s40 8 60 2 40-6 60 0 40 7 60 1V0z'/%3E%3C/svg%3E") 0 100% / 240px 16px repeat-x;
+    mask: linear-gradient(#000 0 0) 0 14px / 100% calc(100% - 28px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V9c20-6 40 4 60 0s40-8 60-2 40 6 60 0 40-7 60-1v10z'/%3E%3C/svg%3E") 0 0 / 240px 16px repeat-x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0v7c20 6 40-4 60 0s40 8 60 2 40-6 60 0 40 7 60 1V0z'/%3E%3C/svg%3E") 0 100% / 240px 16px repeat-x;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 100;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.75rem 1.1rem;
+    border-radius: 999px;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Motion — tactile, lightweight, and fully disabled for reduced motion
+   ========================================================================== */
+
+/* Hero entrance (CSS only, plays once on load) */
+@keyframes plei-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(var(--enter-rotate, 0deg));
+  }
+}
+@keyframes plei-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-26px) rotate(calc(var(--r, 0deg) - 6deg)) scale(1.04);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px) rotate(calc(var(--r, 0deg) + 1deg)) scale(1);
+  }
+}
+@keyframes plei-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes plei-wiggle {
+  0%,
+  100% {
+    transform: rotate(var(--r, 0deg));
+  }
+  30% {
+    transform: rotate(calc(var(--r, 0deg) - 4deg));
+  }
+  65% {
+    transform: rotate(calc(var(--r, 0deg) + 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: plei-enter 0.9s var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .drop {
+    animation: plei-drop 0.95s var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .draw-on-load path,
+  .draw-on-load circle,
+  .draw-on-load ellipse {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: plei-draw 1.1s var(--ease-soft) forwards;
+    animation-delay: var(--d, 300ms);
+  }
+  .wiggle-hover:hover {
+    animation: plei-wiggle 0.6s var(--ease-soft);
+  }
+}
+
+/* Scroll reveal: elements get [data-reveal]; RevealObserver adds [data-revealed].
+   Hidden state only applies once JS has marked the document ready, so content
+   is never hidden for visitors without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(28px) rotate(var(--reveal-rotate, 0deg));
+  }
+  html[data-reveal-ready] [data-reveal="fade"]:not([data-revealed]) {
+    transform: none;
+  }
+  html[data-reveal-ready] [data-reveal="pop"]:not([data-revealed]) {
+    transform: scale(0.92) rotate(calc(var(--r, 0deg) - 5deg));
+  }
+  [data-reveal] {
+    transition:
+      opacity 0.8s var(--ease-soft),
+      transform 0.9s var(--ease-soft);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-reveal][data-revealed] .reveal-draw path,
+  [data-reveal][data-revealed].reveal-draw path {
+    animation: plei-draw 1.2s var(--ease-soft) forwards;
+    animation-delay: calc(var(--d, 0ms) + 250ms);
+  }
+  html[data-reveal-ready] .reveal-draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Marquee band that moves only as you scroll (no constant motion). */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee-track {
+      animation: plei-marquee linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .marquee-track[data-direction="reverse"] {
+      animation-direction: reverse;
+    }
+  }
+}
+@keyframes plei-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-22%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Mobile menu (native <dialog>) */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-dialog[open] {
+    animation: plei-enter 0.45s var(--ease-soft) both;
+  }
+  .menu-dialog[open]::backdrop {
+    animation: plei-fade 0.3s ease both;
+  }
+}
+@keyframes plei-fade {
+  from {
+    opacity: 0;
+  }
+}
