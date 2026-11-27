@@ -1,6 +1,14 @@
-import { Lekton, Nanum_Pen_Script, Shadows_Into_Light } from "next/font/google";
+import { Lekton, Nanum_Pen_Script } from "next/font/google";
+// import localFont from "next/font/local";
 
-/** Lekton — official Plei Studio body typeface (Google Fonts). */
+/**
+ * Plei Studio uses two typefaces (Brand Guideline v1.0, "Fonts" page):
+ *   - AC Real Adult: titles & sub-headings (`font-display`, `font-heading`)
+ *   - Lekton: body copy & labels (`font-body`)
+ * The "PLEI STUDIO" hand-lettering only appears in the logo, which is an SVG.
+ */
+
+/** Lekton: body typeface, self-hosted from Google Fonts at build time. */
 export const lekton = Lekton({
   weight: ["400", "700"],
   style: ["normal", "italic"],
@@ -9,26 +17,36 @@ export const lekton = Lekton({
   display: "swap",
 });
 
-/**
- * FALLBACK for "Loisa's Handwriting" (the hand-lettering used in the logo).
- * Replace by adding the real font in src/styles/brand-fonts.css.
+/*
+ * AC Real Adult: heading typeface. It isn't on Google Fonts, so it is
+ * self-hosted from the licensed font file.
+ *
+ * TO SWITCH IT ON
+ *   1. Put the font file at src/app/fonts/ac-real-adult.woff2
+ *      (.otf or .ttf also work: change the path to match).
+ *   2. Uncomment the `localFont` import above and the block below.
+ *   3. Delete the Nanum Pen Script stand-in underneath it.
+ * Every heading on the site switches over; no other file needs to change.
  */
-export const loisaFallback = Nanum_Pen_Script({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-loisa-fallback",
-  display: "swap",
-});
+// export const acRealAdult = localFont({
+//   src: "./fonts/ac-real-adult.woff2",
+//   weight: "400",
+//   style: "normal",
+//   variable: "--font-ac-real-adult",
+//   display: "swap",
+//   fallback: ["Bradley Hand", "cursive"],
+// });
 
 /**
- * FALLBACK for "AC Real Adult" — the closest match to the guideline headings.
- * Replace by adding the real font in src/styles/brand-fonts.css.
+ * STAND-IN for AC Real Adult until its file is added (see above).
+ * Nanum Pen Script is the closest Google Font: a thin, narrow pen hand.
  */
-export const acRealAdultFallback = Shadows_Into_Light({
+export const acRealAdult = Nanum_Pen_Script({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-ac-real-adult-fallback",
+  variable: "--font-ac-real-adult",
   display: "swap",
+  fallback: ["Bradley Hand", "cursive"],
 });
 
-export const fontVariables = [lekton.variable, loisaFallback.variable, acRealAdultFallback.variable].join(" ");
+export const fontVariables = [lekton.variable, acRealAdult.variable].join(" ");

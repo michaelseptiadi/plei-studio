@@ -1,51 +1,48 @@
 @import "tailwindcss";
-@import "./brand-fonts.css";
 
 /* ==========================================================================
    Plei Studio — design tokens
-   Colors are the exact values from the Plei Studio Brand Guideline v1.0.
+   Colors are the exact values from the Plei Studio brand color palette.
+   Only these eight colors (plus transparency) are used across the site.
    ========================================================================== */
 
 @theme {
   /* Primary colors */
   --color-ink: #000000;
-  --color-paper: #fdf9f3;
-  --color-turquoise: #4ecdc4;
-  --color-oat: #f1edea;
+  --color-paper: #fcf9f4;
+  --color-turquoise: #73cac3;
+  --color-oat: #f0edea;
 
   /* Support colors */
-  --color-sage: #cbddc1;
-  --color-blush: #e8cbcb;
-  --color-butter: #fff298;
-  --color-leaf: #448221;
-
-  /* Turquoise text tone used for labels in the guideline.
-     Decorative / large text only — it does not meet AA contrast for body copy. */
-  --color-teal: #3ea69f;
+  --color-sage: #cedcc3;
+  --color-blush: #e3cccc;
+  --color-butter: #fdf2a3;
+  --color-leaf: #538031;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --shadow-print: 4px 4px 0 0 #000;
   --shadow-print-lg: 7px 7px 0 0 #000;
-  --shadow-print-turquoise: 5px 5px 0 0 #4ecdc4;
+  --shadow-print-turquoise: 5px 5px 0 0 #73cac3;
 
   --breakpoint-xs: 30rem;
 }
 
-/* Font stacks. The real brand typefaces are listed first: once their files are
-   added in src/styles/brand-fonts.css they take over automatically. Until then the
-   closest Google Fonts fallbacks (loaded in src/app/fonts.ts) are used. */
+/* Font stacks: two brand typefaces, both loaded in src/app/fonts.ts.
+   AC Real Adult covers both heading roles: `font-display` for big expressive
+   titles and handwritten notes, `font-heading` for section titles & sub-headings.
+   Lekton is the body face. */
 @theme inline {
-  --font-display: "Loisa's Handwriting", var(--font-loisa-fallback), "Bradley Hand", cursive;
-  --font-heading: "AC Real Adult", var(--font-ac-real-adult-fallback), "Bradley Hand", cursive;
+  --font-display: var(--font-ac-real-adult), "Bradley Hand", cursive;
+  --font-heading: var(--font-ac-real-adult), "Bradley Hand", cursive;
   --font-body: var(--font-lekton), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 :root {
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .28 0 0 0 0 .22 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --paper-crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .28 -.55 0 0 0 .5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
-  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10'%3E%3Cpath d='M1 6c7-6 13 4 20 0s13-6 20 0 12 4 18-1' fill='none' stroke='%234ecdc4' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10'%3E%3Cpath d='M1 6c7-6 13 4 20 0s13-6 20 0 12 4 18-1' fill='none' stroke='%2373cac3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
   --squiggle-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10'%3E%3Cpath d='M1 6c7-6 13 4 20 0s13-6 20 0 12 4 18-1' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
@@ -169,7 +166,7 @@
 
   /* Polaroid / printed photo frame */
   .polaroid {
-    background: #fff;
+    background: var(--color-paper);
     padding: 0.7rem 0.7rem 2.6rem;
     border: 1.5px solid var(--color-ink);
     box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 14px 30px -18px rgb(0 0 0 / 0.45);
@@ -177,17 +174,17 @@
 
   /* Lined notebook paper */
   .lined-paper {
-    background-color: #fff;
+    background-color: var(--color-paper);
     background-image:
       linear-gradient(90deg, transparent 2.75rem, color-mix(in oklab, var(--color-blush) 100%, transparent) 2.75rem, color-mix(in oklab, var(--color-blush) 100%, transparent) calc(2.75rem + 1.5px), transparent calc(2.75rem + 1.5px)),
-      repeating-linear-gradient(180deg, transparent 0 calc(2rem - 1px), color-mix(in oklab, var(--color-turquoise) 45%, transparent) calc(2rem - 1px) 2rem);
+      repeating-linear-gradient(180deg, transparent 0 calc(2rem - 1px), color-mix(in oklab, var(--color-turquoise) 60%, transparent) calc(2rem - 1px) 2rem);
     background-position: 0 0, 0 1.1rem;
   }
 
   /* Picnic gingham — nostalgic tablecloth pattern */
   .gingham {
     --g: color-mix(in oklab, var(--gingham-color, var(--color-blush)) 55%, transparent);
-    background-color: #fffdf9;
+    background-color: var(--color-paper);
     background-image:
       linear-gradient(90deg, var(--g) 50%, transparent 50%),
       linear-gradient(0deg, var(--g) 50%, transparent 50%);
@@ -221,8 +218,8 @@
 
   /* Placeholder text that still needs real content */
   .fillable {
-    border-bottom: 1.5px dashed var(--color-teal);
-    background: color-mix(in oklab, var(--color-turquoise) 12%, transparent);
+    border-bottom: 1.5px dashed var(--color-ink);
+    background: color-mix(in oklab, var(--color-turquoise) 22%, transparent);
     padding-inline: 0.2em;
     border-radius: 2px;
   }

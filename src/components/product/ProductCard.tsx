@@ -70,7 +70,7 @@ export function ProductCard({
           <div className="flex shrink-0 flex-col items-end gap-1.5 pt-1">
             <span className="eyebrow rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-[0.66rem]">{product.type}</span>
             {product.isPlaceholder && (
-              <span className="stamp border-teal" title="Name & details to be confirmed — edit src/data/products.ts">
+              <span className="stamp border-turquoise" title="Name & details to be confirmed — edit src/data/products.ts">
                 details tbc
               </span>
             )}

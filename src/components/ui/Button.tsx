@@ -55,7 +55,7 @@ export function ButtonLink({ href, children, variant = "primary", arrow = true, 
         <span className={cn(cls, "cursor-not-allowed opacity-60 hover:translate-0 hover:shadow-none")} aria-disabled="true">
           {children}
         </span>
-        <span className="stamp border-teal text-ink">{placeholderNote ?? "link to be added"}</span>
+        <span className="stamp border-turquoise text-ink">{placeholderNote ?? "link to be added"}</span>
       </span>
     );
   }

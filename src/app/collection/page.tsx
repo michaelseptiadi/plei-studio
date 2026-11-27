@@ -95,7 +95,7 @@ export default function CollectionPage() {
             <SectionHeading id="pieces-title" eyebrow="pick a favourite" title="Meet the pieces" size="md" />
             {placeholderCount > 0 && (
               <p className="flex items-center gap-2.5 text-sm" data-reveal suppressHydrationWarning>
-                <span className="stamp border-teal">details tbc</span>
+                <span className="stamp border-turquoise">details tbc</span>
                 names & specs coming soon
               </p>
             )}

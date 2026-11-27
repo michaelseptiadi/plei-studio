@@ -68,32 +68,33 @@ src/
   lib/                 brand colors, types, helpers
   styles/
     globals.css        design tokens + brand components + motion
-    brand-fonts.css    where the official brand fonts plug in      ← edit me
 public/brand/          logo SVGs (horizontal + stacked)
 ```
 
 ## Brand system
 
-All values come from the **Plei Studio Brand Guideline v1.0** (`Plei Studio.pdf`).
+Colors come from the **Plei Studio brand color palette**. Fonts and the logo come from the **Brand Guideline v1.0** (`Plei Studio.pdf`). Only these eight colors, plus transparency, are used across the site.
 
 **Colors** (Tailwind names in brackets):
 
 | Primary | | Support | |
 | --- | --- | --- | --- |
-| `#000000` | ink (`ink`) | `#CBDDC1` | sage (`sage`) |
-| `#FDF9F3` | paper (`paper`) | `#E8CBCB` | blush (`blush`) |
-| `#4ECDC4` | turquoise (`turquoise`) | `#FFF298` | butter (`butter`) |
-| `#F1EDEA` | oat (`oat`) | `#448221` | leaf (`leaf`) |
+| `#000000` | ink (`ink`) | `#CEDCC3` | sage (`sage`) |
+| `#FCF9F4` | paper (`paper`) | `#E3CCCC` | blush (`blush`) |
+| `#73CAC3` | turquoise (`turquoise`) | `#FDF2A3` | butter (`butter`) |
+| `#F0EDEA` | oat (`oat`) | `#538031` | leaf (`leaf`) |
 
-`#3EA69F` (`teal`) is the turquoise text tone used for labels in the guideline. It's for decoration and large text only, because it doesn't meet contrast requirements for body copy.
+To change a color, edit the `@theme` block in `src/styles/globals.css`. Every component reads from there.
 
 **Typography:**
 
 | Role | Brand font | Used for | Status |
 | --- | --- | --- | --- |
-| `font-display` | Loisa's Handwriting | expressive headlines, handwritten notes | ⚠️ fallback: *Nanum Pen Script* |
-| `font-heading` | AC Real Adult | section titles & sub-headings | ⚠️ fallback: *Shadows Into Light* |
+| `font-display` | AC Real Adult | big page titles, handwritten notes | ⚠️ stand-in: *Nanum Pen Script* |
+| `font-heading` | AC Real Adult | section titles & sub-headings | ⚠️ stand-in: *Nanum Pen Script* |
 | `font-body` | Lekton | body copy, labels | ✅ loaded from Google Fonts |
+
+Both fonts load in `src/app/fonts.ts`. The "PLEI STUDIO" hand-lettering (Loisa's Handwriting) only appears in the logo, which is an SVG, so it needs no font file.
 
 **Logo:** vectorised from the guideline artwork (`src/components/brand/logo-paths.ts`, `public/brand/*.svg`). `<Logo boxed />` gives the turquoise lock-up and `<Logo variant="stacked" />` the stacked version.
 
@@ -103,12 +104,12 @@ All values come from the **Plei Studio Brand Guideline v1.0** (`Plei Studio.pdf`
 
 Everything that wasn't provided is a **clearly marked placeholder**. Nothing was invented as fact: no product names, specs, contact details, social URLs or founder story. In the UI, placeholders appear as dashed "fillable" text and *details tbc* stamps.
 
-### 1. Brand fonts
-The licensed files for **Loisa's Handwriting** and **AC Real Adult** weren't supplied.
-1. Add the web font files to `public/fonts/` as `loisas-handwriting.woff2` and `ac-real-adult.woff2`.
-2. Uncomment the two `@font-face` blocks in `src/styles/brand-fonts.css`.
+### 1. Brand font: AC Real Adult
+AC Real Adult isn't on Google Fonts, so it's self-hosted from a licensed font file, which hasn't been supplied yet.
+1. Put the file at `src/app/fonts/ac-real-adult.woff2` (`.otf` or `.ttf` also work; change the path to match).
+2. In `src/app/fonts.ts`, uncomment the `localFont` import and the `acRealAdult` block, then delete the Nanum Pen Script stand-in.
 
-The font stacks already list these names first, so they take over automatically. Headline sizes may need a small adjustment afterwards.
+Every heading switches over automatically. Headline sizes may need a small adjustment afterwards.
 
 ### 2. Products: `src/data/products.ts`
 The six pieces in the photos: four spoons (`Spoon No. 01`, `02`, `05`, `06`), `Fork No. 03` and `Knife No. 04`. Their names are neutral catalogue numbers. For each piece:

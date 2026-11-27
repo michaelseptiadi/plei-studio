@@ -92,7 +92,7 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
               No. {product.index} · {product.type}
             </span>
             {product.isPlaceholder && (
-              <span className="stamp border-teal" title="Name & details to be confirmed — edit src/data/products.ts">
+              <span className="stamp border-turquoise" title="Name & details to be confirmed — edit src/data/products.ts">
                 details tbc
               </span>
             )}

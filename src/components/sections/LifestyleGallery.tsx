@@ -47,7 +47,7 @@ export function LifestyleGallery() {
                   <Photo image={m.image} sizes={l.sizes} className={cn("card-print h-full", l.aspect)} />
                 </div>
                 <figcaption className="mt-3 flex items-center gap-2 pl-1 font-display text-[1.7rem] leading-none sm:text-[2rem]">
-                  <Doodle name="arrow" className="h-5 w-9 -scale-y-100 rotate-[200deg] text-teal" strokeWidth={4} />
+                  <Doodle name="arrow" className="h-5 w-9 -scale-y-100 rotate-[200deg] text-turquoise" strokeWidth={4} />
                   {m.caption}
                 </figcaption>
               </figure>

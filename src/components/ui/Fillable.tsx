@@ -28,11 +28,11 @@ export function PlaceholderCopy({ children, label = "placeholder", className }: 
   return (
     <div
       className={cn(
-        "relative rounded-lg border-[1.5px] border-dashed border-teal bg-turquoise/10 px-5 pb-4 pt-6 text-[0.98rem]",
+        "relative rounded-lg border-[1.5px] border-dashed border-turquoise bg-turquoise/10 px-5 pb-4 pt-6 text-[0.98rem]",
         className,
       )}
     >
-      <span className="stamp absolute -top-3 left-4 border-teal bg-paper text-ink">{label}</span>
+      <span className="stamp absolute -top-3 left-4 border-turquoise bg-paper text-ink">{label}</span>
       {children}
     </div>
   );
