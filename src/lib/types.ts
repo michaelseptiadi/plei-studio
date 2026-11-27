@@ -1,48 +1,20 @@
+import type { StaticImageData } from "next/image";
+
 /** Brand palette keys — values live in src/lib/brand.ts and globals.css. */
 export type BrandColor = "ink" | "paper" | "turquoise" | "oat" | "sage" | "blush" | "butter" | "leaf";
 
-export type UtensilType = "spoon" | "fork" | "teaspoon";
-
-/** Describes one illustrated utensil used in placeholder artwork. */
-export type UtensilArt = {
-  type: UtensilType;
-  /** Bead colors, used in a seeded pattern down the handle. */
-  beads: BrandColor[];
-  seed: number;
-};
-
-export type SceneKind =
-  | "product" // a single piece on a colored backdrop (product shot)
-  | "closeup" // macro of the beaded handle
-  | "mug" // pieces standing in a mug
-  | "plate" // dessert plate with fork, top-down
-  | "flatlay" // the collection lined up
-  | "table" // a little gathering, top-down
-  | "gift" // wrapped present with a spoon tucked in
-  | "beads" // bead tray / kit shot
-  | "workshop"; // making-of table
-
-/**
- * Placeholder art direction. While a real photo is missing, the site renders an
- * on-brand illustration from this spec. `note` documents the intended photo.
- */
-export type ArtSpec = {
-  scene: SceneKind;
-  bg?: BrandColor;
-  utensils?: UtensilArt[];
-  seed?: number;
-  /** Shot direction for the photographer — the real photo should match this. */
-  note?: string;
-};
-
 export type ImageAsset = {
   /**
-   * Path to the real photo in /public (e.g. "/images/products/spoon-no-01/main.jpg").
-   * Leave undefined to show the illustrated placeholder described by `art`.
+   * The photo: a static import from src/assets/photos (preferred — gives the
+   * size and a blur-up placeholder automatically) or a path inside /public.
+   * If missing, a neutral "photo to come" frame is shown.
    */
-  src?: string;
+  src?: StaticImageData | string;
   alt: string;
-  art: ArtSpec;
+  /** Short label for galleries, e.g. "Close-up of the handle". */
+  label?: string;
+  /** CSS object-position focal point when the frame crops the photo, e.g. "50% 30%". */
+  focus?: string;
 };
 
 export type ProductDetails = {
@@ -75,7 +47,7 @@ export type Product = {
   /** "If this piece were a person…" — `null` until written. */
   personality: string | null;
   details: ProductDetails;
-  /** [0] main, [1] close-up, [2+] lifestyle. */
+  /** [0] main, [1] close-up, [2+] the piece in use / styled. */
   images: ImageAsset[];
 };
 

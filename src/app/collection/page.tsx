@@ -12,7 +12,7 @@ import { products } from "@/data/products";
 export const metadata: Metadata = {
   title: "The Collection",
   description:
-    "Meet the Plei Studio cutlery collection — playful, nostalgic spoons, forks and teaspoons for everyday tables and little moments.",
+    "Meet the Plei Studio cutlery collection — playful, nostalgic beaded spoons, forks and knives for everyday tables and little moments.",
   alternates: { canonical: "/collection" },
   openGraph: { title: "The Collection · Plei Studio", url: "/collection" },
 };
@@ -30,40 +30,52 @@ export default function CollectionPage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section aria-labelledby="collection-title" className="pb-10 pt-12 lg:pt-16">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+      <section aria-labelledby="collection-title" className="pb-16 pt-12 lg:pb-20 lg:pt-16">
+        <div className="shell grid items-center gap-x-12 gap-y-16 lg:grid-cols-12">
+          <div className="lg:col-span-6">
             <p className="eyebrow enter" style={d(0)}>
               the collection · {products.length} pieces
             </p>
-            <h1 id="collection-title" className="enter mt-5 font-display text-[5.2rem] leading-[0.78] sm:text-[7.5rem] lg:text-[9.5rem]" style={d(90)}>
-              The <span className="relative inline-block">Collection</span>
+            <h1 id="collection-title" className="enter mt-5 font-display text-[5.2rem] leading-[0.78] sm:text-[7.5rem] lg:text-[8.4rem]" style={d(90)}>
+              The Collection
             </h1>
-          </div>
-          <div className="enter lg:col-span-5 lg:pb-5" style={d(200)}>
-            <p className="text-lg leading-relaxed">
-              A curated little family of spoons, forks and teaspoons — each with its own colors, its own mood and its own
+            <p className="enter mt-8 max-w-md text-lg leading-relaxed" style={d(200)}>
+              A little family of spoons, a fork and a knife — each with its own beads, its own colors and its own
               favourite meal. Think of them less as a set and more as a group of friends.
             </p>
+            <ul className="enter mt-8 flex flex-wrap gap-2.5" style={d(280)} aria-label="In the collection">
+              {[`${products.filter((p) => p.type === "Spoon").length} spoons`, "1 fork", "1 knife"].map((t) => (
+                <li key={t} className="eyebrow rounded-full border-[1.5px] border-ink bg-paper px-3 py-1 text-[0.7rem]">
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
 
-        <div className="shell mt-14">
-          <div className="enter relative" style={d(300)}>
-            <Photo
-              image={heroImages.collection}
-              wide
-              className="card-print aspect-[4/3] shadow-[var(--shadow-print-lg)] sm:aspect-[16/9] lg:aspect-[16/8]"
-              sizes="(min-width: 1344px) 1248px, 100vw"
-              priority
-              tagPosition="top-right"
-            />
-            <div className="absolute -top-5 left-4 sm:left-8">
-              <TagSticker color="butter" rotate={-5}>
-                meet the gang
-              </TagSticker>
+          <div className="relative mx-auto aspect-[10/11] w-full max-w-[34rem] lg:col-span-6 lg:max-w-none">
+            <div
+              className="drop absolute right-[1%] top-[1%] w-[68%]"
+              style={{ ...d(200), "--r": "2deg", transform: "rotate(var(--r))" } as React.CSSProperties}
+            >
+              <Photo
+                image={heroImages.collection}
+                className="card-print aspect-[4/5] shadow-[var(--shadow-print-lg)]"
+                sizes="(min-width: 1024px) 32vw, 68vw"
+                priority
+              />
+              <div className="absolute -left-6 -top-5">
+                <TagSticker color="butter" rotate={-6}>
+                  meet the gang
+                </TagSticker>
+              </div>
             </div>
-            <div className="absolute -bottom-10 right-3 w-28 sm:-bottom-12 sm:right-10 sm:w-36">
+            <div
+              className="drop absolute bottom-[1%] left-[1%] w-[42%]"
+              style={{ ...d(420), "--r": "-6deg", transform: "rotate(var(--r))" } as React.CSSProperties}
+            >
+              <Polaroid image={heroImages.collectionDetail} caption="pick a favourite" tape="turquoise" aspect="aspect-square" sizes="(min-width: 1024px) 20vw, 42vw" />
+            </div>
+            <div className="enter absolute bottom-[4%] right-[2%] w-24 sm:w-32" style={d(700)}>
               <CircleSticker
                 id="collection-sticker"
                 text="playful ✿ nostalgic ✿ expressive ✿ "
@@ -83,8 +95,8 @@ export default function CollectionPage() {
             <SectionHeading id="pieces-title" eyebrow="pick a favourite" title="Meet the pieces" size="md" />
             {placeholderCount > 0 && (
               <p className="flex items-center gap-2.5 text-sm" data-reveal suppressHydrationWarning>
-                <span className="stamp border-teal">sample collection</span>
-                real names & details coming soon
+                <span className="stamp border-teal">details tbc</span>
+                names & specs coming soon
               </p>
             )}
           </div>
@@ -103,7 +115,7 @@ export default function CollectionPage() {
       <section aria-labelledby="collection-story-title" className="edge-wobble-y bg-sage py-28 lg:py-32">
         <div className="shell grid items-center gap-x-12 gap-y-20 lg:grid-cols-12">
           <div className="relative mx-auto aspect-square w-full max-w-[30rem] lg:col-span-6 lg:max-w-none">
-            {products.slice(0, 3).map((p, i) => (
+            {[products[0], products[4], products[2]].map((p, i) => (
               <div
                 key={p.slug}
                 className="absolute w-[56%]"
@@ -119,7 +131,7 @@ export default function CollectionPage() {
                   } as React.CSSProperties
                 }
               >
-                <Polaroid image={p.images[1]} caption={`no. ${p.index}`} sizes="(min-width: 1024px) 26vw, 56vw" aspect="aspect-square" tape={i === 2 ? "turquoise" : undefined} tag={i === 2} />
+                <Polaroid image={p.images[1]} caption={`no. ${p.index}`} sizes="(min-width: 1024px) 26vw, 56vw" aspect="aspect-square" tape={i === 2 ? "turquoise" : undefined} />
               </div>
             ))}
           </div>

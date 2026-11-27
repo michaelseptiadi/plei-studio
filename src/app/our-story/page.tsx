@@ -46,13 +46,13 @@ export default function OurStoryPage() {
         <div className="shell relative mt-16">
           <div className="relative mx-auto flex max-w-5xl items-start justify-center">
             <div className="drop -mr-[5%] mt-10 w-[38%] sm:mt-14 sm:w-[31%]" style={{ ...d(250), "--r": "-6deg", transform: "rotate(var(--r))" } as React.CSSProperties}>
-              <Polaroid image={heroImages.storyB} caption="handmade gifts" sizes="(min-width: 640px) 30vw, 50vw" aspect="aspect-square" tape="blush" tag={false} />
+              <Polaroid image={heroImages.storyB} caption="bead by bead" sizes="(min-width: 640px) 30vw, 50vw" aspect="aspect-square" tape="blush" />
             </div>
             <div className="drop relative z-[1] w-[40%] sm:w-[33%]" style={{ ...d(120), "--r": "2deg", transform: "rotate(var(--r))" } as React.CSSProperties}>
-              <Polaroid image={heroImages.storyA} caption="little gatherings" sizes="(min-width: 640px) 30vw, 60vw" tape="turquoise" priority />
+              <Polaroid image={heroImages.storyA} caption="set the table" sizes="(min-width: 640px) 30vw, 60vw" tape="turquoise" priority />
             </div>
             <div className="drop -ml-[5%] mt-16 w-[38%] sm:mt-20 sm:w-[31%]" style={{ ...d(380), "--r": "7deg", transform: "rotate(var(--r))" } as React.CSSProperties}>
-              <Polaroid image={heroImages.storyC} caption="making things" sizes="(min-width: 640px) 30vw, 50vw" aspect="aspect-square" tape="butter" tag={false} />
+              <Polaroid image={heroImages.storyC} caption="happy little mess" sizes="(min-width: 640px) 30vw, 50vw" aspect="aspect-square" tape="butter" />
             </div>
           </div>
         </div>
@@ -216,7 +216,7 @@ export default function OurStoryPage() {
       <section aria-labelledby="discover-title" className="py-24 lg:py-32">
         <div className="shell grid items-center gap-12 lg:grid-cols-12">
           <div className="relative lg:col-span-7" data-reveal suppressHydrationWarning>
-            <Photo image={heroImages.collection} wide sizes="(min-width: 1024px) 55vw, 100vw" className="card-print aspect-[16/10] shadow-[var(--shadow-print-lg)]" />
+            <Photo image={heroImages.handles} sizes="(min-width: 1024px) 55vw, 100vw" className="card-print aspect-[16/10] shadow-[var(--shadow-print-lg)]" />
             <div className="absolute -right-3 -top-10 w-28 sm:w-32">
               <CircleSticker id="story-cta-sticker" text="come say hi ✿ come say hi ✿ " color="butter" rotate={12} center={<Doodle name="smile" className="h-9 w-9" fill="var(--color-paper)" strokeWidth={4} />} />
             </div>
@@ -224,7 +224,7 @@ export default function OurStoryPage() {
           <div className="lg:col-span-4 lg:col-start-9">
             <SectionHeading id="discover-title" eyebrow="now, the fun part" title="Discover the collection" size="md" />
             <p className="mt-6" data-reveal suppressHydrationWarning>
-              Our story continues at the table. Meet the spoons, forks and teaspoons ready to bring a little play to your
+              Our story continues at the table. Meet the spoons, the fork and the knife ready to bring a little play to your
               everyday.
             </p>
             <div className="mt-8" data-reveal suppressHydrationWarning>

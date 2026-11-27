@@ -51,16 +51,17 @@ Also included: a custom 404 page, an error page, `sitemap.xml`, `robots.txt`, a 
 src/
   app/                 routes, metadata, fonts (fonts.ts), 404/error, sitemap, robots
   components/
-    art/               illustrated placeholder "photography" (beaded cutlery scenes)
     brand/             Logo (vector), Doodles, Stickers & Tape, Marquee
     layout/            AnnouncementBar, SiteHeader, MobileNav, SiteFooter, SocialIcon
-    media/             Photo (real photo OR placeholder), Polaroid
+    media/             Photo (optimised next/image), Polaroid
     motion/            RevealObserver (scroll reveals)
     product/           ProductCard, ProductGallery, ProductDetails
     sections/          HomeHero, BrandIntro, FeaturedCollection, Pillars,
                        LifestyleGallery, SocialPreview, InquiryCTA
     ui/                ButtonLink, SectionHeading, Fillable/PlaceholderCopy
+  assets/photos/       Plei Studio photography (originals + crops)
   data/
+    photos.ts          imports every photo                         ← edit me
     site.ts            name, nav, contact details, social links   ← edit me
     products.ts        the collection                              ← edit me
     content.ts         brand copy & editorial images               ← edit me
@@ -100,7 +101,7 @@ All values come from the **Plei Studio Brand Guideline v1.0** (`Plei Studio.pdf`
 
 ## Replacing placeholder content
 
-Everything that wasn't provided is a **clearly marked placeholder**. Nothing was invented as fact: no product specs, contact details, social URLs or founder story. In the UI, placeholders appear as dashed "fillable" text, *sample* stamps and *photo to come* tags.
+Everything that wasn't provided is a **clearly marked placeholder**. Nothing was invented as fact: no product names, specs, contact details, social URLs or founder story. In the UI, placeholders appear as dashed "fillable" text and *details tbc* stamps.
 
 ### 1. Brand fonts
 The licensed files for **Loisa's Handwriting** and **AC Real Adult** weren't supplied.
@@ -110,20 +111,27 @@ The licensed files for **Loisa's Handwriting** and **AC Real Adult** weren't sup
 The font stacks already list these names first, so they take over automatically. Headline sizes may need a small adjustment afterwards.
 
 ### 2. Products: `src/data/products.ts`
-Six placeholder entries (`Spoon No. 01` … `Teaspoon No. 06`) follow the beaded cutlery shown in the guideline imagery. For each real product:
+The six pieces in the photos: four spoons (`Spoon No. 01`, `02`, `05`, `06`), `Fork No. 03` and `Knife No. 04`. Their names are neutral catalogue numbers. For each piece:
 - set `name`, `type`, `tagline`, `description`, `personality`
 - fill in `details` (`material`, `dimensions`, `colors`, `features`, `care`); any field left `null` shows *"to be confirmed"*
 - set `isPlaceholder: false`
 - keep `slug` URL-friendly, since it becomes `/collection/<slug>`
 
 ### 3. Photography
-Every image is an `ImageAsset` (`{ src?, alt, art }`). Without `src`, an on-brand illustration is shown, and `art.note` describes the photo to shoot. To use a real photo:
-1. Put it in `public/images/...`, e.g. `public/images/products/spoon-no-01/main.jpg`.
-2. Set `src: "/images/products/spoon-no-01/main.jpg"` and update `alt`.
+The site uses the four Plei Studio photos (bead tray, cushion, little bowl, table set) and crops of them, stored in `src/assets/photos/`. All of them are imported in `src/data/photos.ts`.
 
-The image is then served through `next/image` (AVIF/WebP, responsive sizes). Product images are ordered **main → close-up → in use → styled**. Editorial images live in `src/data/content.ts` (`heroImages`, `moments`, `socialTiles`).
+Every image is an `ImageAsset`: `{ src, alt, label?, focus? }`.
+- `label` names the image in product galleries.
+- `focus` sets the focal point when a frame crops the photo, e.g. `"50% 30%"`.
 
-To hide the *photo to come* tags while you're still shooting, set `showPlaceholderTags: false` in `src/data/site.ts`.
+To add or replace a photo:
+1. Put the file in `src/assets/photos/`, e.g. `products/spoon-no-01-main.jpg`.
+2. Import it in `src/data/photos.ts`.
+3. Use it as `src` in `src/data/products.ts` or `src/data/content.ts`, and write an `alt` that describes the photo.
+
+Static imports give `next/image` the size and a blur-up preview, and it serves AVIF/WebP at responsive sizes. Product images are ordered **main → close-up → in use → styled**. Editorial images live in `src/data/content.ts` (`heroImages`, `moments`, `socialTiles`).
+
+Several product shots are crops of group photos. Fork No. 03 and Knife No. 04 only appear in the table-set photo, so their product shots also show neighbouring pieces. Individual shots of each piece would make the product pages stronger.
 
 ### 4. Contact & socials: `src/data/site.ts`
 Fill in `contact.email`, `contact.phone`, `contact.location` and each entry in `socials` (`handle`, `url`). The header Instagram icon and the "Follow Plei Studio" buttons switch on automatically once a URL is set.

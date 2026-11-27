@@ -61,11 +61,10 @@ export function HomeHero() {
             <div className="transition-transform duration-500 ease-[var(--ease-bouncy)] hover:-rotate-2 hover:scale-[1.015]">
               <Polaroid
                 image={heroImages.homeMain}
-                caption="the good mug"
+                caption="two of a kind"
                 tape="turquoise"
                 sizes="(min-width: 1024px) 34vw, 70vw"
                 priority
-                tagPosition="top-right"
               />
             </div>
           </div>
@@ -75,7 +74,7 @@ export function HomeHero() {
             style={{ ...d(420), "--r": "-7deg", transform: "rotate(var(--r))" } as React.CSSProperties}
           >
             <div className="transition-transform duration-500 ease-[var(--ease-bouncy)] hover:rotate-3 hover:scale-[1.03]">
-              <Polaroid image={heroImages.homeDetail} caption="no. 01, up close" tape="blush" tapeRotate={8} aspect="aspect-square" sizes="(min-width: 1024px) 22vw, 44vw" tag={false} />
+              <Polaroid image={heroImages.homeDetail} caption="bead by bead" tape="blush" tapeRotate={8} aspect="aspect-square" sizes="(min-width: 1024px) 22vw, 44vw" />
             </div>
           </div>
 

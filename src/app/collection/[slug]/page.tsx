@@ -11,7 +11,9 @@ import { InquiryCTA } from "@/components/sections/InquiryCTA";
 import { ButtonLink } from "@/components/ui/Button";
 import { Fillable, PlaceholderCopy } from "@/components/ui/Fillable";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { photos } from "@/data/photos";
 import { getProduct, getRelatedProducts, products } from "@/data/products";
+import type { ImageAsset } from "@/lib/types";
 
 /**
  * Every product in src/data/products.ts is prerendered at build time.
@@ -38,7 +40,11 @@ export async function generateMetadata({ params }: PageProps<"/collection/[slug]
   };
 }
 
-const GALLERY_LABELS = ["Product shot", "Close-up of the handle", "In use at the table", "With the rest of the collection"];
+/** Shown beside the lifestyle photo when a piece has only one. */
+const BEAD_TRAY_DETAIL: ImageAsset = {
+  src: photos.kits,
+  alt: "A tray of amber, honey, orange and jade-green beads",
+};
 
 export default async function ProductPage({ params }: PageProps<"/collection/[slug]">) {
   const { slug } = await params;
@@ -46,7 +52,7 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
   if (!product) notFound();
 
   const related = getRelatedProducts(product.slug, 3);
-  const [, , inUse, styled] = product.images;
+  const [, , inUse, styled = BEAD_TRAY_DETAIL] = product.images;
 
   return (
     <article>
@@ -70,12 +76,12 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
         <div className="enter lg:col-span-7">
           <ProductGallery
             productName={product.name}
-            labels={GALLERY_LABELS.slice(0, product.images.length)}
+            labels={product.images.map((img, i) => img.label ?? `Image ${i + 1}`)}
             slides={product.images.map((img, i) => (
-              <Photo key={i} image={img} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full" priority={i === 0} tagPosition="top-right" />
+              <Photo key={i} image={img} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full" priority={i === 0} />
             ))}
             thumbs={product.images.map((img, i) => (
-              <Photo key={i} image={{ ...img, alt: "" }} sizes="96px" className="h-full w-full" tag={false} />
+              <Photo key={i} image={{ ...img, alt: "" }} sizes="96px" className="h-full w-full" />
             ))}
           />
         </div>
@@ -86,8 +92,8 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
               No. {product.index} · {product.type}
             </span>
             {product.isPlaceholder && (
-              <span className="stamp border-teal" title="Placeholder product — replace in src/data/products.ts">
-                sample product
+              <span className="stamp border-teal" title="Name & details to be confirmed — edit src/data/products.ts">
+                details tbc
               </span>
             )}
           </div>
@@ -154,7 +160,7 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
             </p>
           </div>
           <div className="relative lg:col-span-3 lg:mt-36" data-reveal suppressHydrationWarning style={{ "--d": "150ms" } as React.CSSProperties}>
-            {styled && <Photo image={styled} sizes="(min-width: 1024px) 22vw, 100vw" className="card-print aspect-[3/4] rotate-2 shadow-[var(--shadow-print)]" tag={false} />}
+            <Photo image={styled} sizes="(min-width: 1024px) 22vw, 100vw" className="card-print aspect-[3/4] rotate-2 shadow-[var(--shadow-print)]" />
             <Doodle name="sparkle" className="absolute -right-4 -top-5 h-10 w-10" fill="var(--color-turquoise)" strokeWidth={4} />
           </div>
         </div>

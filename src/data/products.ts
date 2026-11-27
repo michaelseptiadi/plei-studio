@@ -1,23 +1,22 @@
-import type { BrandColor, Product, ProductDetails, UtensilArt, UtensilType } from "@/lib/types";
+import type { ImageAsset, Product, ProductDetails } from "@/lib/types";
+import { photos } from "./photos";
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
- *  PRODUCT DATA — ⚠️ PLACEHOLDER CONTENT
+ *  PRODUCT DATA
  * ─────────────────────────────────────────────────────────────────────────────
- *  No product names, specifications or photography were provided for Phase 1.
- *  Every entry below is a clearly-flagged placeholder (`isPlaceholder: true`):
+ *  Six real pieces, as shown in the Plei Studio photography: four spoons, a
+ *  fork and a knife with beaded handles.
  *
- *   • Names are neutral catalogue numbers ("Spoon No. 01"), not real product names.
- *   • Piece types (spoon / fork / teaspoon) follow the beaded cutlery seen in the
- *     brand guideline's social-feed and moodboard imagery.
- *   • `description`, `personality` and all `details` are `null` → the UI shows
+ *  ⚠️ Still to be supplied by the Plei team (flagged with `isPlaceholder: true`):
+ *   • Product names: "Spoon No. 01" etc. are neutral catalogue numbers.
+ *   • `description`, `personality` and all `details` are `null`, so the UI shows
  *     "to be confirmed" instead of inventing specifications.
- *   • `tagline` and `note` are mood copy in the Plei voice — review before launch.
- *   • Images have no `src` yet → illustrated placeholders are shown. Add photos to
- *     /public/images/products/<slug>/ and set `src` on each image.
+ *   • `tagline` and `note` are mood copy written from the photos. Review them
+ *     before launch.
  *
- *  To add or replace a product: edit an entry (or copy one), keep the `slug`
- *  URL-friendly, and set `isPlaceholder: false` once it's real.
+ *  To edit: change the entry, keep `slug` URL-friendly, and set
+ *  `isPlaceholder: false` once the name and details are final.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -29,167 +28,174 @@ const TO_BE_CONFIRMED: ProductDetails = {
   care: null,
 };
 
-type Seed = {
-  slug: string;
-  index: string;
-  type: UtensilType;
-  typeLabel: string;
-  color: BrandColor;
-  beads: BrandColor[];
-  seed: number;
-  tagline: string;
-  note: string;
-  featured: boolean;
-  lifestyle: "mug" | "plate" | "table" | "gift";
+// Shared lifestyle photos that several pieces appear in.
+const inBowl: ImageAsset = {
+  src: photos.bowlDuo,
+  alt: "Two beaded spoons, No. 01 and No. 02, resting in a small grey ceramic bowl on a cream quilted cushion",
+  label: "In a little bowl",
+};
+const onCushion: ImageAsset = {
+  src: photos.cushionDuo,
+  alt: "Spoon No. 01 and Spoon No. 02 lying on a cream quilted cushion with loose colorful beads",
+  label: "Resting with friends",
+};
+const withTheSet: ImageAsset = {
+  src: photos.tableSet,
+  alt: "A beaded spoon, fork, smaller spoon and knife laid side by side on a white table beside a ceramic bowl",
+  label: "With the set",
+};
+const onBeadTray: ImageAsset = {
+  src: photos.beadTray,
+  alt: "Spoon No. 05 and Spoon No. 06 resting in a tray of sorted beads — blue floral, pink, mint and amber — beside a pink plate",
+  label: "On the bead tray",
 };
 
-const seeds: Seed[] = [
+type Entry = Omit<Product, "isPlaceholder" | "description" | "personality" | "details" | "name">;
+
+const entries: Entry[] = [
   {
     slug: "spoon-no-01",
     index: "01",
-    type: "spoon",
-    typeLabel: "Spoon",
-    color: "turquoise",
-    beads: ["butter", "paper", "blush", "turquoise"],
-    seed: 11,
-    tagline: "For slow mornings and second cups.",
-    note: "breakfast, but make it cute",
+    type: "Spoon",
     featured: true,
-    lifestyle: "mug",
-  },
-  {
-    slug: "fork-no-02",
-    index: "02",
-    type: "fork",
-    typeLabel: "Fork",
-    color: "blush",
-    beads: ["sage", "paper", "turquoise", "blush"],
-    seed: 24,
-    tagline: "Dessert first, always.",
-    note: "cake o'clock",
-    featured: true,
-    lifestyle: "plate",
-  },
-  {
-    slug: "teaspoon-no-03",
-    index: "03",
-    type: "teaspoon",
-    typeLabel: "Teaspoon",
-    color: "butter",
-    beads: ["turquoise", "blush", "leaf", "paper"],
-    seed: 37,
-    tagline: "Stir, sip, repeat.",
-    note: "tea party ready",
-    featured: true,
-    lifestyle: "gift",
-  },
-  {
-    slug: "spoon-no-04",
-    index: "04",
-    type: "spoon",
-    typeLabel: "Spoon",
     color: "sage",
-    beads: ["blush", "butter", "paper", "leaf"],
-    seed: 48,
-    tagline: "The good spoon, for no reason at all.",
-    note: "the good spoon",
+    tagline: "Speckled, minty and a little bit extra.",
+    note: "the speckled one",
+    images: [
+      {
+        src: photos.products.spoon01Main,
+        alt: "Spoon No. 01: a spoon whose handle is stacked with a speckled bead, amber, mint green, cream and pink beads, resting on a cream cushion beside loose beads",
+        label: "Product shot",
+      },
+      {
+        src: photos.products.spoon01Closeup,
+        alt: "Close-up of Spoon No. 01's beaded handle: speckled, amber, mint green, cream and pink beads under a silver ball end",
+        label: "Close-up of the handle",
+      },
+      inBowl,
+      withTheSet,
+    ],
+  },
+  {
+    slug: "spoon-no-02",
+    index: "02",
+    type: "Spoon",
     featured: true,
-    lifestyle: "table",
+    color: "blush",
+    tagline: "Soft pinks and creamy swirls, like strawberry milk.",
+    note: "strawberry milk vibes",
+    images: [
+      {
+        src: photos.products.spoon02Main,
+        alt: "Spoon No. 02: a spoon with pink, cream-marbled and peach beads on its handle, lying on a cream cushion",
+        label: "Product shot",
+      },
+      {
+        src: photos.products.spoon02Closeup,
+        alt: "Close-up of Spoon No. 02's handle: a pink glass bead, cream marbled bead, peach bead and pink ceramic tube",
+        label: "Close-up of the handle",
+      },
+      inBowl,
+      onCushion,
+    ],
   },
   {
-    slug: "fork-no-05",
-    index: "05",
-    type: "fork",
-    typeLabel: "Fork",
-    color: "oat",
-    beads: ["turquoise", "butter", "ink", "blush"],
-    seed: 59,
-    tagline: "Pasta night's favourite guest.",
-    note: "twirl, twirl",
-    featured: false,
-    lifestyle: "table",
-  },
-  {
-    slug: "teaspoon-no-06",
-    index: "06",
-    type: "teaspoon",
-    typeLabel: "Teaspoon",
+    slug: "fork-no-03",
+    index: "03",
+    type: "Fork",
+    featured: true,
     color: "turquoise",
-    beads: ["blush", "sage", "butter", "paper"],
-    seed: 63,
-    tagline: "Tiny, but full of opinions.",
-    note: "small but mighty",
+    tagline: "Olive and turquoise, made for pasta night.",
+    note: "twirl, twirl",
+    images: [
+      {
+        src: photos.products.fork03Main,
+        alt: "Fork No. 03: a fork with olive green, turquoise and cream beads between ornate silver ends, laid with the rest of the set",
+        label: "Product shot",
+      },
+      {
+        src: photos.products.fork03Closeup,
+        alt: "Close-up of Fork No. 03's handle with olive green and turquoise beads, next to its beaded neighbours",
+        label: "Close-up of the handle",
+      },
+      withTheSet,
+    ],
+  },
+  {
+    slug: "knife-no-04",
+    index: "04",
+    type: "Knife",
     featured: false,
-    lifestyle: "mug",
+    color: "butter",
+    tagline: "For toast, butter and big opinions.",
+    note: "toast o'clock",
+    images: [
+      {
+        src: photos.products.knife04Main,
+        alt: "Knife No. 04: a serrated knife with mint, olive green glass, red and cream beads between ornate silver ends",
+        label: "Product shot",
+      },
+      {
+        src: photos.products.knife04Closeup,
+        alt: "Close-up of Knife No. 04's handle: amber, mint, olive green glass, red and cream beads",
+        label: "Close-up of the handle",
+      },
+      withTheSet,
+    ],
+  },
+  {
+    slug: "spoon-no-05",
+    index: "05",
+    type: "Spoon",
+    featured: true,
+    color: "turquoise",
+    tagline: "Blue florals that feel like grandma's teacups.",
+    note: "grandma's teacups",
+    images: [
+      {
+        src: photos.products.spoon05Main,
+        alt: "Spoon No. 05: a spoon with blue-and-white floral beads and pink ceramic tubes, resting in a tray of sorted beads",
+        label: "Product shot",
+      },
+      {
+        src: photos.products.spoon05Closeup,
+        alt: "Close-up of Spoon No. 05's handle: blue-and-white floral porcelain beads alternating with pink tubes",
+        label: "Close-up of the handle",
+      },
+      onBeadTray,
+    ],
+  },
+  {
+    slug: "spoon-no-06",
+    index: "06",
+    type: "Spoon",
+    featured: false,
+    color: "butter",
+    tagline: "Warm amber with a sweet pink finish.",
+    note: "honey & jam",
+    images: [
+      {
+        src: photos.products.spoon06Main,
+        alt: "Spoon No. 06: a spoon with an amber marbled bead, mint, speckled and pink beads, resting in a tray of pink and lilac beads",
+        label: "Product shot",
+      },
+      {
+        src: photos.products.spoon06Closeup,
+        alt: "Close-up of Spoon No. 06's handle: mint, amber marbled, speckled and pink marbled beads",
+        label: "Close-up of the handle",
+      },
+      onBeadTray,
+    ],
   },
 ];
 
-function build(s: Seed): Product {
-  const utensil: UtensilArt = { type: s.type, beads: s.beads, seed: s.seed };
-  const name = `${s.typeLabel} No. ${s.index}`;
-  return {
-    slug: s.slug,
-    index: s.index,
-    name,
-    type: s.typeLabel,
-    isPlaceholder: true,
-    featured: s.featured,
-    color: s.color,
-    tagline: s.tagline,
-    note: s.note,
-    description: null,
-    personality: null,
-    details: TO_BE_CONFIRMED,
-    images: [
-      {
-        alt: `${name} — product shot (placeholder illustration)`,
-        art: {
-          scene: "product",
-          bg: s.color,
-          utensils: [utensil],
-          note: `Product shot: ${name} on a ${s.color} paper backdrop, soft daylight, slight angle.`,
-        },
-      },
-      {
-        alt: `${name} — close-up of the beaded handle (placeholder illustration)`,
-        art: {
-          scene: "closeup",
-          bg: s.color === "oat" ? "butter" : "oat",
-          utensils: [utensil],
-          note: `Macro of the handle details on ${name}.`,
-        },
-      },
-      {
-        alt: `${name} in use at the table (placeholder illustration)`,
-        art: {
-          scene: s.lifestyle,
-          bg: s.lifestyle === "plate" ? "blush" : s.lifestyle === "gift" ? "sage" : "oat",
-          utensils: [utensil],
-          seed: s.seed,
-          note: `Lifestyle: ${name} in a real, cozy table moment.`,
-        },
-      },
-      {
-        alt: `${name} styled with the rest of the collection (placeholder illustration)`,
-        art: {
-          scene: "flatlay",
-          bg: "paper",
-          utensils: [utensil],
-          seed: s.seed + 3,
-          note: `Editorial flat-lay featuring ${name}.`,
-        },
-      },
-    ],
-  };
-}
-
-export const products: Product[] = seeds.map(build);
-
-/** Utensil art for every product — used by lifestyle scenes across the site. */
-export const collectionUtensils: UtensilArt[] = seeds.map((s) => ({
-  type: s.type,
-  beads: s.beads,
-  seed: s.seed,
+export const products: Product[] = entries.map((e) => ({
+  ...e,
+  name: `${e.type} No. ${e.index}`, // PLACEHOLDER name
+  isPlaceholder: true,
+  description: null,
+  personality: null,
+  details: TO_BE_CONFIRMED,
 }));
 
 export function getProduct(slug: string) {

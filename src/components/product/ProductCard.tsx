@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { Photo } from "@/components/media/Photo";
-import { site } from "@/data/site";
 import { cn } from "@/lib/brand";
 import type { Product } from "@/lib/types";
 
 const TILTS = [-1.6, 1.3, -0.9, 1.7, -1.2, 0.8];
 
 /**
- * Product card: a printed photo that straightens up on hover, flips to the
- * close-up image and reveals a little hand-written note.
+ * Product card: a printed photo that straightens up on hover, swaps to the
+ * close-up of the handle and reveals a little hand-written note.
  */
 export function ProductCard({
   product,
@@ -36,21 +35,22 @@ export function ProductCard({
       <Link href={`/collection/${product.slug}`} className="block rounded-xl focus-visible:outline-offset-8">
         <div className="relative rotate-[var(--tilt)] transition-[rotate,translate] duration-500 ease-[var(--ease-bouncy)] group-hover:-translate-y-1.5 group-hover:rotate-0 group-focus-visible:rotate-0">
           <div className="card-print relative aspect-[4/5] overflow-hidden shadow-[3px_3px_0_0_#000] transition-shadow duration-500 group-hover:shadow-[var(--shadow-print-lg)]">
-            <Photo image={main} sizes={sizes} className="absolute inset-0" tag={false} />
+            <Photo
+              image={main}
+              sizes={sizes}
+              className="absolute inset-0"
+              imgClassName="transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+            />
             {alt && (
               <Photo
-                image={alt}
+                image={{ ...alt, alt: "" }}
                 sizes={sizes}
                 className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-                tag={false}
               />
             )}
             <span className="eyebrow absolute left-3 top-3 z-[1] rounded-full border-[1.5px] border-ink bg-paper px-2.5 py-0.5 text-[0.68rem]">
               No. {product.index}
             </span>
-            {!main.src && site.showPlaceholderTags && (
-              <span className="stamp absolute bottom-3 left-3 z-[1] bg-paper/90">photo to come</span>
-            )}
           </div>
 
           {/* hand-written note that pops up on hover */}
@@ -70,8 +70,8 @@ export function ProductCard({
           <div className="flex shrink-0 flex-col items-end gap-1.5 pt-1">
             <span className="eyebrow rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-[0.66rem]">{product.type}</span>
             {product.isPlaceholder && (
-              <span className="stamp border-teal" title="Placeholder product — replace in src/data/products.ts">
-                sample
+              <span className="stamp border-teal" title="Name & details to be confirmed — edit src/data/products.ts">
+                details tbc
               </span>
             )}
           </div>

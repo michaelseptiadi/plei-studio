@@ -25,7 +25,7 @@ export function LifestyleGallery() {
             title="Moments, not just meals."
           />
           <p className="max-w-md lg:col-span-4 lg:col-start-9" data-reveal suppressHydrationWarning>
-            Breakfast in bed, cake with friends, a spoon tucked into a birthday present. This is where our pieces like to
+            Fresh off the bead tray, tucked into a little bowl or lined up for dinner — this is where our pieces like to
             live.
           </p>
         </div>

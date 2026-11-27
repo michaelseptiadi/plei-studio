@@ -89,7 +89,7 @@ export default function ContactPage() {
 
           <div className="relative mx-auto w-full max-w-[24rem] lg:col-span-4 lg:col-start-9">
             <div className="drop" style={{ ...d(200), "--r": "4deg", transform: "rotate(var(--r))" } as React.CSSProperties}>
-              <Polaroid image={heroImages.contact} caption="cake & a chat?" tape="butter" sizes="(min-width: 1024px) 28vw, 80vw" priority tagPosition="top-right" />
+              <Polaroid image={heroImages.contact} caption="come say hi" tape="butter" sizes="(min-width: 1024px) 28vw, 80vw" priority />
             </div>
             <div className="enter absolute -bottom-8 -left-8 w-28 sm:w-32" style={d(600)}>
               <CircleSticker id="contact-sticker" text="write us a note ✿ write us a note ✿ " color="turquoise" rotate={-10} center={<Doodle name="heart" className="h-8 w-8" fill="var(--color-blush)" strokeWidth={5} />} />

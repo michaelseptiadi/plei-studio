@@ -1,11 +1,10 @@
 import type { BrandColor, ImageAsset } from "@/lib/types";
-import { collectionUtensils as u } from "./products";
+import { photos } from "./photos";
 
 /**
  * Editorial content & imagery for the brand pages.
  * Copy marked "from guideline" is quoted from the Plei Studio Brand Guideline v1.0.
- * All imagery is placeholder art until real photography is supplied —
- * set `src` on an image to swap in a photo.
+ * Photography lives in src/data/photos.ts.
  */
 
 /** From guideline — "Brand identity in a words". */
@@ -105,41 +104,42 @@ export const homePillars = [
 
 export type Moment = { image: ImageAsset; caption: string };
 
-/** Lifestyle gallery — "moments around the table". */
+/** Lifestyle gallery — "moments around the table". The first image is the large feature. */
 export const moments: Moment[] = [
   {
-    caption: "little gatherings",
+    caption: "the whole set",
     image: {
-      alt: "A gingham-covered table set for friends, with beaded cutlery beside each plate (placeholder illustration)",
-      art: { scene: "table", bg: "turquoise", utensils: [u[0], u[1], u[3], u[4]], seed: 3, note: "Top-down: friends' table mid-meal, real food, crumbs welcome." },
+      src: photos.tableSet,
+      alt: "A beaded spoon, fork, smaller spoon and knife laid side by side on a white table beside a ceramic bowl",
     },
   },
   {
-    caption: "dessert first",
+    caption: "a little bowl moment",
     image: {
-      alt: "A slice of cake on a plate with a beaded fork (placeholder illustration)",
-      art: { scene: "plate", bg: "blush", utensils: [u[1]], seed: 8, note: "Cake slice on a vintage plate, fork resting, natural light." },
+      src: photos.bowlDuo,
+      alt: "Two beaded spoons resting together in a small grey ceramic bowl on a cream quilted cushion",
     },
   },
   {
-    caption: "the good mug",
+    caption: "off the bead tray",
     image: {
-      alt: "Beaded spoons and forks standing in a striped mug (placeholder illustration)",
-      art: { scene: "mug", bg: "butter", utensils: [u[0], u[2], u[5]], seed: 5, note: "Cutlery standing in a mug on the kitchen counter." },
+      src: photos.beadTray,
+      alt: "Two beaded spoons lying in a tray of sorted beads in blue floral, pink, mint and amber, beside a pink plate",
     },
   },
   {
-    caption: "wrapped with love",
+    caption: "happy little mess",
     image: {
-      alt: "A wrapped gift with a beaded teaspoon tucked under the ribbon (placeholder illustration)",
-      art: { scene: "gift", bg: "sage", utensils: [u[2]], seed: 12, note: "Gift wrapped in paper & ribbon with a piece tucked in." },
+      src: photos.cushionDuo,
+      alt: "Two beaded spoons on a cream quilted cushion surrounded by loose beads",
+      focus: "50% 45%",
     },
   },
   {
-    caption: "the whole gang",
+    caption: "all the colors",
     image: {
-      alt: "The cutlery collection laid out side by side (placeholder illustration)",
-      art: { scene: "flatlay", bg: "oat", utensils: u, seed: 21, note: "Editorial flat-lay of the full collection." },
+      src: photos.allTheColors,
+      alt: "A tray compartment full of amber, honey and jade-green beads next to a spoon",
     },
   },
 ];
@@ -150,27 +150,27 @@ export type SocialTile = { label: string; image: ImageAsset };
 export const socialTiles: SocialTile[] = [
   {
     label: "workshop shots",
-    image: { alt: "Making-of: beads and cutlery on a work table (placeholder illustration)", art: { scene: "workshop", bg: "oat", utensils: [u[3]], seed: 4 } },
+    image: { src: photos.storyBeads, alt: "Blue floral, red and mint beads in a tray beside two beaded spoon handles" },
   },
   {
     label: "kits shots",
-    image: { alt: "A tray of colorful beads (placeholder illustration)", art: { scene: "beads", bg: "sage", seed: 9 } },
+    image: { src: photos.kits, alt: "A tray of amber, honey, orange and jade-green beads" },
   },
   {
     label: "sharing experiences",
-    image: { alt: "A shared table with plates and cutlery (placeholder illustration)", art: { scene: "table", bg: "blush", utensils: [u[2], u[5], u[0], u[1]], seed: 14 } },
+    image: { src: photos.tableSet, alt: "A beaded cutlery set laid out on a white table", focus: "50% 45%" },
   },
   {
     label: "true colors",
-    image: { alt: "Close-up of a colorful beaded handle (placeholder illustration)", art: { scene: "closeup", bg: "butter", utensils: [u[4]], seed: 2 } },
+    image: { src: photos.colors, alt: "Pink and lilac beads around an amber-beaded spoon handle" },
   },
   {
     label: "honesty",
-    image: { alt: "Cutlery in a mug, unstyled (placeholder illustration)", art: { scene: "mug", bg: "oat", utensils: [u[3], u[1]], seed: 31 } },
+    image: { src: photos.storyMess, alt: "Two beaded spoons and loose beads on a cream cushion" },
   },
   {
     label: "editorial",
-    image: { alt: "A wrapped gift with a beaded spoon (placeholder illustration)", art: { scene: "gift", bg: "turquoise", utensils: [u[0]], seed: 27 } },
+    image: { src: photos.bowlDuo, alt: "Two beaded spoons in a small grey bowl", focus: "50% 45%" },
   },
 ];
 
@@ -205,42 +205,50 @@ export const inquiryTopics = [
   },
 ];
 
-/** Key editorial images used in page heroes (placeholders until real photos arrive). */
+/** Key editorial images used across the pages. */
 export const heroImages = {
   homeMain: {
-    alt: "Beaded spoons and forks standing in a striped mug on a sunny table (placeholder illustration)",
-    art: { scene: "mug", bg: "butter", utensils: [u[0], u[1], u[2]], note: "Home hero: cutlery standing in a mug, warm morning light, cozy & real." },
+    src: photos.homeHero,
+    alt: "Two beaded spoons, one in pinks and creams and one with a speckled bead and mint green, resting in a small grey bowl",
   },
   homeDetail: {
-    alt: "Close-up of a colorful beaded spoon handle (placeholder illustration)",
-    art: { scene: "closeup", bg: "blush", utensils: [u[0]], note: "Home hero detail: macro of the beaded handle." },
+    src: photos.homeHeroDetail,
+    alt: "Close-up of two beaded spoon handles — blue floral and pink beads, and amber, mint and speckled beads — on a bead tray",
   },
   introA: {
-    alt: "A tray of colorful beads, sorted by color (placeholder illustration)",
-    art: { scene: "beads", bg: "turquoise", seed: 6, note: "Brand intro: bead tray / kit detail." },
+    src: photos.introTray,
+    alt: "A tray of beads sorted by color with two finished beaded spoons resting in it",
   },
   introB: {
-    alt: "Making-of: a spoon being beaded on a work table (placeholder illustration)",
-    art: { scene: "workshop", bg: "oat", utensils: [u[3]], seed: 2, note: "Brand intro: hands-on making moment." },
+    src: photos.introLooseBeads,
+    alt: "Loose beads in blue, pink, amber and olive scattered beside two spoons on a cream cushion",
   },
   collection: {
-    alt: "The whole Plei Studio cutlery collection laid out side by side (placeholder illustration)",
-    art: { scene: "flatlay", bg: "sage", utensils: u, seed: 4, note: "Collection hero: editorial flat-lay of every piece, top-down." },
+    src: photos.collectionHero,
+    alt: "The Plei Studio pieces lined up — spoon, fork, smaller spoon and knife with colorful beaded handles",
+  },
+  collectionDetail: {
+    src: photos.colors,
+    alt: "An amber-beaded spoon handle among pink and lilac beads",
+  },
+  handles: {
+    src: photos.collectionHandles,
+    alt: "Four colorful beaded cutlery handles side by side on a white table",
   },
   storyA: {
-    alt: "A table set for friends on a gingham cloth (placeholder illustration)",
-    art: { scene: "table", bg: "blush", utensils: [u[1], u[0], u[5], u[3]], seed: 1, note: "Story hero: a little gathering." },
+    src: photos.collectionHero,
+    alt: "A beaded spoon, fork, smaller spoon and knife laid out together on a white table",
   },
   storyB: {
-    alt: "A wrapped handmade gift with a beaded spoon (placeholder illustration)",
-    art: { scene: "gift", bg: "butter", utensils: [u[3]], seed: 18, note: "Story: handmade gift for a friend." },
+    src: photos.storyBeads,
+    alt: "Blue floral, red and mint beads in a tray beside two beaded spoon handles",
   },
   storyC: {
-    alt: "Beads and a spoon in progress on a work table (placeholder illustration)",
-    art: { scene: "workshop", bg: "sage", utensils: [u[0]], seed: 15, note: "Story: making things together." },
+    src: photos.storyMess,
+    alt: "Two beaded spoons on a cream cushion with loose beads scattered around them",
   },
   contact: {
-    alt: "A slice of cake with a beaded fork, ready to share (placeholder illustration)",
-    art: { scene: "plate", bg: "turquoise", utensils: [u[1]], seed: 22, note: "Contact: a friendly, shareable table moment." },
+    src: photos.contact,
+    alt: "Two beaded spoons and a handful of loose colorful beads on a cream quilted cushion",
   },
 } satisfies Record<string, ImageAsset>;

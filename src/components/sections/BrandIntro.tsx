@@ -19,7 +19,7 @@ export function BrandIntro() {
               </div>
               <div className="relative col-span-2 mt-16 -rotate-3">
                 <Tape className="-top-3 -right-4 w-16" color="blush" rotate={12} />
-                <Photo image={heroImages.introB} sizes="(min-width: 1024px) 15vw, 40vw" className="card-print aspect-[3/4]" tag={false} />
+                <Photo image={heroImages.introB} sizes="(min-width: 1024px) 15vw, 40vw" className="card-print aspect-[3/4]" />
               </div>
             </div>
             <p className="absolute bottom-4 left-6 font-display text-[2rem] leading-none sm:bottom-5 sm:text-[2.3rem]" aria-hidden="true">

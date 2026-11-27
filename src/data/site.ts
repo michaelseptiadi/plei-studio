@@ -33,8 +33,6 @@ export const site = {
     { platform: "TikTok", handle: null, url: null }, // PLACEHOLDER
   ] as SocialLink[],
 
-  /** Show "photo to come" tags on illustrated placeholder images. */
-  showPlaceholderTags: true,
 };
 
 export const mainNav: NavItem[] = [

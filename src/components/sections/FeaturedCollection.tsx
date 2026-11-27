@@ -14,7 +14,7 @@ export function FeaturedCollection() {
             id="featured-title"
             eyebrow="the collection"
             title="Little pieces for your little world"
-            intro="Spoons, forks and teaspoons with a lot of personality. Pick the one that feels like you — or invite the whole gang to dinner."
+            intro="Spoons, a fork and a knife, each with beaded handles and a lot of personality. Pick the one that feels like you — or invite the whole gang to dinner."
           />
           <div className="shrink-0" data-reveal suppressHydrationWarning>
             <ButtonLink href="/collection" variant="secondary">
