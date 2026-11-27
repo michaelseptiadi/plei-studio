@@ -8,7 +8,7 @@ export function Fillable({
   value,
   placeholder,
   className,
-  hint = "Placeholder — replace in src/data",
+  hint = "Placeholder: replace in src/data",
 }: {
   value: React.ReactNode | null | undefined;
   placeholder: string;
@@ -26,13 +26,10 @@ export function Fillable({
 /** Block-level placeholder for missing copy (stories, descriptions). */
 export function PlaceholderCopy({ children, label = "placeholder", className }: { children: React.ReactNode; label?: string; className?: string }) {
   return (
-    <div
-      className={cn(
-        "relative rounded-lg border-[1.5px] border-dashed border-turquoise bg-turquoise/10 px-5 pb-4 pt-6 text-[0.98rem]",
-        className,
-      )}
-    >
-      <span className="stamp absolute -top-3 left-4 border-turquoise bg-paper text-ink">{label}</span>
+    <div className={cn("rounded-2xl border border-dashed border-ink/40 px-5 py-4 text-[0.98rem]", className)}>
+      <p className="mb-3">
+        <span className="pill">{label}</span>
+      </p>
       {children}
     </div>
   );

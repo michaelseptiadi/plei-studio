@@ -23,7 +23,7 @@ export function ProductGallery({
   return (
     <div className="flex flex-col gap-5 lg:flex-row-reverse lg:items-start">
       <div className="relative flex-1">
-        <div className="card-print relative aspect-[4/5] overflow-hidden shadow-[var(--shadow-print-lg)]" aria-live="polite">
+        <div className="frame relative aspect-[4/5] bg-oat" aria-live="polite">
           {slides.map((slide, i) => (
             <div
               key={i}
@@ -52,8 +52,8 @@ export function ProductGallery({
               aria-pressed={i === active}
               aria-label={`Show image ${i + 1}: ${labels[i]}`}
               className={cn(
-                "relative block aspect-square w-full overflow-hidden rounded-lg border-[1.5px] border-ink transition-[translate,box-shadow] duration-300",
-                i === active ? "-translate-y-0.5 shadow-[3px_3px_0_0_#000] ring-2 ring-turquoise ring-offset-2 ring-offset-paper" : "opacity-80 hover:opacity-100",
+                "relative block aspect-square w-full overflow-hidden rounded-lg border-[1.5px] border-ink transition-[opacity,box-shadow] duration-200",
+                i === active ? "shadow-[3px_3px_0_0_var(--color-turquoise)]" : "opacity-60 hover:opacity-100",
               )}
             >
               {thumb}

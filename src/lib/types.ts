@@ -40,8 +40,10 @@ export type Product = {
   color: BrandColor;
   /** One playful line shown on cards. */
   tagline: string;
-  /** Hand-written note revealed on hover. */
+  /** Short handwritten note that pops up on hover. */
   note: string;
+  /** The beads on the handle, as seen in the photos, e.g. "pink, cream-marbled and peach beads". */
+  beads: string;
   /** Longer description — `null` until written. */
   description: string | null;
   /** "If this piece were a person…" — `null` until written. */

@@ -3,11 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { Doodle } from "@/components/brand/Doodles";
 import { mainNav, site } from "@/data/site";
-
-const ROTATIONS = ["-2deg", "1.5deg", "-1deg"];
-const COLORS = ["bg-turquoise", "bg-butter", "bg-blush"];
 
 /**
  * Mobile navigation built on the native <dialog> element:
@@ -47,7 +43,7 @@ export function MobileNav() {
     <>
       <button
         type="button"
-        className="eyebrow inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-paper px-4 py-2.5 md:hidden"
+        className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-ink/20 px-4 py-2.5 md:hidden"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -57,8 +53,8 @@ export function MobileNav() {
         }}
       >
         Menu
-        <svg viewBox="0 0 24 16" className="h-3.5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <path d="M2 3c6-1 13 0 20-.5M2 8.3c5 .6 12-.4 20 0M2 13.4c7-.6 14 .4 20-.2" />
+        <svg viewBox="0 0 24 16" className="h-3.5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <path d="M2 3h20M2 8h20M2 13h20" />
         </svg>
       </button>
 
@@ -67,43 +63,34 @@ export function MobileNav() {
         ref={dialogRef}
         aria-label="Site menu"
         className="menu-dialog m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-paper p-0 text-ink backdrop:bg-ink/30 md:hidden"
-        style={{ backgroundImage: "var(--paper-grain)" }}
       >
         <div className="shell flex min-h-full flex-col pb-10">
           <div className="flex h-[4.5rem] items-center justify-between">
-            <Link href="/" onClick={close} className="w-[9.5rem]" aria-label="Plei Studio — home">
+            <Link href="/" onClick={close} className="w-[9.5rem]" aria-label="Plei Studio home">
               <Logo boxed />
             </Link>
             <button
               type="button"
               onClick={close}
-              className="eyebrow inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-butter px-4 py-2.5"
+              className="eyebrow inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2.5"
               autoFocus
             >
               Close
-              <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                <path d="M2.5 2.5c4 3.5 7 7 11 11M13.5 2.5c-3.5 4-7 7-11 11" />
+              <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M2.5 2.5l11 11M13.5 2.5l-11 11" />
               </svg>
             </button>
           </div>
 
-          <nav aria-label="Mobile" className="mt-10">
-            <ul className="flex flex-col gap-5">
-              <li>
-                <Link href="/" onClick={close} className="font-display text-5xl leading-none">
-                  Home
-                </Link>
-              </li>
-              {mainNav.map((item, i) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={close}
-                    className={`inline-flex items-baseline gap-3 rounded-md border-[1.5px] border-ink px-4 pb-1 pt-2 font-display text-[3.4rem] leading-none shadow-[3px_3px_0_0_#000] ${COLORS[i % COLORS.length]}`}
-                    style={{ transform: `rotate(${ROTATIONS[i % ROTATIONS.length]})` }}
-                  >
-                    <span className="font-body text-xs font-bold">0{i + 1}</span>
+          <nav aria-label="Mobile" className="mt-8">
+            <ul className="border-t border-ink/10">
+              {[{ label: "Home", href: "/" }, ...mainNav].map((item) => (
+                <li key={item.href} className="border-b border-ink/10">
+                  <Link href={item.href} onClick={close} className="flex items-center justify-between py-5 font-display text-5xl leading-none">
                     {item.label}
+                    <svg viewBox="0 0 24 14" className="h-3.5 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M1 7h21M16 1.5 22 7l-6 5.5" />
+                    </svg>
                   </Link>
                 </li>
               ))}
@@ -111,7 +98,6 @@ export function MobileNav() {
           </nav>
 
           <div className="mt-auto pt-14">
-            <Doodle name="squiggle" className="mb-5 h-4 w-40 text-turquoise" strokeWidth={3} />
             <p className="font-heading text-3xl">{site.tagline}</p>
             <p className="mt-2 text-sm">{site.descriptor}</p>
           </div>

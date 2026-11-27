@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Doodle } from "@/components/brand/Doodles";
 import { cn } from "@/lib/brand";
 import type { ImageAsset } from "@/lib/types";
 
@@ -16,7 +15,7 @@ type PhotoProps = {
 
 /**
  * Responsive, optimised photo that fills its frame (object-cover).
- * The parent controls the aspect ratio via `className`.
+ * The parent controls the aspect ratio and corner radius via `className`.
  * If `image.src` is missing, a neutral "photo to come" frame is shown.
  */
 export function Photo({ image, sizes, className, priority, imgClassName }: PhotoProps) {
@@ -26,15 +25,12 @@ export function Photo({ image, sizes, className, priority, imgClassName }: Photo
   if (!image.src) {
     return (
       <div
-        className={cn(position, "dot-grid grid place-items-center overflow-hidden bg-oat", className)}
+        className={cn(position, "grid place-items-center overflow-hidden bg-oat", className)}
         role={image.alt ? "img" : undefined}
         aria-label={image.alt || undefined}
-        title="Photo to come — add it in src/data/photos.ts"
+        title="Photo to come: add it in src/data/photos.ts"
       >
-        <span className="flex flex-col items-center gap-2 text-center">
-          <Doodle name="sparkle" className="h-8 w-8" fill="var(--color-butter)" strokeWidth={4} />
-          <span className="stamp bg-paper">photo to come</span>
-        </span>
+        <span className="pill bg-paper">photo to come</span>
       </div>
     );
   }

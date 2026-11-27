@@ -51,9 +51,9 @@ Also included: a custom 404 page, an error page, `sitemap.xml`, `robots.txt`, a 
 src/
   app/                 routes, metadata, fonts (fonts.ts), 404/error, sitemap, robots
   components/
-    brand/             Logo (vector), Doodles, Stickers & Tape, Marquee
+    brand/             Logo (vector), Sparkle motif, round Sticker, word-band Marquee
     layout/            AnnouncementBar, SiteHeader, MobileNav, SiteFooter, SocialIcon
-    media/             Photo (optimised next/image), Polaroid
+    media/             Photo (optimised next/image)
     motion/            RevealObserver (scroll reveals)
     product/           ProductCard, ProductGallery, ProductDetails
     sections/          HomeHero, BrandIntro, FeaturedCollection, Pillars,
@@ -67,7 +67,7 @@ src/
     content.ts         brand copy & editorial images               ← edit me
   lib/                 brand colors, types, helpers
   styles/
-    globals.css        design tokens + brand components + motion
+    globals.css        design tokens + a few shared classes + motion
 public/brand/          logo SVGs (horizontal + stacked)
 ```
 
@@ -90,7 +90,7 @@ To change a color, edit the `@theme` block in `src/styles/globals.css`. Every co
 
 | Role | Brand font | Used for | Status |
 | --- | --- | --- | --- |
-| `font-display` | AC Real Adult | big page titles, handwritten notes | ⚠️ stand-in: *Nanum Pen Script* |
+| `font-display` | AC Real Adult | big page titles | ⚠️ stand-in: *Nanum Pen Script* |
 | `font-heading` | AC Real Adult | section titles & sub-headings | ⚠️ stand-in: *Nanum Pen Script* |
 | `font-body` | Lekton | body copy, labels | ✅ loaded from Google Fonts |
 
@@ -98,11 +98,22 @@ Both fonts load in `src/app/fonts.ts`. The "PLEI STUDIO" hand-lettering (Loisa's
 
 **Logo:** vectorised from the guideline artwork (`src/components/brand/logo-paths.ts`, `public/brand/*.svg`). `<Logo boxed />` gives the turquoise lock-up and `<Logo variant="stacked" />` the stacked version.
 
+**Design direction:** playful but uncluttered, led by the photos. Real photography does the storytelling. The playful layer is a small, fixed set of graphic touches:
+- thin ink outlines (`.frame`), like the swatches in the guideline
+- handwritten captions
+- a highlighter stroke on one key phrase per heading (`.highlight`; set `--hl` to change its color)
+- a small sparkle as the single recurring motif
+- at most one round sticker per page
+- one scrolling word band on the homepage
+- product cards framed in each piece's own color
+
+There are no hand-drawn doodles, tape, polaroids or paper textures.
+
 ---
 
 ## Replacing placeholder content
 
-Everything that wasn't provided is a **clearly marked placeholder**. Nothing was invented as fact: no product names, specs, contact details, social URLs or founder story. In the UI, placeholders appear as dashed "fillable" text and *details tbc* stamps.
+Everything that wasn't provided is a **clearly marked placeholder**. Nothing was invented as fact: no product names, specs, contact details, social URLs or founder story. In the UI, placeholders appear as dashed "fillable" text and small turquoise *details tbc* labels.
 
 ### 1. Brand font: AC Real Adult
 AC Real Adult isn't on Google Fonts, so it's self-hosted from a licensed font file, which hasn't been supplied yet.
@@ -143,11 +154,13 @@ The origin story wasn't provided. The placeholder lives in `src/app/our-story/pa
 ### Copy to review before launch
 Mood copy written in the Plei voice should be reviewed by the team: product taglines and hover notes, philosophy cards, table rules and section intros.
 
+**Copy style:** keep it short, a heading plus one line at most per section, but make the key lines say what the product is: everyday spoons, forks and knives with colorful beaded handles. Don't use em dashes (—) anywhere on the site. Use a period, comma or colon instead.
+
 ---
 
 ## Motion & accessibility
 
-- **Motion:** hero pieces "drop" in on load, sections reveal once on scroll, doodles draw themselves, cards straighten on hover, and the marquee moves only while you scroll (no constant motion).
+- **Motion:** kept light. Hero content fades in on load and sections fade up once on scroll. Cards and buttons lift on hover, and product cards cross-fade to a close-up with a little note. The word band moves only while you scroll. Nothing moves constantly.
 - **Reduced motion:** everything respects `prefers-reduced-motion`. Content is never hidden when JavaScript is off.
 - **Semantics:** semantic landmarks, a skip link, labelled navigation, `aria-current` on the active page and visible focus styles.
 - **Mobile menu:** built on the native `<dialog>` element, so focus is trapped, Esc closes it and the page behind is inert.

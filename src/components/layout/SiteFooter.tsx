@@ -1,25 +1,24 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { Doodle } from "@/components/brand/Doodles";
 import { ButtonLink } from "@/components/ui/Button";
 import { Fillable } from "@/components/ui/Fillable";
 import { mainNav, site } from "@/data/site";
 import { SocialIcon } from "./SocialIcon";
 
+const linkClass = "underline-offset-4 hover:underline";
+
 export function SiteFooter() {
   const { email, phone, location } = site.contact;
   return (
-    <footer className="edge-wobble-top relative mt-28 bg-turquoise pt-20 text-ink">
+    <footer className="bg-turquoise pt-20 text-ink">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="font-display text-[3.6rem] leading-[0.88] sm:text-7xl">
+          <p className="font-display text-[3.4rem] leading-[0.9] sm:text-7xl">
             Your table,
             <br />
             your little world.
           </p>
-          <p className="mt-6 max-w-md">
-            A playful, nostalgia-inspired creative clubhouse — now setting the table with cutlery for everyday moments.
-          </p>
+          <p className="mt-5">Beaded cutlery for everyday tables.</p>
           <div className="mt-8">
             <ButtonLink href="/collection">Explore the Collection</ButtonLink>
           </div>
@@ -30,14 +29,9 @@ export function SiteFooter() {
             Explore
           </h2>
           <ul className="space-y-2.5">
-            <li>
-              <Link href="/" className="hover:underline hover:decoration-wavy hover:underline-offset-4">
-                Home
-              </Link>
-            </li>
-            {mainNav.map((item) => (
+            {[{ label: "Home", href: "/" }, ...mainNav].map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:underline hover:decoration-wavy hover:underline-offset-4">
+                <Link href={item.href} className={linkClass}>
                   {item.label}
                 </Link>
               </li>
@@ -51,7 +45,7 @@ export function SiteFooter() {
             <ul className="space-y-2.5">
               <li>
                 {email ? (
-                  <a href={`mailto:${email}`} className="hover:underline hover:decoration-wavy hover:underline-offset-4">
+                  <a href={`mailto:${email}`} className={linkClass}>
                     {email}
                   </a>
                 ) : (
@@ -76,7 +70,7 @@ export function SiteFooter() {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-paper px-4 py-2 transition-colors hover:bg-butter"
+                      className="inline-flex items-center gap-2 rounded-full border border-ink px-4 py-2 transition-colors hover:bg-ink hover:text-paper"
                     >
                       <SocialIcon platform={s.platform} />
                       {s.handle ?? s.platform}
@@ -86,8 +80,8 @@ export function SiteFooter() {
                 ) : (
                   <li key={s.platform}>
                     <span
-                      className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-dashed border-ink/60 px-4 py-2"
-                      title="Placeholder — add the profile URL in src/data/site.ts"
+                      className="inline-flex items-center gap-2 rounded-full border border-dashed border-ink/50 px-4 py-2"
+                      title="Placeholder: add the profile URL in src/data/site.ts"
                     >
                       <SocialIcon platform={s.platform} />
                       {s.platform}
@@ -101,20 +95,16 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="shell relative mt-20">
-        <Doodle name="sparkle" className="absolute -top-6 right-[8%] h-10 w-10 text-ink" fill="var(--color-butter)" strokeWidth={4} />
+      <div className="shell mt-20">
         <Logo className="w-full text-ink" />
       </div>
 
       <div className="shell mt-8">
-        <div className="flex flex-col gap-2 border-t-[1.5px] border-ink py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {site.copyrightYear} {site.name} · {site.descriptor}
-        </p>
-        <p className="flex items-center gap-2">
-          made with love & a few happy mistakes
-          <Doodle name="heart" className="h-4 w-4" fill="var(--color-blush)" strokeWidth={6} />
-        </p>
+        <div className="flex flex-col gap-2 border-t border-ink/30 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {site.copyrightYear} {site.name} · {site.descriptor}
+          </p>
+          <p>made with love & a few happy mistakes</p>
         </div>
       </div>
     </footer>

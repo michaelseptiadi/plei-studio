@@ -7,23 +7,9 @@ import { photos } from "./photos";
  * Photography lives in src/data/photos.ts.
  */
 
-/** From guideline — "Brand identity in a words". */
-export const brandStatement =
-  "Plei Studio is a playful, nostalgia-inspired creative clubhouse that brings people together through hands-on experiences, self-expression and the joy of making imperfectly beautiful things.";
-
 /** From guideline — "Plei studio as a person". */
 export const brandPerson =
   "Someone who collects cute stationery, loves hosting little gatherings, makes handmade gifts for friends, takes random pictures, enjoys trying new hobbies and believes that making mistakes is part of having fun.";
-
-/** From guideline — the person traits, broken into a checklist. */
-export const personTraits = [
-  "collects cute stationery",
-  "loves hosting little gatherings",
-  "makes handmade gifts for friends",
-  "takes random pictures",
-  "enjoys trying new hobbies",
-  "believes making mistakes is part of having fun",
-];
 
 /** From guideline — "Brand identity in a words". */
 export const identityWords = ["playful", "nostalgic", "expressive"];
@@ -38,53 +24,36 @@ export const moodWords = [
   "creative expression",
 ];
 
-export const marqueeWords = [
-  "playful",
-  "nostalgic",
-  "expressive",
-  "cozy",
-  "creative",
-  "personal",
-  "imperfectly beautiful",
-];
+/** Words for the scrolling band on the homepage. */
+export const marqueeWords = ["playful", "nostalgic", "expressive", "cozy", "creative", "personal", "imperfectly beautiful"];
 
 export type Pillar = {
   title: string;
-  kicker: string;
   body: string;
   color: BrandColor;
-  doodle: "star" | "heart" | "flower" | "sparkle" | "smile" | "swirl";
 };
 
-/** Brand philosophy — written from the guideline's personality & moodboard. */
+/** Brand philosophy, written from the guideline's personality & moodboard. */
 export const pillars: Pillar[] = [
   {
     title: "Playful expression",
-    kicker: "play first",
-    body: "Mix it, match it, mismatch it. Your table is a little canvas — set it however makes you smile.",
+    body: "Mix and match pieces at your table.",
     color: "turquoise",
-    doodle: "sparkle",
   },
   {
     title: "Nostalgia",
-    kicker: "old soul",
-    body: "Objects that feel like grandma's cutlery drawer, school-lunch tins and birthday tables from long ago.",
+    body: "A nod to grandma's good cutlery.",
     color: "butter",
-    doodle: "star",
   },
   {
     title: "Personal sentimentality",
-    kicker: "made to be kept",
-    body: "The spoon you always reach for. The fork that lives in your bag. Little things that quietly become yours.",
+    body: "The spoon you always reach for.",
     color: "blush",
-    doodle: "heart",
   },
   {
     title: "Imperfect beauty",
-    kicker: "wonky is wonderful",
-    body: "A little wobble, a little character. Making mistakes is part of having fun — and part of the charm.",
+    body: "No two handles are quite the same.",
     color: "sage",
-    doodle: "flower",
   },
 ];
 
@@ -94,17 +63,15 @@ export const homePillars = [
   { ...pillars[1], title: "A little nostalgic" },
   {
     title: "Everyday moments",
-    kicker: "tuesday counts",
-    body: "Made for cereal on a Tuesday as much as cake on a Sunday. Ordinary meals deserve a little joy too.",
+    body: "Made to use every day, not saved for guests.",
     color: "blush" as BrandColor,
-    doodle: "smile" as const,
   },
   { ...pillars[3], title: "Imperfectly beautiful" },
 ];
 
 export type Moment = { image: ImageAsset; caption: string };
 
-/** Lifestyle gallery — "moments around the table". The first image is the large feature. */
+/** Lifestyle gallery: "moments around the table". The first image is the large feature. */
 export const moments: Moment[] = [
   {
     caption: "the whole set",
@@ -185,22 +152,22 @@ export const tableRules = [
 export const inquiryTopics = [
   {
     title: "Questions about a piece",
-    body: "Curious about a spoon, a fork or the whole gang? Ask us anything about the collection.",
+    body: "Ask us anything about the cutlery.",
     color: "turquoise" as BrandColor,
   },
   {
     title: "Collaborations",
-    body: "Brands, cafés, creators and fellow makers — we love building playful things together.",
+    body: "Brands, cafés and fellow makers.",
     color: "butter" as BrandColor,
   },
   {
     title: "Gatherings & experiences",
-    body: "Plei is a creative clubhouse at heart. Tell us about the hands-on moment you'd like to make together.",
+    body: "Hands-on moments to make together.",
     color: "blush" as BrandColor,
   },
   {
     title: "Press & just saying hi",
-    body: "Writing about little joys at the table? Or just want to say hello? Our inbox is a friendly place.",
+    body: "Our inbox is a friendly place.",
     color: "sage" as BrandColor,
   },
 ];
@@ -213,23 +180,15 @@ export const heroImages = {
   },
   homeDetail: {
     src: photos.homeHeroDetail,
-    alt: "Close-up of two beaded spoon handles — blue floral and pink beads, and amber, mint and speckled beads — on a bead tray",
+    alt: "Close-up of two beaded spoon handles on a bead tray: one with blue floral and pink beads, one with amber, mint and speckled beads",
   },
   introA: {
     src: photos.introTray,
     alt: "A tray of beads sorted by color with two finished beaded spoons resting in it",
   },
-  introB: {
-    src: photos.introLooseBeads,
-    alt: "Loose beads in blue, pink, amber and olive scattered beside two spoons on a cream cushion",
-  },
   collection: {
     src: photos.collectionHero,
-    alt: "The Plei Studio pieces lined up — spoon, fork, smaller spoon and knife with colorful beaded handles",
-  },
-  collectionDetail: {
-    src: photos.colors,
-    alt: "An amber-beaded spoon handle among pink and lilac beads",
+    alt: "The Plei Studio pieces lined up: a spoon, fork, smaller spoon and knife with colorful beaded handles",
   },
   handles: {
     src: photos.collectionHandles,

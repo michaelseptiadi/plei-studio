@@ -12,7 +12,7 @@ export const site = {
   descriptor: "Creative Experience Studio",
   tagline: "Your table, your little world.",
   description:
-    "Plei Studio is a playful, nostalgia-inspired creative clubhouse. Discover our cutlery collection — little everyday objects for imperfectly beautiful tables.",
+    "Spoons, forks and knives with colorful beaded handles, made for everyday tables. By Plei Studio, a playful creative clubhouse.",
 
   /** Production URL, used for SEO metadata. Set NEXT_PUBLIC_SITE_URL in your environment. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -20,12 +20,12 @@ export const site = {
   /** Update yearly (kept static so pages can be fully prerendered). */
   copyrightYear: 2026,
 
-  announcement: "welcome to our little world — the collection is here to explore",
+  announcement: "meet our beaded cutlery collection",
 
   contact: {
-    email: null as string | null, // PLACEHOLDER — e.g. "hello@your-domain.com"
-    phone: null as string | null, // PLACEHOLDER — phone / WhatsApp number
-    location: null as string | null, // PLACEHOLDER — city or studio address
+    email: null as string | null, // PLACEHOLDER, e.g. "hello@your-domain.com"
+    phone: null as string | null, // PLACEHOLDER: phone / WhatsApp number
+    location: null as string | null, // PLACEHOLDER: city or studio address
   },
 
   socials: [

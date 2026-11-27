@@ -1,14 +1,14 @@
 import { BG_CLASS, cn } from "@/lib/brand";
 import type { BrandColor } from "@/lib/types";
+import { Sparkle } from "./Sparkle";
 
 /**
- * Round sticker with hand-lettered text running around the edge.
- * Static by default; gives a little wiggle on hover (no constant motion).
+ * Round sticker with text running around the edge. Use one per page at most.
+ * It straightens up a little on hover.
  */
 export function CircleSticker({
   id,
   text,
-  center,
   color = "butter",
   className,
   rotate = -8,
@@ -16,7 +16,6 @@ export function CircleSticker({
   /** Unique id for the text path. */
   id: string;
   text: string;
-  center?: React.ReactNode;
   color?: BrandColor;
   className?: string;
   rotate?: number;
@@ -24,11 +23,11 @@ export function CircleSticker({
   return (
     <div
       className={cn(
-        "wiggle-hover relative grid aspect-square place-items-center rounded-full border-[1.5px] border-ink text-ink shadow-[3px_3px_0_0_#000]",
+        "relative grid aspect-square rotate-[var(--r)] place-items-center rounded-full border-[1.5px] border-ink text-ink transition-[rotate] duration-500 ease-[var(--ease-bouncy)] hover:rotate-0",
         BG_CLASS[color],
         className,
       )}
-      style={{ "--r": `${rotate}deg`, transform: `rotate(${rotate}deg)` } as React.CSSProperties}
+      style={{ "--r": `${rotate}deg` } as React.CSSProperties}
       aria-hidden="true"
     >
       <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full">
@@ -41,52 +40,7 @@ export function CircleSticker({
           </textPath>
         </text>
       </svg>
-      <div className="relative">{center}</div>
+      <Sparkle className="relative h-[28%] w-[28%]" fill="var(--color-paper)" />
     </div>
-  );
-}
-
-/** Rectangular paper label, like a little name tag stuck on the page. */
-export function TagSticker({
-  children,
-  color = "paper",
-  rotate = -4,
-  className,
-}: {
-  children: React.ReactNode;
-  color?: BrandColor;
-  rotate?: number;
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "wiggle-hover inline-block rounded-[4px] border-[1.5px] border-ink px-3 py-1 font-display text-[1.6rem] leading-none text-ink shadow-[2px_2px_0_0_#000]",
-        BG_CLASS[color],
-        className,
-      )}
-      style={{ "--r": `${rotate}deg`, transform: `rotate(${rotate}deg)` } as React.CSSProperties}
-    >
-      {children}
-    </span>
-  );
-}
-
-/** Strip of translucent washi tape. Position it with utility classes. */
-export function Tape({
-  className,
-  color = "butter",
-  rotate = -6,
-}: {
-  className?: string;
-  color?: BrandColor;
-  rotate?: number;
-}) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn("tape", className)}
-      style={{ "--tape-color": `var(--color-${color})`, transform: `rotate(${rotate}deg)` } as React.CSSProperties}
-    />
   );
 }

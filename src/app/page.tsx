@@ -20,7 +20,7 @@ export default function HomePage() {
 
       <FeaturedCollection />
 
-      <section aria-labelledby="philosophy-title" className="py-24 lg:py-32">
+      <section aria-labelledby="philosophy-title" className="section">
         <div className="shell">
           <SectionHeading
             id="philosophy-title"
@@ -28,18 +28,15 @@ export default function HomePage() {
             eyebrow="what we believe"
             title={
               <>
-                Small things, <span className="squiggle">big feelings.</span>
+                Small things, <span className="highlight">big feelings.</span>
               </>
             }
-            intro="Plei is about play, nostalgia and the joy of imperfectly beautiful things. Here's how that shows up at the table."
           />
-          <div className="mt-16">
+          <div className="mt-14">
             <PillarCards pillars={homePillars} />
           </div>
         </div>
       </section>
-
-      <Marquee words={["your table", "your little world", "your favourite spoon", "your people"]} className="bg-butter" reverse tilt={1} />
 
       <LifestyleGallery />
 

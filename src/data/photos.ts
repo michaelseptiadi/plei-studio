@@ -21,7 +21,6 @@ import colors from "@/assets/photos/colors.jpg";
 import contact from "@/assets/photos/contact.jpg";
 import homeHero from "@/assets/photos/home-hero.jpg";
 import homeHeroDetail from "@/assets/photos/home-hero-detail.jpg";
-import introLooseBeads from "@/assets/photos/intro-loose-beads.jpg";
 import introTray from "@/assets/photos/intro-tray.jpg";
 import kits from "@/assets/photos/kits.jpg";
 import storyBeads from "@/assets/photos/story-beads.jpg";
@@ -53,7 +52,6 @@ export const photos = {
   contact,
   homeHero,
   homeHeroDetail,
-  introLooseBeads,
   introTray,
   kits,
   storyBeads,

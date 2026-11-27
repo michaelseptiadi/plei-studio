@@ -1,31 +1,24 @@
-import { Doodle } from "@/components/brand/Doodles";
 import { BG_CLASS, cn } from "@/lib/brand";
 import type { Pillar } from "@/data/content";
 
-const TILT = [-2, 1.5, -1, 2];
-
-/** Brand philosophy as a row of index cards (each tilts back straight on hover). */
+/** Brand philosophy as a row of color cards that lift on hover. */
 export function PillarCards({ pillars, headingLevel = "h3" }: { pillars: Pillar[]; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
       {pillars.map((p, i) => (
         <li
           key={p.title}
-          data-reveal="pop" suppressHydrationWarning
-          style={{ "--d": `${i * 100}ms`, "--r": `${TILT[i % TILT.length]}deg` } as React.CSSProperties}
+          className={cn("frame flex flex-col p-7 transition-[translate,box-shadow] duration-300 ease-[var(--ease-bouncy)] hover:-translate-y-1 hover:shadow-[var(--shadow-pop)]", BG_CLASS[p.color])}
+          data-reveal
+          suppressHydrationWarning
+          style={{ "--d": `${i * 80}ms` } as React.CSSProperties}
         >
-          <div
-            className={cn(
-              "card-print flex h-full flex-col p-7 pt-8 shadow-[var(--shadow-print)] transition-[rotate,translate,box-shadow] duration-500 ease-[var(--ease-bouncy)] rotate-[var(--r)] hover:-translate-y-1 hover:rotate-0 hover:shadow-[var(--shadow-print-lg)]",
-              BG_CLASS[p.color],
-            )}
-          >
-            <Doodle name={p.doodle} className="h-12 w-12" fill="var(--color-paper)" strokeWidth={4} />
-            <p className="eyebrow mt-7 text-[0.7rem]">{p.kicker}</p>
-            <H className="mt-2 font-heading text-[2rem] leading-[1.05]">{p.title}</H>
-            <p className="mt-4 text-[0.97rem] leading-relaxed">{p.body}</p>
-          </div>
+          <p className="font-display text-[3.2rem] leading-[0.7]" aria-hidden="true">
+            0{i + 1}
+          </p>
+          <H className="mt-8 font-heading text-[2rem] leading-[1.05]">{p.title}</H>
+          <p className="mt-3 text-[0.97rem] leading-relaxed">{p.body}</p>
         </li>
       ))}
     </ul>

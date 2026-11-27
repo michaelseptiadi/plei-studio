@@ -1,4 +1,4 @@
-/** Simple hand-drawn-style social icons. */
+/** Simple line icons for social platforms. */
 export function SocialIcon({ platform, className = "h-5 w-5" }: { platform: string; className?: string }) {
   const common = {
     viewBox: "0 0 24 24",

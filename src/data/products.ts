@@ -11,7 +11,9 @@ import { photos } from "./photos";
  *  ⚠️ Still to be supplied by the Plei team (flagged with `isPlaceholder: true`):
  *   • Product names: "Spoon No. 01" etc. are neutral catalogue numbers.
  *   • `description`, `personality` and all `details` are `null`, so the UI shows
- *     "to be confirmed" instead of inventing specifications.
+ *     "to be confirmed" instead of inventing specifications. Until a
+ *     `description` is written, the product page shows a one-line summary
+ *     built from `type` and `beads` (what's visible in the photos).
  *   • `tagline` and `note` are mood copy written from the photos. Review them
  *     before launch.
  *
@@ -46,7 +48,7 @@ const withTheSet: ImageAsset = {
 };
 const onBeadTray: ImageAsset = {
   src: photos.beadTray,
-  alt: "Spoon No. 05 and Spoon No. 06 resting in a tray of sorted beads — blue floral, pink, mint and amber — beside a pink plate",
+  alt: "Spoon No. 05 and Spoon No. 06 resting in a tray of sorted blue floral, pink, mint and amber beads beside a pink plate",
   label: "On the bead tray",
 };
 
@@ -61,6 +63,7 @@ const entries: Entry[] = [
     color: "sage",
     tagline: "Speckled, minty and a little bit extra.",
     note: "the speckled one",
+    beads: "speckled, amber, mint green, cream and pink beads",
     images: [
       {
         src: photos.products.spoon01Main,
@@ -84,6 +87,7 @@ const entries: Entry[] = [
     color: "blush",
     tagline: "Soft pinks and creamy swirls, like strawberry milk.",
     note: "strawberry milk vibes",
+    beads: "pink, cream-marbled and peach beads",
     images: [
       {
         src: photos.products.spoon02Main,
@@ -107,6 +111,7 @@ const entries: Entry[] = [
     color: "turquoise",
     tagline: "Olive and turquoise, made for pasta night.",
     note: "twirl, twirl",
+    beads: "olive green, turquoise and cream beads",
     images: [
       {
         src: photos.products.fork03Main,
@@ -129,6 +134,7 @@ const entries: Entry[] = [
     color: "butter",
     tagline: "For toast, butter and big opinions.",
     note: "toast o'clock",
+    beads: "mint, olive green, red and cream beads",
     images: [
       {
         src: photos.products.knife04Main,
@@ -151,6 +157,7 @@ const entries: Entry[] = [
     color: "turquoise",
     tagline: "Blue florals that feel like grandma's teacups.",
     note: "grandma's teacups",
+    beads: "blue-and-white floral and pink beads",
     images: [
       {
         src: photos.products.spoon05Main,
@@ -173,6 +180,7 @@ const entries: Entry[] = [
     color: "butter",
     tagline: "Warm amber with a sweet pink finish.",
     note: "honey & jam",
+    beads: "amber, mint, speckled and pink beads",
     images: [
       {
         src: photos.products.spoon06Main,
