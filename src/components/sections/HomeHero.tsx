@@ -17,7 +17,7 @@ export function HomeHero() {
 
           <h1
             id="hero-title"
-            className="enter mt-6 font-display text-[4.4rem] leading-[0.88] sm:text-[6rem] lg:text-[6.4rem] xl:text-[7.4rem]"
+            className="enter mt-6 font-display text-[3.5rem] leading-[0.95] sm:text-[4.8rem] lg:text-[5.1rem] xl:text-[5.9rem]"
             style={d(80)}
           >
             Your table, your <span className="highlight">little</span> world.
@@ -38,11 +38,11 @@ export function HomeHero() {
         <div className="enter relative grid grid-cols-5 items-end gap-4 sm:gap-6 lg:col-span-6" style={d(200)}>
           <figure className="col-span-3 rotate-[1.5deg]">
             <Photo image={heroImages.homeMain} sizes="(min-width: 1024px) 30vw, 60vw" className="frame aspect-[4/5]" priority />
-            <figcaption className="mt-2 font-display text-[1.7rem] leading-none">two of a kind</figcaption>
+            <figcaption className="mt-2 font-hand text-[1.1rem] leading-[1.6]">two of a kind</figcaption>
           </figure>
           <figure className="col-span-2 -rotate-3">
             <Photo image={heroImages.homeDetail} sizes="(min-width: 1024px) 20vw, 40vw" className="frame aspect-[4/5]" />
-            <figcaption className="mt-2 font-display text-[1.7rem] leading-none">bead by bead</figcaption>
+            <figcaption className="mt-2 font-hand text-[1.1rem] leading-[1.6]">bead by bead</figcaption>
           </figure>
           <div className="absolute -left-4 -top-8 w-24 sm:-left-8 sm:w-32">
             <CircleSticker id="hero-sticker" text="imperfectly beautiful ✿ imperfectly beautiful ✿ " />

@@ -73,7 +73,7 @@ export function ButtonLink({ href, children, variant = "primary", arrow = true, 
       <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
         {children}
         {arrow && <Arrow />}
-        <span className="sr-only">(opens in a new tab)</span>
+        <span className="sr-only">{" (opens in a new tab)"}</span>
       </a>
     );
   }

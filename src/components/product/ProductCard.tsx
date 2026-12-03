@@ -62,7 +62,7 @@ export function ProductCard({
           {/* handwritten note that pops up on hover */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-2 -top-4 z-10 translate-y-2 rotate-[4deg] scale-90 rounded-md border-[1.5px] border-ink bg-paper px-2.5 pb-0.5 pt-1 font-display text-[1.6rem] leading-none opacity-0 transition-[opacity,translate,scale] duration-300 ease-[var(--ease-bouncy)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100"
+            className="pointer-events-none absolute -right-2 -top-4 z-10 translate-y-2 rotate-[4deg] scale-90 rounded-md border-[1.5px] border-ink bg-paper px-2.5 pb-0.5 pt-1 font-hand text-[1rem] leading-[1.6] opacity-0 transition-[opacity,translate,scale] duration-300 ease-[var(--ease-bouncy)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100"
           >
             {product.note}
           </span>
@@ -70,7 +70,7 @@ export function ProductCard({
 
         <div className="mt-5 flex items-start justify-between gap-3">
           <div>
-            <Heading className="font-heading text-[2rem] leading-none">{product.name}</Heading>
+            <Heading className="font-heading text-[1.6rem] leading-tight">{product.name}</Heading>
             <p className="mt-2 text-[0.95rem] leading-snug">{product.tagline}</p>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-1.5 pt-1">

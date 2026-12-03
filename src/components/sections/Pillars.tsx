@@ -14,10 +14,10 @@ export function PillarCards({ pillars, headingLevel = "h3" }: { pillars: Pillar[
           suppressHydrationWarning
           style={{ "--d": `${i * 80}ms` } as React.CSSProperties}
         >
-          <p className="font-display text-[3.2rem] leading-[0.7]" aria-hidden="true">
+          <p className="font-display text-[2.6rem] leading-[0.8]" aria-hidden="true">
             0{i + 1}
           </p>
-          <H className="mt-8 font-heading text-[2rem] leading-[1.05]">{p.title}</H>
+          <H className="mt-8 font-heading text-[1.6rem] leading-[1.15]">{p.title}</H>
           <p className="mt-3 text-[0.97rem] leading-relaxed">{p.body}</p>
         </li>
       ))}

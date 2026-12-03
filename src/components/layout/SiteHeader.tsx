@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { primarySocial } from "@/data/site";
+import { site } from "@/data/site";
 import { MobileNav } from "./MobileNav";
 import { NavLinks } from "./NavLinks";
 import { NavList } from "./NavList";
@@ -25,18 +25,24 @@ export function SiteHeader() {
               <NavLinks />
             </Suspense>
           </nav>
-          {/* Shown once a profile URL is set in src/data/site.ts */}
-          {primarySocial.url && (
-            <a
-              href={primarySocial.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="grid h-10 w-10 place-items-center rounded-full border border-ink/20 transition-colors hover:bg-oat"
-              aria-label={`Plei Studio on ${primarySocial.platform} (opens in a new tab)`}
-            >
-              <SocialIcon platform={primarySocial.platform} />
-            </a>
-          )}
+          {/* One icon per profile that has a URL in src/data/site.ts */}
+          <ul className="flex items-center gap-2">
+            {site.socials
+              .filter((s) => s.url)
+              .map((s) => (
+                <li key={s.platform}>
+                  <a
+                    href={s.url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-ink/20 transition-colors hover:bg-oat"
+                    aria-label={`Plei Studio on ${s.platform} (opens in a new tab)`}
+                  >
+                    <SocialIcon platform={s.platform} />
+                  </a>
+                </li>
+              ))}
+          </ul>
         </div>
 
         <MobileNav />

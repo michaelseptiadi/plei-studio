@@ -1,24 +1,23 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
-import { Fillable } from "@/components/ui/Fillable";
-import { mainNav, site } from "@/data/site";
+import { mainNav, site, whatsappUrl } from "@/data/site";
 import { SocialIcon } from "./SocialIcon";
 
 const linkClass = "underline-offset-4 hover:underline";
+const pillClass = "inline-flex items-center gap-2 rounded-full border border-ink px-4 py-2 transition-colors hover:bg-ink hover:text-paper";
 
 export function SiteFooter() {
-  const { email, phone, location } = site.contact;
   return (
     <footer className="bg-turquoise pt-20 text-ink">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="font-display text-[3.4rem] leading-[0.9] sm:text-7xl">
+          <p className="font-display text-[2.7rem] leading-[1.1] sm:text-[3.6rem]">
             Your table,
             <br />
             your little world.
           </p>
-          <p className="mt-5">Beaded cutlery for everyday tables.</p>
+          <p className="mt-6">Beaded cutlery for everyday tables.</p>
           <div className="mt-8">
             <ButtonLink href="/collection">Explore the Collection</ButtonLink>
           </div>
@@ -42,23 +41,11 @@ export function SiteFooter() {
         <div className="grid gap-10 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
           <div>
             <h2 className="eyebrow mb-4">Say hi</h2>
-            <ul className="space-y-2.5">
-              <li>
-                {email ? (
-                  <a href={`mailto:${email}`} className={linkClass}>
-                    {email}
-                  </a>
-                ) : (
-                  <Fillable value={null} placeholder="[email address]" />
-                )}
-              </li>
-              <li>
-                <Fillable value={phone} placeholder="[phone / WhatsApp]" />
-              </li>
-              <li>
-                <Fillable value={location} placeholder="[studio location]" />
-              </li>
-            </ul>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={pillClass}>
+              <SocialIcon platform="WhatsApp" />
+              {site.contact.whatsapp}
+              <span className="sr-only">{" on WhatsApp (opens in a new tab)"}</span>
+            </a>
           </div>
           <div>
             <h2 className="eyebrow mb-4">Follow along</h2>
@@ -70,11 +57,11 @@ export function SiteFooter() {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-ink px-4 py-2 transition-colors hover:bg-ink hover:text-paper"
+                      className={pillClass}
                     >
                       <SocialIcon platform={s.platform} />
                       {s.handle ?? s.platform}
-                      <span className="sr-only">(opens in a new tab)</span>
+                      <span className="sr-only">{" (opens in a new tab)"}</span>
                     </a>
                   </li>
                 ) : (

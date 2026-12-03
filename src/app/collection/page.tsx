@@ -34,7 +34,7 @@ export default function CollectionPage() {
             <p className="eyebrow enter" style={d(0)}>
               the collection · {products.length} pieces
             </p>
-            <h1 id="collection-title" className="enter mt-5 font-display text-[4.8rem] leading-[0.82] sm:text-[6.6rem] lg:text-[7.4rem]" style={d(80)}>
+            <h1 id="collection-title" className="enter mt-5 font-display text-[3.8rem] leading-[0.95] sm:text-[5.3rem] lg:text-[5.9rem]" style={d(80)}>
               The Collection
             </h1>
             <p className="enter mt-8 max-w-md text-lg leading-relaxed" style={d(160)}>
@@ -89,7 +89,7 @@ export default function CollectionPage() {
               <li key={p.slug} data-reveal suppressHydrationWarning style={d(i * 80)}>
                 <figure>
                   <Photo image={p.images[1]} sizes="(min-width: 1024px) 15vw, 33vw" className="frame aspect-[3/4] bg-paper" />
-                  <figcaption className="mt-2 font-display text-[1.6rem] leading-none">no. {p.index}</figcaption>
+                  <figcaption className="mt-2 font-hand text-[1.05rem] leading-[1.6]">no. {p.index}</figcaption>
                 </figure>
               </li>
             ))}
@@ -111,7 +111,7 @@ export default function CollectionPage() {
             </p>
             <ul className="mt-8 space-y-3" data-reveal suppressHydrationWarning style={d(160)}>
               {notes.map((n) => (
-                <li key={n} className="flex items-center gap-3 font-heading text-[1.7rem] leading-tight">
+                <li key={n} className="flex items-center gap-3 font-heading text-[1.35rem] leading-tight">
                   <Sparkle className="h-5 w-5" fill="var(--color-paper)" />
                   {n}
                 </li>

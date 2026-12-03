@@ -10,7 +10,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
 
   return (
     <section className="shell flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
-      <h1 className="font-heading text-5xl sm:text-6xl">Well, that was a happy little mistake.</h1>
+      <h1 className="font-heading text-[2.4rem] leading-[1.15] sm:text-[3rem]">Well, that was a happy little mistake.</h1>
       <div className="mt-9 flex flex-wrap justify-center gap-4">
         <button
           type="button"

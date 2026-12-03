@@ -31,6 +31,17 @@ export const metadata: Metadata = {
   },
 };
 
+/** Tells search engines which social profiles belong to Plei Studio. */
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  telephone: site.contact.whatsapp,
+  sameAs: site.socials.flatMap((s) => (s.url ? [s.url] : [])),
+};
+
 export const viewport: Viewport = {
   themeColor: "#73CAC3",
   colorScheme: "light",
@@ -40,6 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

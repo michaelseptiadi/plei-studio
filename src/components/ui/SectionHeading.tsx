@@ -14,12 +14,12 @@ type SectionHeadingProps = {
 };
 
 const SIZE = {
-  md: "text-[2.4rem] sm:text-5xl",
-  lg: "text-[2.8rem] sm:text-6xl lg:text-[4rem]",
-  xl: "text-[3.4rem] sm:text-7xl lg:text-[5.5rem]",
+  md: "text-[1.9rem] sm:text-[2.4rem]",
+  lg: "text-[2.25rem] sm:text-[3rem] lg:text-[3.2rem]",
+  xl: "text-[2.7rem] sm:text-[3.6rem] lg:text-[4.4rem]",
 };
 
-/** Eyebrow + title (AC Real Adult) + optional intro (Lekton). */
+/** Eyebrow + title (heading font) + optional intro (body font). */
 export function SectionHeading({ eyebrow, title, intro, align = "left", as: Tag = "h2", size = "lg", className, id }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)} data-reveal suppressHydrationWarning>
@@ -29,7 +29,7 @@ export function SectionHeading({ eyebrow, title, intro, align = "left", as: Tag 
           {eyebrow}
         </p>
       )}
-      <Tag id={id} className={cn("font-heading leading-[1.02] tracking-tight", SIZE[size])}>
+      <Tag id={id} className={cn("font-heading leading-[1.15]", SIZE[size])}>
         {title}
       </Tag>
       {intro && <div className={cn("mt-6 max-w-xl text-[1.05rem] leading-relaxed", align === "center" && "mx-auto")}>{intro}</div>}

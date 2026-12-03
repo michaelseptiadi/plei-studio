@@ -33,7 +33,7 @@ export default function OurStoryPage() {
           <p className="eyebrow enter" style={d(0)}>
             our story
           </p>
-          <h1 id="story-title" className="enter mx-auto mt-5 max-w-5xl font-display text-[4.4rem] leading-[0.85] sm:text-[6.4rem] lg:text-[7.6rem]" style={d(80)}>
+          <h1 id="story-title" className="enter mx-auto mt-5 max-w-5xl font-display text-[3.5rem] leading-[0.95] sm:text-[5.1rem] lg:text-[6.1rem]" style={d(80)}>
             Hello, we&apos;re <span className="highlight">Plei.</span>
           </h1>
           <p className="enter mx-auto mt-8 max-w-xl text-lg leading-relaxed" style={d(160)}>
@@ -46,7 +46,7 @@ export default function OurStoryPage() {
             <li key={p.caption} className={p.tilt}>
               <figure>
                 <Photo image={p.image} sizes="(min-width: 1280px) 400px, 33vw" className="frame aspect-[4/5]" priority={i === 1} />
-                <figcaption className="mt-2 font-display text-[1.25rem] leading-none sm:text-[1.9rem]">{p.caption}</figcaption>
+                <figcaption className="mt-2 font-hand text-[0.9rem] leading-[1.6] sm:text-[1.25rem]">{p.caption}</figcaption>
               </figure>
             </li>
           ))}
@@ -61,11 +61,11 @@ export default function OurStoryPage() {
           </div>
 
           <div className="space-y-8 lg:col-span-7 lg:col-start-6" data-reveal suppressHydrationWarning>
-            <p className="font-heading text-[2rem] leading-[1.15] sm:text-[2.4rem]">
+            <p className="font-heading text-[1.6rem] leading-[1.25] sm:text-[1.9rem]">
               Hands-on experiences, self-expression and the joy of making imperfectly beautiful things.
             </p>
             <PlaceholderCopy label="origin story to come">Our origin story will go here.</PlaceholderCopy>
-            <p className="font-display text-[2rem] leading-none">with love, the Plei Studio team</p>
+            <p className="font-hand text-[1.3rem] leading-[1.6]">with love, the Plei Studio team</p>
           </div>
         </div>
       </section>
@@ -86,11 +86,11 @@ export default function OurStoryPage() {
                 data-reveal
                 suppressHydrationWarning
               >
-                <span className={cn("grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-ink font-display text-[1.7rem]", BG_CLASS[p.color])} aria-hidden="true">
+                <span className={cn("grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-ink font-display text-[1.35rem]", BG_CLASS[p.color])} aria-hidden="true">
                   0{i + 1}
                 </span>
                 <div>
-                  <h3 className="font-heading text-[2.2rem] leading-tight sm:text-[2.5rem]">{p.title}</h3>
+                  <h3 className="font-heading text-[1.75rem] leading-tight sm:text-[2rem]">{p.title}</h3>
                 </div>
                 <p className="max-w-xl sm:col-start-2 lg:col-start-3">{p.body}</p>
               </li>
@@ -109,11 +109,11 @@ export default function OurStoryPage() {
             <div className="lg:col-span-7" data-reveal suppressHydrationWarning>
               <div className="frame bg-paper">
                 <div className="bg-blush px-6 pb-4 pt-5 text-center">
-                  <p className="font-heading text-5xl leading-none">HELLO</p>
-                  <p className="eyebrow mt-1">my name is</p>
+                  <p className="text-[2rem] font-bold leading-none tracking-[0.14em]">HELLO</p>
+                  <p className="eyebrow mt-2">my name is</p>
                 </div>
                 <div className="border-y-[1.5px] border-ink px-6 py-6 text-center">
-                  <p className="font-display text-[4.5rem] leading-[0.85]">Plei</p>
+                  <p className="font-hand text-[2.9rem] leading-[1.6]">Plei</p>
                 </div>
                 <blockquote className="px-7 py-6 text-[1.05rem] leading-relaxed sm:px-9">
                   <p>“{brandPerson}”</p>
@@ -124,10 +124,10 @@ export default function OurStoryPage() {
             {/* table rules */}
             <div className="lg:col-span-5" data-reveal suppressHydrationWarning style={d(100)}>
               <div className="frame bg-butter p-7 sm:p-8">
-                <h3 className="font-heading text-[2.4rem] leading-none">Table rules</h3>
+                <h3 className="font-heading text-[1.9rem] leading-none">Table rules</h3>
                 <ol className="mt-5">
                   {tableRules.map((r, i) => (
-                    <li key={r} className="flex gap-3 border-b border-dashed border-ink/30 py-3 font-display text-[1.75rem] leading-[1.1] last:border-b-0">
+                    <li key={r} className="flex gap-3 border-b border-dashed border-ink/30 py-3 font-hand text-[1.1rem] leading-[1.6] last:border-b-0">
                       <span>{i + 1}.</span>
                       <span>{r}</span>
                     </li>
@@ -142,7 +142,7 @@ export default function OurStoryPage() {
             <p className="eyebrow">our mood, in words</p>
             <ul className="mt-4 flex flex-wrap gap-2.5">
               {moodWords.map((w, i) => (
-                <li key={w} className={cn("rounded-full border-[1.5px] border-ink px-4 py-1 font-display text-[1.6rem] leading-tight", MOOD_COLORS[i % MOOD_COLORS.length])}>
+                <li key={w} className={cn("rounded-full border-[1.5px] border-ink px-4 pb-[0.35em] pt-[0.05em] font-display text-[1.25rem] leading-snug", MOOD_COLORS[i % MOOD_COLORS.length])}>
                   {w}
                 </li>
               ))}

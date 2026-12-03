@@ -29,7 +29,7 @@ export function BrandIntro() {
 
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Plei Studio in three words">
             {identityWords.map((w, i) => (
-              <li key={w} className={`rounded-full border-[1.5px] border-ink px-4 py-1 font-display text-[1.6rem] leading-tight ${WORD_COLORS[i % WORD_COLORS.length]}`}>
+              <li key={w} className={`rounded-full border-[1.5px] border-ink px-4 pb-[0.35em] pt-[0.05em] font-display text-[1.25rem] leading-snug ${WORD_COLORS[i % WORD_COLORS.length]}`}>
                 {w}
               </li>
             ))}

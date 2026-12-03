@@ -73,7 +73,7 @@ public/brand/          logo SVGs (horizontal + stacked)
 
 ## Brand system
 
-Colors come from the **Plei Studio brand color palette**. Fonts and the logo come from the **Brand Guideline v1.0** (`Plei Studio.pdf`). Only these eight colors, plus transparency, are used across the site.
+Colors come from the **Plei Studio brand color palette**. The logo comes from the **Brand Guideline v1.0** (`Plei Studio.pdf`). Only these eight colors, plus transparency, are used across the site.
 
 **Colors** (Tailwind names in brackets):
 
@@ -88,13 +88,18 @@ To change a color, edit the `@theme` block in `src/styles/globals.css`. Every co
 
 **Typography:**
 
-| Role | Brand font | Used for | Status |
-| --- | --- | --- | --- |
-| `font-display` | AC Real Adult | big page titles | ⚠️ stand-in: *Nanum Pen Script* |
-| `font-heading` | AC Real Adult | section titles & sub-headings | ⚠️ stand-in: *Nanum Pen Script* |
-| `font-body` | Lekton | body copy, labels | ✅ loaded from Google Fonts |
+| Role | Font | Used for |
+| --- | --- | --- |
+| `font-display` | Yuji Boku | big page titles |
+| `font-heading` | Yuji Boku | section titles & sub-headings |
+| `font-hand` | Homemade Apple | handwritten captions & notes |
+| `font-body` | IBM Plex Mono | body copy, labels, buttons |
 
-Both fonts load in `src/app/fonts.ts`. The "PLEI STUDIO" hand-lettering (Loisa's Handwriting) only appears in the logo, which is an SVG, so it needs no font file.
+All three come from Google Fonts and are self-hosted at build time by `next/font` (`src/app/fonts.ts`), so no font files need to be added. The "PLEI STUDIO" hand-lettering only appears in the logo, which is an SVG.
+
+Two quirks to keep in mind when adding text:
+- **Homemade Apple** has tall loops above and below the line. Give it a line-height of about `leading-[1.6]` and keep sizes small (around `text-[1rem]` to `text-[1.4rem]`).
+- **Yuji Boku** sits slightly low in its line box. In bordered pills, use a little less padding on top than at the bottom (see the word chips in `BrandIntro.tsx`).
 
 **Logo:** vectorised from the guideline artwork (`src/components/brand/logo-paths.ts`, `public/brand/*.svg`). `<Logo boxed />` gives the turquoise lock-up and `<Logo variant="stacked" />` the stacked version.
 
@@ -113,23 +118,16 @@ There are no hand-drawn doodles, tape, polaroids or paper textures.
 
 ## Replacing placeholder content
 
-Everything that wasn't provided is a **clearly marked placeholder**. Nothing was invented as fact: no product names, specs, contact details, social URLs or founder story. In the UI, placeholders appear as dashed "fillable" text and small turquoise *details tbc* labels.
+Everything that wasn't provided is a **clearly marked placeholder**. Nothing was invented as fact: no product names, specs or founder story. In the UI, placeholders appear as dashed "fillable" text and small turquoise *details tbc* labels.
 
-### 1. Brand font: AC Real Adult
-AC Real Adult isn't on Google Fonts, so it's self-hosted from a licensed font file, which hasn't been supplied yet.
-1. Put the file at `src/app/fonts/ac-real-adult.woff2` (`.otf` or `.ttf` also work; change the path to match).
-2. In `src/app/fonts.ts`, uncomment the `localFont` import and the `acRealAdult` block, then delete the Nanum Pen Script stand-in.
-
-Every heading switches over automatically. Headline sizes may need a small adjustment afterwards.
-
-### 2. Products: `src/data/products.ts`
+### 1. Products: `src/data/products.ts`
 The six pieces in the photos: four spoons (`Spoon No. 01`, `02`, `05`, `06`), `Fork No. 03` and `Knife No. 04`. Their names are neutral catalogue numbers. For each piece:
 - set `name`, `type`, `tagline`, `description`, `personality`
 - fill in `details` (`material`, `dimensions`, `colors`, `features`, `care`); any field left `null` shows *"to be confirmed"*
 - set `isPlaceholder: false`
 - keep `slug` URL-friendly, since it becomes `/collection/<slug>`
 
-### 3. Photography
+### 2. Photography
 The site uses the four Plei Studio photos (bead tray, cushion, little bowl, table set) and crops of them, stored in `src/assets/photos/`. All of them are imported in `src/data/photos.ts`.
 
 Every image is an `ImageAsset`: `{ src, alt, label?, focus? }`.
@@ -145,10 +143,12 @@ Static imports give `next/image` the size and a blur-up preview, and it serves A
 
 Several product shots are crops of group photos. Fork No. 03 and Knife No. 04 only appear in the table-set photo, so their product shots also show neighbouring pieces. Individual shots of each piece would make the product pages stronger.
 
-### 4. Contact & socials: `src/data/site.ts`
-Fill in `contact.email`, `contact.phone`, `contact.location` and each entry in `socials` (`handle`, `url`). The header Instagram icon and the "Follow Plei Studio" buttons switch on automatically once a URL is set.
+### 3. Contact & socials: `src/data/site.ts`
+Contact is by WhatsApp only: `contact.whatsapp` holds the number as displayed, and `whatsappUrl` turns it into a `wa.me` chat link. It's used by the Contact page ("Chat on WhatsApp" button and the first card) and the footer. There is no email or address on the site.
 
-### 5. Our Story
+The Instagram (`@plei.studioo`) and TikTok (`@pleistudio`) profiles are set in `socials`. Every profile with a `url` appears in the header icons, the mobile menu, the home "Come play with us" section, the footer, the Contact page cards and the Organization structured data (`sameAs`) in `src/app/layout.tsx`. The first entry is the main one: the "Follow Plei Studio" button and the home photo grid link to it.
+
+### 4. Our Story
 The origin story wasn't provided. The placeholder lives in `src/app/our-story/page.tsx` (the *"origin story to come"* block in **The beginning**). The brand statement and "Plei as a person" text are quoted directly from the guideline.
 
 ### Copy to review before launch

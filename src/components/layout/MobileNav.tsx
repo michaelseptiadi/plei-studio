@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { mainNav, site } from "@/data/site";
+import { SocialIcon } from "./SocialIcon";
+
+const socials = site.socials.filter((s) => s.url);
 
 /**
  * Mobile navigation built on the native <dialog> element:
@@ -86,9 +89,10 @@ export function MobileNav() {
             <ul className="border-t border-ink/10">
               {[{ label: "Home", href: "/" }, ...mainNav].map((item) => (
                 <li key={item.href} className="border-b border-ink/10">
-                  <Link href={item.href} onClick={close} className="flex items-center justify-between py-5 font-display text-5xl leading-none">
+                  <Link href={item.href} onClick={close} className="flex items-center justify-between pb-6 pt-4 font-display text-[2.4rem] leading-none">
                     {item.label}
-                    <svg viewBox="0 0 24 14" className="h-3.5 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {/* The display font sits low in its line box; drop the arrow to match */}
+                    <svg viewBox="0 0 24 14" className="h-3.5 w-6 translate-y-[0.13em]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M1 7h21M16 1.5 22 7l-6 5.5" />
                     </svg>
                   </Link>
@@ -97,8 +101,28 @@ export function MobileNav() {
             </ul>
           </nav>
 
+          {socials.length > 0 && (
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3" aria-label="Follow Plei Studio">
+              {socials.map((s) => (
+                <li key={s.platform}>
+                  <a
+                    href={s.url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={close}
+                    className="inline-flex items-center gap-2 py-1 underline decoration-ink/30 underline-offset-4"
+                  >
+                    <SocialIcon platform={s.platform} />
+                    {s.handle ?? s.platform}
+                    <span className="sr-only">{` on ${s.platform} (opens in a new tab)`}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+
           <div className="mt-auto pt-14">
-            <p className="font-heading text-3xl">{site.tagline}</p>
+            <p className="font-heading text-[1.5rem] leading-snug">{site.tagline}</p>
             <p className="mt-2 text-sm">{site.descriptor}</p>
           </div>
         </div>

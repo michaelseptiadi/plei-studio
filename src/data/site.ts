@@ -1,12 +1,6 @@
 import type { NavItem, SocialLink } from "@/lib/types";
 
-/**
- * Site-wide settings & contact details.
- *
- * ⚠️ PLACEHOLDERS: contact details and social links were not provided, so they
- * are `null`. The UI shows a clearly marked placeholder wherever a value is
- * missing. Fill these in and the site updates everywhere automatically.
- */
+/** Site-wide settings, contact number and social links. Edit here and the site updates everywhere. */
 export const site = {
   name: "Plei Studio",
   descriptor: "Creative Experience Studio",
@@ -23,14 +17,13 @@ export const site = {
   announcement: "meet our beaded cutlery collection",
 
   contact: {
-    email: null as string | null, // PLACEHOLDER, e.g. "hello@your-domain.com"
-    phone: null as string | null, // PLACEHOLDER: phone / WhatsApp number
-    location: null as string | null, // PLACEHOLDER: city or studio address
+    /** WhatsApp number as displayed. Links use the digits only (see whatsappUrl). */
+    whatsapp: "+62 895 6353 91079",
   },
 
   socials: [
-    { platform: "Instagram", handle: null, url: null }, // PLACEHOLDER
-    { platform: "TikTok", handle: null, url: null }, // PLACEHOLDER
+    { platform: "Instagram", handle: "@plei.studioo", url: "https://www.instagram.com/plei.studioo/" },
+    { platform: "TikTok", handle: "@pleistudio", url: "https://www.tiktok.com/@pleistudio" },
   ] as SocialLink[],
 
 };
@@ -42,3 +35,6 @@ export const mainNav: NavItem[] = [
 ];
 
 export const primarySocial = site.socials[0];
+
+/** Opens a WhatsApp chat: "+62 895 6353 91079" → "https://wa.me/62895635391079" */
+export const whatsappUrl = `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`;

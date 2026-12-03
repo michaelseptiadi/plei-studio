@@ -28,13 +28,16 @@
   --breakpoint-xs: 30rem;
 }
 
-/* Font stacks: two brand typefaces, both loaded in src/app/fonts.ts.
-   AC Real Adult covers both heading roles: `font-display` for big titles,
-   `font-heading` for section titles & sub-headings. Lekton is the body face. */
+/* Font stacks: three typefaces, all loaded in src/app/fonts.ts.
+   Yuji Boku covers both title roles: `font-display` for big page titles,
+   `font-heading` for section titles & sub-headings. Homemade Apple is for
+   handwritten captions & notes (`font-hand`); its loops are tall, so give it
+   a line-height of about 1.6. IBM Plex Mono is the body face. */
 @theme inline {
-  --font-display: var(--font-ac-real-adult), "Bradley Hand", cursive;
-  --font-heading: var(--font-ac-real-adult), "Bradley Hand", cursive;
-  --font-body: var(--font-lekton), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-yuji-boku), "Bradley Hand", cursive;
+  --font-heading: var(--font-yuji-boku), "Bradley Hand", cursive;
+  --font-hand: var(--font-homemade-apple), "Bradley Hand", cursive;
+  --font-body: var(--font-ibm-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 /* ==========================================================================
@@ -119,7 +122,7 @@
     padding-top: 0;
   }
 
-  /* Small uppercase label (Lekton) */
+  /* Small uppercase label (IBM Plex Mono) */
   .eyebrow {
     font-family: var(--font-body);
     font-size: 0.75rem;
@@ -227,19 +230,19 @@
   }
 }
 
-/* Word band that moves only as you scroll past it (no constant motion). */
+/* Running word band (src/components/brand/Marquee.tsx). The track holds two
+   identical copies, so sliding it by -50% loops seamlessly. Change the speed
+   with --marquee-duration: a bigger number is slower. Pauses on hover. */
 .marquee-track {
   display: flex;
   width: max-content;
-  gap: 2.5rem;
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .marquee-track {
-      animation: plei-marquee linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: plei-marquee var(--marquee-duration, 60s) linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
   }
 }
 @keyframes plei-marquee {
@@ -247,7 +250,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(-22%);
+    transform: translateX(-50%);
   }
 }
 

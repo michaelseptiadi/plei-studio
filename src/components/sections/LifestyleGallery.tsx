@@ -39,7 +39,7 @@ export function LifestyleGallery() {
                 style={{ "--d": `${(i % 3) * 80}ms` } as React.CSSProperties}
               >
                 <Photo image={m.image} sizes={l.sizes} className={cn("frame", l.aspect)} />
-                <figcaption className="mt-2 font-display text-[1.7rem] leading-none sm:text-[1.9rem]">{m.caption}</figcaption>
+                <figcaption className="mt-2 font-hand text-[1.1rem] leading-[1.6] sm:text-[1.25rem]">{m.caption}</figcaption>
               </figure>
             );
           })}

@@ -96,10 +96,10 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
             )}
           </div>
 
-          <h1 id="product-title" className="enter mt-5 font-display text-[4.4rem] leading-[0.85] sm:text-[5.6rem]" style={{ "--d": "140ms" } as React.CSSProperties}>
+          <h1 id="product-title" className="enter mt-5 font-display text-[3.5rem] leading-[0.95] sm:text-[4.5rem]" style={{ "--d": "140ms" } as React.CSSProperties}>
             {product.name}
           </h1>
-          <p className="enter mt-4 font-heading text-[1.9rem] leading-tight" style={{ "--d": "200ms" } as React.CSSProperties}>
+          <p className="enter mt-4 font-heading text-[1.5rem] leading-tight" style={{ "--d": "200ms" } as React.CSSProperties}>
             {product.tagline}
           </p>
 
@@ -112,7 +112,7 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
 
           <div className="enter frame mt-6 bg-butter p-6" style={{ "--d": "320ms" } as React.CSSProperties}>
             <p className="eyebrow text-[0.7rem]">if this piece were a person…</p>
-            <p className="mt-3 font-heading text-[1.65rem] leading-snug">
+            <p className="mt-3 font-heading text-[1.3rem] leading-snug">
               <Fillable value={product.personality} placeholder="…they'd be [personality to come]." />
             </p>
           </div>
@@ -142,12 +142,12 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
             {inUse && (
               <figure className="col-span-3 -rotate-1">
                 <Photo image={inUse} sizes="(min-width: 1024px) 34vw, 60vw" className="frame aspect-[4/5]" />
-                <figcaption className="mt-2 font-display text-[1.8rem] leading-none">in its happy place</figcaption>
+                <figcaption className="mt-2 font-hand text-[1.15rem] leading-[1.6]">in its happy place</figcaption>
               </figure>
             )}
             <figure className="col-span-2 rotate-2">
               <Photo image={styled} sizes="(min-width: 1024px) 22vw, 40vw" className="frame aspect-[3/4]" />
-              {styled.label && <figcaption className="mt-2 font-display text-[1.8rem] leading-none">{styled.label.toLowerCase()}</figcaption>}
+              {styled.label && <figcaption className="mt-2 font-hand text-[1.15rem] leading-[1.6]">{styled.label.toLowerCase()}</figcaption>}
             </figure>
           </div>
         </div>

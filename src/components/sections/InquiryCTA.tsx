@@ -27,7 +27,7 @@ export function InquiryCTA({
             <Sparkle className="h-3.5 w-3.5" fill="var(--color-paper)" />
             {eyebrow}
           </p>
-          <h2 className="mx-auto mt-4 max-w-2xl font-heading text-[2.6rem] leading-[1.02] sm:text-6xl">{title}</h2>
+          <h2 className="mx-auto mt-4 max-w-2xl font-heading text-[2.1rem] leading-[1.15] sm:text-[3rem]">{title}</h2>
           <p className="mx-auto mt-5 max-w-md">{body}</p>
           <div className="mt-8 flex justify-center">
             <ButtonLink href={href}>{cta}</ButtonLink>
