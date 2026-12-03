@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { site } from "@/data/site";
+import { site, whatsappUrl } from "@/data/site";
 import { MobileNav } from "./MobileNav";
 import { NavLinks } from "./NavLinks";
 import { NavList } from "./NavList";
@@ -43,6 +43,16 @@ export function SiteHeader() {
                 </li>
               ))}
           </ul>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 rounded-full border-[1.5px] border-ink bg-ink px-4 py-2.5 text-[0.85rem] font-bold text-paper transition-[translate,box-shadow] duration-300 ease-[var(--ease-bouncy)] hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--color-turquoise)] lg:inline-flex"
+          >
+            <SocialIcon platform="WhatsApp" className="h-4 w-4" />
+            Chat with us
+            <span className="sr-only">{" on WhatsApp (opens in a new tab)"}</span>
+          </a>
         </div>
 
         <MobileNav />

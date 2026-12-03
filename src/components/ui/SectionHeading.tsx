@@ -1,4 +1,3 @@
-import { Sparkle } from "@/components/brand/Sparkle";
 import { cn } from "@/lib/brand";
 
 type SectionHeadingProps = {
@@ -24,10 +23,7 @@ export function SectionHeading({ eyebrow, title, intro, align = "left", as: Tag 
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)} data-reveal suppressHydrationWarning>
       {eyebrow && (
-        <p className={cn("eyebrow mb-4 flex items-center gap-2", align === "center" && "justify-center")}>
-          <Sparkle className="h-3.5 w-3.5" />
-          {eyebrow}
-        </p>
+        <p className="eyebrow mb-4">{eyebrow}</p>
       )}
       <Tag id={id} className={cn("font-heading leading-[1.15]", SIZE[size])}>
         {title}

@@ -10,6 +10,7 @@ import { Fillable } from "@/components/ui/Fillable";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { photos } from "@/data/photos";
 import { getProduct, getRelatedProducts, products } from "@/data/products";
+import { whatsappLink } from "@/data/site";
 import type { ImageAsset } from "@/lib/types";
 
 /**
@@ -117,15 +118,12 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
             </p>
           </div>
 
-          <div className="enter mt-9 flex flex-wrap items-center gap-x-7 gap-y-4" style={{ "--d": "380ms" } as React.CSSProperties}>
-            <ButtonLink href="/contact">Ask about this piece</ButtonLink>
-            <ButtonLink href="/collection" variant="text" arrow={false}>
-              Back to the collection
+          <div className="enter mt-9" style={{ "--d": "380ms" } as React.CSSProperties}>
+            <ButtonLink href={whatsappLink(`Hi Plei Studio! I'm curious about ${product.name}.`)} external>
+              Ask about this piece
             </ButtonLink>
+            <p className="mt-3 text-sm">Opens a chat with us on WhatsApp.</p>
           </div>
-          <p className="enter mt-6 text-sm" style={{ "--d": "420ms" } as React.CSSProperties}>
-            Not for sale online yet. Just say hi.
-          </p>
         </div>
       </section>
 
@@ -162,10 +160,10 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
               All pieces
             </ButtonLink>
           </div>
-          <ul className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-8">
             {related.map((p, i) => (
               <li key={p.slug}>
-                <ProductCard product={p} index={i} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+                <ProductCard product={p} index={i} sizes="(min-width: 1024px) 30vw, 50vw" />
               </li>
             ))}
           </ul>

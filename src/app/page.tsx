@@ -3,11 +3,9 @@ import { BrandIntro } from "@/components/sections/BrandIntro";
 import { FeaturedCollection } from "@/components/sections/FeaturedCollection";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { InquiryCTA } from "@/components/sections/InquiryCTA";
-import { LifestyleGallery } from "@/components/sections/LifestyleGallery";
-import { PillarCards } from "@/components/sections/Pillars";
+import { MoreWays } from "@/components/sections/MoreWays";
 import { SocialPreview } from "@/components/sections/SocialPreview";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { homePillars, marqueeWords } from "@/data/content";
+import { marqueeWords } from "@/data/content";
 
 export default function HomePage() {
   return (
@@ -20,25 +18,7 @@ export default function HomePage() {
 
       <FeaturedCollection />
 
-      <section aria-labelledby="philosophy-title" className="section">
-        <div className="shell">
-          <SectionHeading
-            id="philosophy-title"
-            align="center"
-            eyebrow="what we believe"
-            title={
-              <>
-                Small things, <span className="highlight">big feelings.</span>
-              </>
-            }
-          />
-          <div className="mt-14">
-            <PillarCards pillars={homePillars} />
-          </div>
-        </div>
-      </section>
-
-      <LifestyleGallery />
+      <MoreWays />
 
       <SocialPreview />
 

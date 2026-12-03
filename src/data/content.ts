@@ -57,45 +57,39 @@ export const pillars: Pillar[] = [
   },
 ];
 
-/** Shorter set used on the homepage. */
-export const homePillars = [
-  { ...pillars[0], title: "Play first" },
-  { ...pillars[1], title: "A little nostalgic" },
-  {
-    title: "Everyday moments",
-    body: "Made to use every day, not saved for guests.",
-    color: "blush" as BrandColor,
-  },
-  { ...pillars[3], title: "Imperfectly beautiful" },
-];
+export type Offering = {
+  title: string;
+  body: string;
+  /** Typed into WhatsApp when the card is tapped */
+  message: string;
+  color: BrandColor;
+  image: ImageAsset;
+};
 
-export type Moment = { image: ImageAsset; caption: string };
-
-/** Lifestyle gallery: "moments around the table". The first image is the large feature. */
-export const moments: Moment[] = [
+/** "More ways to play" on the homepage: everything Plei does besides the cutlery. */
+export const offerings: Offering[] = [
   {
-    caption: "the whole set",
-    image: {
-      src: photos.tableSet,
-      alt: "A beaded spoon, fork, smaller spoon and knife laid side by side on a white table beside a ceramic bowl",
-    },
+    title: "DIY bead kits",
+    body: "Bead your own cutlery at home.",
+    message: "Hi Plei Studio! I'd love to know more about the DIY bead kits.",
+    color: "butter",
+    image: { src: photos.allTheColors, alt: "A tray compartment full of amber, honey and jade-green beads next to a spoon" },
   },
   {
-    caption: "a little bowl moment",
-    image: {
-      src: photos.bowlDuo,
-      alt: "Two beaded spoons resting together in a small grey ceramic bowl on a cream quilted cushion",
-    },
-  },
-  {
-    caption: "off the bead tray",
+    title: "Workshops",
+    body: "Come bead your own cutlery with us.",
+    message: "Hi Plei Studio! I'd love to join a workshop.",
+    color: "turquoise",
     image: {
       src: photos.beadTray,
-      alt: "Two beaded spoons lying in a tray of sorted beads in blue floral, pink, mint and amber, beside a pink plate",
+      alt: "Two beaded spoons lying in a tray of sorted beads in blue floral, pink, mint and amber",
     },
   },
   {
-    caption: "happy little mess",
+    title: "Custom & gifts",
+    body: "A set made just for someone special.",
+    message: "Hi Plei Studio! I'd like to ask about a custom or gift order.",
+    color: "blush",
     image: {
       src: photos.cushionDuo,
       alt: "Two beaded spoons on a cream quilted cushion surrounded by loose beads",
@@ -103,11 +97,11 @@ export const moments: Moment[] = [
     },
   },
   {
-    caption: "all the colors",
-    image: {
-      src: photos.allTheColors,
-      alt: "A tray compartment full of amber, honey and jade-green beads next to a spoon",
-    },
+    title: "Pop-ups & events",
+    body: "Find us at pop-ups and markets.",
+    message: "Hi Plei Studio! Where's your next pop-up?",
+    color: "sage",
+    image: { src: photos.collectionHandles, alt: "Four colorful beaded cutlery handles side by side on a white table" },
   },
 ];
 
@@ -167,7 +161,7 @@ export const inquiryTopics = [
   },
   {
     title: "Press & just saying hi",
-    body: "Our inbox is a friendly place.",
+    body: "Our DMs are a friendly place.",
     color: "sage" as BrandColor,
   },
 ];

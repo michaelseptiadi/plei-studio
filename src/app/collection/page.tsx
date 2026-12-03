@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sparkle } from "@/components/brand/Sparkle";
+import { Bead } from "@/components/brand/Bead";
 import { CircleSticker } from "@/components/brand/Sticker";
 import { Photo } from "@/components/media/Photo";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -71,10 +71,10 @@ export default function CollectionPage() {
             )}
           </div>
 
-          <ul className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-8">
             {products.map((p, i) => (
               <li key={p.slug}>
-                <ProductCard product={p} index={i} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+                <ProductCard product={p} index={i} sizes="(min-width: 1024px) 30vw, 50vw" />
               </li>
             ))}
           </ul>
@@ -112,7 +112,7 @@ export default function CollectionPage() {
             <ul className="mt-8 space-y-3" data-reveal suppressHydrationWarning style={d(160)}>
               {notes.map((n) => (
                 <li key={n} className="flex items-center gap-3 font-heading text-[1.35rem] leading-tight">
-                  <Sparkle className="h-5 w-5" fill="var(--color-paper)" />
+                  <Bead className="h-3 w-3" fill="var(--color-paper)" />
                   {n}
                 </li>
               ))}
@@ -124,7 +124,7 @@ export default function CollectionPage() {
       <InquiryCTA
         eyebrow="see something you love?"
         title="Ask us about a piece."
-        body="Not for sale online yet. Tell us which piece caught your eye."
+        body="Tell us which one caught your eye."
         cta="Ask about a piece"
         color="blush"
       />

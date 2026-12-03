@@ -1,6 +1,6 @@
 import { BG_CLASS, cn } from "@/lib/brand";
 import type { BrandColor } from "@/lib/types";
-import { Sparkle } from "./Sparkle";
+import { Bead } from "./Bead";
 
 /**
  * Round sticker with text running around the edge. Use one per page at most.
@@ -40,7 +40,7 @@ export function CircleSticker({
           </textPath>
         </text>
       </svg>
-      <Sparkle className="relative h-[28%] w-[28%]" fill="var(--color-paper)" />
+      <Bead className="relative h-[14%] w-[14%]" fill="var(--color-paper)" />
     </div>
   );
 }

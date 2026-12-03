@@ -36,5 +36,13 @@ export const mainNav: NavItem[] = [
 
 export const primarySocial = site.socials[0];
 
-/** Opens a WhatsApp chat: "+62 895 6353 91079" → "https://wa.me/62895635391079" */
-export const whatsappUrl = `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`;
+/**
+ * Opens a WhatsApp chat with Plei Studio, optionally with a message already typed:
+ * whatsappLink("Hi!") → "https://wa.me/62895635391079?text=Hi!"
+ */
+export function whatsappLink(message?: string) {
+  const base = `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+export const whatsappUrl = whatsappLink();

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { mainNav, site } from "@/data/site";
+import { mainNav, site, whatsappUrl } from "@/data/site";
 import { SocialIcon } from "./SocialIcon";
 
 const socials = site.socials.filter((s) => s.url);
@@ -101,8 +101,20 @@ export function MobileNav() {
             </ul>
           </nav>
 
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={close}
+            className="mt-8 inline-flex items-center justify-center gap-2.5 rounded-full border-[1.5px] border-ink bg-ink px-6 py-3.5 font-bold text-paper"
+          >
+            <SocialIcon platform="WhatsApp" className="h-5 w-5" />
+            Chat with us
+            <span className="sr-only">{" on WhatsApp (opens in a new tab)"}</span>
+          </a>
+
           {socials.length > 0 && (
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3" aria-label="Follow Plei Studio">
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3" aria-label="Follow Plei Studio">
               {socials.map((s) => (
                 <li key={s.platform}>
                   <a

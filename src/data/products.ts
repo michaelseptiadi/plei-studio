@@ -210,10 +210,6 @@ export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
 }
 
-export function getFeaturedProducts() {
-  return products.filter((p) => p.featured);
-}
-
 export function getRelatedProducts(slug: string, count = 3) {
   const i = products.findIndex((p) => p.slug === slug);
   return [...products.slice(i + 1), ...products.slice(0, Math.max(i, 0))].slice(0, count);

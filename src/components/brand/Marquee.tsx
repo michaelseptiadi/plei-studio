@@ -1,5 +1,5 @@
 import { cn } from "@/lib/brand";
-import { Sparkle } from "./Sparkle";
+import { Bead } from "./Bead";
 
 /**
  * Hand-lettered word band that runs continuously from right to left.
@@ -19,7 +19,7 @@ export function Marquee({ words, className }: { words: string[]; className?: str
             {copy.map((w, i) => (
               <span key={i} className="flex shrink-0 items-center gap-10 pr-10 font-display text-[1.9rem] leading-none sm:text-[2.4rem]">
                 {w}
-                <Sparkle className="h-5 w-5" fill="var(--color-paper)" />
+                <Bead className="h-3.5 w-3.5" fill="var(--color-paper)" />
               </span>
             ))}
           </div>

@@ -2,6 +2,7 @@ import { CircleSticker } from "@/components/brand/Sticker";
 import { Photo } from "@/components/media/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { heroImages } from "@/data/content";
+import { whatsappUrl } from "@/data/site";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
@@ -24,13 +25,13 @@ export function HomeHero() {
           </h1>
 
           <p className="enter mt-8 max-w-[27rem] text-lg leading-relaxed" style={d(160)}>
-            Spoons, forks and knives with colorful beaded handles. Made for everyday tables.
+            Spoons, forks and knives with colorful beaded handles. Take some home, or bead your own with us.
           </p>
 
           <div className="enter mt-9 flex flex-wrap items-center gap-x-7 gap-y-4" style={d(240)}>
             <ButtonLink href="/collection">Explore the Collection</ButtonLink>
-            <ButtonLink href="/our-story" variant="text" arrow={false}>
-              Our story
+            <ButtonLink href={whatsappUrl} external variant="text" arrow={false}>
+              Chat with us
             </ButtonLink>
           </div>
         </div>

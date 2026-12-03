@@ -68,19 +68,16 @@ export function ProductCard({
           </span>
         </div>
 
-        <div className="mt-5 flex items-start justify-between gap-3">
-          <div>
-            <Heading className="font-heading text-[1.6rem] leading-tight">{product.name}</Heading>
-            <p className="mt-2 text-[0.95rem] leading-snug">{product.tagline}</p>
-          </div>
-          <div className="flex shrink-0 flex-col items-end gap-1.5 pt-1">
-            <span className="eyebrow rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-[0.64rem]">{product.type}</span>
-            {product.isPlaceholder && (
+        <div className="mt-5">
+          <Heading className="font-heading text-[1.35rem] leading-tight sm:text-[1.6rem]">{product.name}</Heading>
+          <p className="mt-2 text-[0.88rem] leading-snug sm:text-[0.95rem]">{product.tagline}</p>
+          {product.isPlaceholder && (
+            <p className="mt-3">
               <span className="pill" title="Name & details to be confirmed: edit src/data/products.ts">
                 details tbc
               </span>
-            )}
-          </div>
+            </p>
+          )}
         </div>
       </Link>
     </article>

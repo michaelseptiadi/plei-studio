@@ -37,7 +37,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 | Route | Page |
 | --- | --- |
-| `/` | Home: hero, brand intro, featured collection, philosophy, lifestyle gallery, social preview |
+| `/` | Home: hero, brand intro, the collection (a swipeable row ending in a "See all" card), more ways to Plei (kits, workshops, custom & gifts, pop-ups), social preview, chat CTA |
 | `/collection` | Collection: hero, product grid, collection story, inquiry CTA |
 | `/collection/[slug]` | Product detail template (driven by `src/data/products.ts`) |
 | `/our-story` | Our Story: beginning, philosophy, the Plei personality, discover CTA |
@@ -51,14 +51,14 @@ Also included: a custom 404 page, an error page, `sitemap.xml`, `robots.txt`, a 
 src/
   app/                 routes, metadata, fonts (fonts.ts), 404/error, sitemap, robots
   components/
-    brand/             Logo (vector), Sparkle motif, round Sticker, word-band Marquee
+    brand/             Logo (vector), Bead dot, round Sticker, word-band Marquee
     layout/            AnnouncementBar, SiteHeader, MobileNav, SiteFooter, SocialIcon
     media/             Photo (optimised next/image)
     motion/            RevealObserver (scroll reveals)
     product/           ProductCard, ProductGallery, ProductDetails
-    sections/          HomeHero, BrandIntro, FeaturedCollection, Pillars,
-                       LifestyleGallery, SocialPreview, InquiryCTA
-    ui/                ButtonLink, SectionHeading, Fillable/PlaceholderCopy
+    sections/          HomeHero, BrandIntro, FeaturedCollection, MoreWays,
+                       SocialPreview, InquiryCTA
+    ui/                ButtonLink, ScrollButtons, SectionHeading, Fillable/PlaceholderCopy
   assets/photos/       Plei Studio photography (originals + crops)
   data/
     photos.ts          imports every photo                         ← edit me
@@ -107,7 +107,7 @@ Two quirks to keep in mind when adding text:
 - thin ink outlines (`.frame`), like the swatches in the guideline
 - handwritten captions
 - a highlighter stroke on one key phrase per heading (`.highlight`; set `--hl` to change its color)
-- a small sparkle as the single recurring motif
+- a small round bead dot as the single recurring motif (separators, bullets, sticker centers); no sparkle/star shapes
 - at most one round sticker per page
 - one scrolling word band on the homepage
 - product cards framed in each piece's own color
@@ -139,12 +139,14 @@ To add or replace a photo:
 2. Import it in `src/data/photos.ts`.
 3. Use it as `src` in `src/data/products.ts` or `src/data/content.ts`, and write an `alt` that describes the photo.
 
-Static imports give `next/image` the size and a blur-up preview, and it serves AVIF/WebP at responsive sizes. Product images are ordered **main → close-up → in use → styled**. Editorial images live in `src/data/content.ts` (`heroImages`, `moments`, `socialTiles`).
+Static imports give `next/image` the size and a blur-up preview, and it serves AVIF/WebP at responsive sizes. Product images are ordered **main → close-up → in use → styled**. Editorial images live in `src/data/content.ts` (`heroImages`, `offerings`, `socialTiles`).
 
 Several product shots are crops of group photos. Fork No. 03 and Knife No. 04 only appear in the table-set photo, so their product shots also show neighbouring pieces. Individual shots of each piece would make the product pages stronger.
 
 ### 3. Contact & socials: `src/data/site.ts`
 Contact is by WhatsApp only: `contact.whatsapp` holds the number as displayed, and `whatsappUrl` turns it into a `wa.me` chat link. It's used by the Contact page ("Chat on WhatsApp" button and the first card) and the footer. There is no email or address on the site.
+
+**How the site sells (softly).** There is no shop, cart or price. Interest goes to WhatsApp with a message already typed, e.g. *"Hi Plei Studio! I'm curious about Spoon No. 01."* on each product page's "Ask about this piece" button. On the home page the collection has one "Ask about a piece" button, and each "more ways to Plei" card is itself the link (its message is set in `offerings` in `src/data/content.ts`). Keep it to one button per section rather than one per card. Avoid "buy", "shop now" or "not for sale" wording.
 
 The Instagram (`@plei.studioo`) and TikTok (`@pleistudio`) profiles are set in `socials`. Every profile with a `url` appears in the header icons, the mobile menu, the home "Come play with us" section, the footer, the Contact page cards and the Organization structured data (`sameAs`) in `src/app/layout.tsx`. The first entry is the main one: the "Follow Plei Studio" button and the home photo grid link to it.
 

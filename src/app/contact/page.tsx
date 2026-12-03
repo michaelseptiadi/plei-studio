@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sparkle } from "@/components/brand/Sparkle";
+import { Bead } from "@/components/brand/Bead";
 import { CircleSticker } from "@/components/brand/Sticker";
 import { SocialIcon } from "@/components/layout/SocialIcon";
 import { Photo } from "@/components/media/Photo";
@@ -116,7 +116,7 @@ export default function ContactPage() {
                 <ul className="mt-4 space-y-2.5">
                   {includeList.map((t) => (
                     <li key={t} className="flex gap-3">
-                      <Sparkle className="mt-1.5 h-3.5 w-3.5" fill="var(--color-butter)" />
+                      <Bead className="mt-[0.45em] h-2.5 w-2.5" fill="var(--color-butter)" />
                       {t}
                     </li>
                   ))}
