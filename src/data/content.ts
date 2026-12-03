@@ -167,6 +167,31 @@ export const inquiryTopics = [
 ];
 
 /** Key editorial images used across the pages. */
+/** Home hero: five photos fanned out, left to right. The middle one is the largest. */
+export const heroFan: ImageAsset[] = [
+  {
+    src: photos.beadTray,
+    alt: "Two beaded spoons lying in a tray of sorted beads in blue floral, pink, mint and amber",
+  },
+  {
+    src: photos.cushionDuo,
+    alt: "Two beaded spoons on a cream quilted cushion surrounded by loose beads",
+    focus: "50% 45%",
+  },
+  {
+    src: photos.homeHero,
+    alt: "Two beaded spoons, one in pinks and creams and one with a speckled bead and mint green, resting in a small grey bowl",
+  },
+  {
+    src: photos.collectionHero,
+    alt: "A beaded spoon, fork, smaller spoon and knife lined up on a white table",
+  },
+  {
+    src: photos.allTheColors,
+    alt: "A tray compartment full of amber, honey and jade-green beads next to a spoon",
+  },
+];
+
 export const heroImages = {
   homeMain: {
     src: photos.homeHero,
