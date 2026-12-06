@@ -12,7 +12,7 @@ export function SiteFooter() {
     <footer className="bg-turquoise pt-20 text-ink">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="font-display text-[2.7rem] leading-[1.1] sm:text-[3.6rem]">
+          <p className="font-display text-[2.3rem] leading-[1.3] sm:text-[3rem]">
             Your table,
             <br />
             your little world.
@@ -39,14 +39,6 @@ export function SiteFooter() {
         </nav>
 
         <div className="grid gap-10 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
-          <div>
-            <h2 className="eyebrow mb-4">Say hi</h2>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={pillClass}>
-              <SocialIcon platform="WhatsApp" />
-              {site.contact.whatsapp}
-              <span className="sr-only">{" on WhatsApp (opens in a new tab)"}</span>
-            </a>
-          </div>
           <div>
             <h2 className="eyebrow mb-4">Follow along</h2>
             <ul className="flex flex-wrap gap-3">

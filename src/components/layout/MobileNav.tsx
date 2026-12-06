@@ -134,7 +134,7 @@ export function MobileNav() {
           )}
 
           <div className="mt-auto pt-14">
-            <p className="font-heading text-[1.5rem] leading-snug">{site.tagline}</p>
+            <p className="font-heading text-[1.4rem] leading-[1.5]">{site.tagline}</p>
             <p className="mt-2 text-sm">{site.descriptor}</p>
           </div>
         </div>

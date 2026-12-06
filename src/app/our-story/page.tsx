@@ -33,7 +33,7 @@ export default function OurStoryPage() {
           <p className="eyebrow enter" style={d(0)}>
             our story
           </p>
-          <h1 id="story-title" className="enter mx-auto mt-5 max-w-5xl font-display text-[3.5rem] leading-[0.95] sm:text-[5.1rem] lg:text-[6.1rem]" style={d(80)}>
+          <h1 id="story-title" className="enter mx-auto mt-5 max-w-5xl font-display text-[2.8rem] leading-[1.2] sm:text-[4.2rem] lg:text-[5rem]" style={d(80)}>
             Hello, we&apos;re <span className="highlight">Plei.</span>
           </h1>
           <p className="enter mx-auto mt-8 max-w-xl text-lg leading-relaxed" style={d(160)}>
@@ -61,7 +61,7 @@ export default function OurStoryPage() {
           </div>
 
           <div className="space-y-8 lg:col-span-7 lg:col-start-6" data-reveal suppressHydrationWarning>
-            <p className="font-heading text-[1.6rem] leading-[1.25] sm:text-[1.9rem]">
+            <p className="font-heading text-[1.5rem] leading-[1.45] sm:text-[1.75rem]">
               Hands-on experiences, self-expression and the joy of making imperfectly beautiful things.
             </p>
             <PlaceholderCopy label="origin story to come">Our origin story will go here.</PlaceholderCopy>
@@ -90,7 +90,7 @@ export default function OurStoryPage() {
                   0{i + 1}
                 </span>
                 <div>
-                  <h3 className="font-heading text-[1.75rem] leading-tight sm:text-[2rem]">{p.title}</h3>
+                  <h3 className="font-heading text-[1.6rem] leading-[1.35] sm:text-[1.8rem]">{p.title}</h3>
                 </div>
                 <p className="max-w-xl sm:col-start-2 lg:col-start-3">{p.body}</p>
               </li>
@@ -142,7 +142,7 @@ export default function OurStoryPage() {
             <p className="eyebrow">our mood, in words</p>
             <ul className="mt-4 flex flex-wrap gap-2.5">
               {moodWords.map((w, i) => (
-                <li key={w} className={cn("rounded-full border-[1.5px] border-ink px-4 pb-[0.35em] pt-[0.05em] font-display text-[1.25rem] leading-snug", MOOD_COLORS[i % MOOD_COLORS.length])}>
+                <li key={w} className={cn("rounded-full border-[1.5px] border-ink px-4 py-0.5 font-display text-[1.15rem] leading-[1.75]", MOOD_COLORS[i % MOOD_COLORS.length])}>
                   {w}
                 </li>
               ))}

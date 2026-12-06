@@ -97,10 +97,10 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
             )}
           </div>
 
-          <h1 id="product-title" className="enter mt-5 font-display text-[3.5rem] leading-[0.95] sm:text-[4.5rem]" style={{ "--d": "140ms" } as React.CSSProperties}>
+          <h1 id="product-title" className="enter mt-5 font-display text-[2.8rem] leading-[1.2] sm:text-[3.8rem]" style={{ "--d": "140ms" } as React.CSSProperties}>
             {product.name}
           </h1>
-          <p className="enter mt-4 font-heading text-[1.5rem] leading-tight" style={{ "--d": "200ms" } as React.CSSProperties}>
+          <p className="enter mt-4 font-heading text-[1.4rem] leading-[1.4]" style={{ "--d": "200ms" } as React.CSSProperties}>
             {product.tagline}
           </p>
 
@@ -113,7 +113,7 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
 
           <div className="enter frame mt-6 bg-butter p-6" style={{ "--d": "320ms" } as React.CSSProperties}>
             <p className="eyebrow text-[0.7rem]">if this piece were a person…</p>
-            <p className="mt-3 font-heading text-[1.3rem] leading-snug">
+            <p className="mt-3 font-heading text-[1.25rem] leading-[1.5]">
               <Fillable value={product.personality} placeholder="…they'd be [personality to come]." />
             </p>
           </div>

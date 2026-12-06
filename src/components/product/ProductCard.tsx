@@ -69,7 +69,7 @@ export function ProductCard({
         </div>
 
         <div className="mt-5">
-          <Heading className="font-heading text-[1.35rem] leading-tight sm:text-[1.6rem]">{product.name}</Heading>
+          <Heading className="font-heading text-[1.3rem] leading-[1.35] sm:text-[1.5rem]">{product.name}</Heading>
           <p className="mt-2 text-[0.88rem] leading-snug sm:text-[0.95rem]">{product.tagline}</p>
           {product.isPlaceholder && (
             <p className="mt-3">

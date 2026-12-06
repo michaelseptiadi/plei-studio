@@ -37,7 +37,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 | Route | Page |
 | --- | --- |
-| `/` | Home: hero, brand intro, the collection (a swipeable row ending in a "See all" card), more ways to Plei (kits, workshops, custom & gifts, pop-ups), social preview, chat CTA |
+| `/` | Home: title and a turquoise photo switcher (a photo that moves to the next piece every 5 seconds, numbered thumbnails, a pause button), "Ways to plei" (two menu columns: "Take one home" for spoons, forks and knives; "Make it, gift it, meet us" for kits, workshops, custom & gifts and pop-ups; hovering a row fills it with its color and pops out a tilted photo), the collection as a numbered catalogue row ending in "See all", brand intro, social preview, blush "warning!" banner |
 | `/collection` | Collection: hero, product grid, collection story, inquiry CTA |
 | `/collection/[slug]` | Product detail template (driven by `src/data/products.ts`) |
 | `/our-story` | Our Story: beginning, philosophy, the Plei personality, discover CTA |
@@ -51,13 +51,13 @@ Also included: a custom 404 page, an error page, `sitemap.xml`, `robots.txt`, a 
 src/
   app/                 routes, metadata, fonts (fonts.ts), 404/error, sitemap, robots
   components/
-    brand/             Logo (vector), Bead dot, round Sticker, word-band Marquee
+    brand/             Logo (vector), Bead dot, round Sticker
     layout/            AnnouncementBar, SiteHeader, MobileNav, SiteFooter, SocialIcon
     media/             Photo (optimised next/image)
     motion/            RevealObserver (scroll reveals)
     product/           ProductCard, ProductGallery, ProductDetails
-    sections/          HomeHero, BrandIntro, FeaturedCollection, MoreWays,
-                       SocialPreview, InquiryCTA
+    sections/          HomeHero (+ HeroSwitcher), WaysToPlei, FeaturedCollection, BrandIntro,
+                       SocialPreview, WarningBanner, InquiryCTA
     ui/                ButtonLink, ScrollButtons, SectionHeading, Fillable/PlaceholderCopy
   assets/photos/       Plei Studio photography (originals + crops)
   data/
@@ -90,26 +90,28 @@ To change a color, edit the `@theme` block in `src/styles/globals.css`. Every co
 
 | Role | Font | Used for |
 | --- | --- | --- |
-| `font-display` | Yuji Boku | big page titles |
-| `font-heading` | Yuji Boku | section titles & sub-headings |
+| `font-display` | Homemade Apple | big page titles |
+| `font-heading` | Homemade Apple | section titles & sub-headings |
 | `font-hand` | Homemade Apple | handwritten captions & notes |
 | `font-body` | IBM Plex Mono | body copy, labels, buttons |
 
-All three come from Google Fonts and are self-hosted at build time by `next/font` (`src/app/fonts.ts`), so no font files need to be added. The "PLEI STUDIO" hand-lettering only appears in the logo, which is an SVG.
+Both come from Google Fonts and are self-hosted at build time by `next/font` (`src/app/fonts.ts`), so no font files need to be added. The "PLEI STUDIO" hand-lettering only appears in the logo, which is an SVG.
 
-Two quirks to keep in mind when adding text:
-- **Homemade Apple** has tall loops above and below the line. Give it a line-height of about `leading-[1.6]` and keep sizes small (around `text-[1rem]` to `text-[1.4rem]`).
-- **Yuji Boku** sits slightly low in its line box. In bordered pills, use a little less padding on top than at the bottom (see the word chips in `BrandIntro.tsx`).
+Homemade Apple quirks to keep in mind when adding text:
+- **Tall loops** above and below the line. Give multi-line headings a line-height of about `leading-[1.25]` to `leading-[1.4]`, and small text about `leading-[1.6]`.
+- **Swashy capitals** (S, T, Y) swing out to the left, so `.font-display` has a small left inset in `globals.css`. Pills override it with their own padding.
+- **Letters ride high** in the line box. The `.highlight` band sits mid-height to match, and pills use even top and bottom padding with a tall line-height (see the word chips in `BrandIntro.tsx`).
 
 **Logo:** vectorised from the guideline artwork (`src/components/brand/logo-paths.ts`, `public/brand/*.svg`). `<Logo boxed />` gives the turquoise lock-up and `<Logo variant="stacked" />` the stacked version.
 
-**Design direction:** playful but uncluttered, led by the photos. Real photography does the storytelling. The playful layer is a small, fixed set of graphic touches:
+**Design direction:** playful but uncluttered, led by the photos. The home page follows a clean catalogue layout (big title, rounded photo panels, ink-ruled grid, pill links). The playful layer is a small, fixed set of graphic touches:
 - thin ink outlines (`.frame`), like the swatches in the guideline
 - handwritten captions
-- a highlighter stroke on one key phrase per heading (`.highlight`; set `--hl` to change its color)
+- a highlighter stroke on a few inner-page headings (`.highlight`; set `--hl` to change its color); none on the home page
 - a small round bead dot as the single recurring motif (separators, bullets, sticker centers); no sparkle/star shapes
 - at most one round sticker per page
-- one scrolling word band on the homepage
+- a slim, static black top bar with the announcement in small capitals
+- small tilted speech-bubble stickers and "warning!" labels, used sparingly
 - product cards framed in each piece's own color
 
 There are no hand-drawn doodles, tape, polaroids or paper textures.
@@ -162,7 +164,7 @@ Mood copy written in the Plei voice should be reviewed by the team: product tagl
 
 ## Motion & accessibility
 
-- **Motion:** kept light. Hero content fades in on load and sections fade up once on scroll. Cards and buttons lift on hover, and product cards cross-fade to a close-up with a little note. The word band moves only while you scroll. Nothing moves constantly.
+- **Motion:** kept light. Hero content fades in on load and sections fade up once on scroll. Cards and buttons lift on hover, and product cards cross-fade to a close-up with a little note. The home hero moves to the next piece every 5 seconds, with a pause button; it starts paused for reduced motion.
 - **Reduced motion:** everything respects `prefers-reduced-motion`. Content is never hidden when JavaScript is off.
 - **Semantics:** semantic landmarks, a skip link, labelled navigation, `aria-current` on the active page and visible focus styles.
 - **Mobile menu:** built on the native `<dialog>` element, so focus is trapped, Esc closes it and the page behind is inert.

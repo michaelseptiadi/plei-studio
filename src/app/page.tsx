@@ -1,28 +1,24 @@
-import { Marquee } from "@/components/brand/Marquee";
 import { BrandIntro } from "@/components/sections/BrandIntro";
 import { FeaturedCollection } from "@/components/sections/FeaturedCollection";
 import { HomeHero } from "@/components/sections/HomeHero";
-import { InquiryCTA } from "@/components/sections/InquiryCTA";
-import { MoreWays } from "@/components/sections/MoreWays";
 import { SocialPreview } from "@/components/sections/SocialPreview";
-import { marqueeWords } from "@/data/content";
+import { WarningBanner } from "@/components/sections/WarningBanner";
+import { WaysToPlei } from "@/components/sections/WaysToPlei";
 
 export default function HomePage() {
   return (
     <>
       <HomeHero />
 
-      <Marquee words={marqueeWords} className="bg-turquoise" />
-
-      <BrandIntro />
+      <WaysToPlei />
 
       <FeaturedCollection />
 
-      <MoreWays />
+      <BrandIntro />
 
       <SocialPreview />
 
-      <InquiryCTA />
+      <WarningBanner />
     </>
   );
 }

@@ -28,14 +28,14 @@
   --breakpoint-xs: 30rem;
 }
 
-/* Font stacks: three typefaces, all loaded in src/app/fonts.ts.
-   Yuji Boku covers both title roles: `font-display` for big page titles,
-   `font-heading` for section titles & sub-headings. Homemade Apple is for
-   handwritten captions & notes (`font-hand`); its loops are tall, so give it
-   a line-height of about 1.6. IBM Plex Mono is the body face. */
+/* Font stacks: two typefaces, both loaded in src/app/fonts.ts.
+   Homemade Apple covers every handwritten role: `font-display` for big page
+   titles, `font-heading` for section titles & sub-headings and `font-hand`
+   for captions & notes. Its loops are tall, so give it a line-height of
+   about 1.4 to 1.6. IBM Plex Mono is the body face. */
 @theme inline {
-  --font-display: var(--font-yuji-boku), "Bradley Hand", cursive;
-  --font-heading: var(--font-yuji-boku), "Bradley Hand", cursive;
+  --font-display: var(--font-homemade-apple), "Bradley Hand", cursive;
+  --font-heading: var(--font-homemade-apple), "Bradley Hand", cursive;
   --font-hand: var(--font-homemade-apple), "Bradley Hand", cursive;
   --font-body: var(--font-ibm-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
@@ -117,6 +117,9 @@
      (swipe on touch, arrow buttons on desktop). */
   .scroll-row {
     --row-pad: max(var(--gutter), calc((100% - 80rem) / 2 + var(--gutter)));
+    /* Keeps absolutely positioned children (e.g. sr-only text) inside the scroll box,
+       so they can't widen the page */
+    position: relative;
     display: flex;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -148,6 +151,13 @@
     padding-top: 0;
   }
 
+  /* Homemade Apple's capitals swing out to the left (the S, T and Y swashes),
+     so big titles get a little inset to keep them off the screen edge.
+     A padding utility on the element (e.g. pills) still wins. */
+  .font-display {
+    padding-inline-start: 0.35em;
+  }
+
   /* Small uppercase label (IBM Plex Mono) */
   .eyebrow {
     font-family: var(--font-body);
@@ -164,13 +174,15 @@
     overflow: hidden;
   }
 
-  /* Highlighter stroke behind a key word. Set --hl to change the color. */
+  /* Highlighter stroke behind a key word. Set --hl to change the color.
+     The band sits mid-height because Homemade Apple's letters ride high in
+     its tall line box. */
   .highlight {
     background-image: linear-gradient(
-      transparent 55%,
-      var(--hl, var(--color-turquoise)) 55%,
-      var(--hl, var(--color-turquoise)) 88%,
-      transparent 88%
+      transparent 38%,
+      var(--hl, var(--color-turquoise)) 38%,
+      var(--hl, var(--color-turquoise)) 64%,
+      transparent 64%
     );
     padding-inline: 0.08em;
     -webkit-box-decoration-break: clone;
@@ -240,34 +252,15 @@
   }
 }
 
-/* Home hero: photos fanned out like snapshots on a table. Each card sets
-   --r (tilt), --y (drop) and --from-x (where it slides out from). On hover a
-   card straightens and lifts. The fan-out plays once on load. */
-.fan-card {
-  rotate: var(--r, 0deg);
-  translate: 0 var(--y, 0);
-  transition:
-    rotate 0.45s var(--ease-bouncy),
-    translate 0.45s var(--ease-bouncy),
-    box-shadow 0.3s var(--ease-soft);
+/* Home hero switcher (src/components/sections/HeroSwitcher.tsx): the thin line
+   under the current thumbnail fills over the 5 seconds before the next piece. */
+.progress-fill {
+  transform-origin: left;
+  animation: plei-progress 5s linear both;
 }
-.fan-card:hover {
-  rotate: 0deg;
-  translate: 0 calc(var(--y, 0) - 0.75rem);
-  z-index: 10;
-  box-shadow: var(--shadow-pop);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fan-card {
-    animation: plei-fan 1s var(--ease-bouncy) backwards;
-    animation-delay: var(--d, 0ms);
-  }
-}
-@keyframes plei-fan {
+@keyframes plei-progress {
   from {
-    opacity: 0;
-    rotate: 0deg;
-    translate: var(--from-x, 0) calc(var(--y, 0) + 2.5rem);
+    transform: scaleX(0);
   }
 }
 
@@ -284,30 +277,6 @@
       opacity 0.7s var(--ease-soft),
       transform 0.8s var(--ease-soft);
     transition-delay: var(--d, 0ms);
-  }
-}
-
-/* Running word band (src/components/brand/Marquee.tsx). The track holds two
-   identical copies, so sliding it by -50% loops seamlessly. Change the speed
-   with --marquee-duration: a bigger number is slower. Pauses on hover. */
-.marquee-track {
-  display: flex;
-  width: max-content;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: plei-marquee var(--marquee-duration, 60s) linear infinite;
-  }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
-@keyframes plei-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
   }
 }
 

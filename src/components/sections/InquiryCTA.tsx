@@ -24,7 +24,7 @@ export function InquiryCTA({
       <div className="shell">
         <div className={cn("frame rounded-3xl px-6 py-16 text-center sm:px-12 sm:py-20", BG_CLASS[color])} data-reveal suppressHydrationWarning>
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mx-auto mt-4 max-w-2xl font-heading text-[2.1rem] leading-[1.15] sm:text-[3rem]">{title}</h2>
+          <h2 className="mx-auto mt-4 max-w-2xl font-heading text-[1.9rem] leading-[1.35] sm:text-[2.6rem]">{title}</h2>
           <p className="mx-auto mt-5 max-w-md">{body}</p>
           <div className="mt-8 flex justify-center">
             <ButtonLink href={href} external={href.startsWith("http")}>

@@ -13,9 +13,9 @@ type SectionHeadingProps = {
 };
 
 const SIZE = {
-  md: "text-[1.9rem] sm:text-[2.4rem]",
-  lg: "text-[2.25rem] sm:text-[3rem] lg:text-[3.2rem]",
-  xl: "text-[2.7rem] sm:text-[3.6rem] lg:text-[4.4rem]",
+  md: "text-[1.7rem] sm:text-[2.1rem]",
+  lg: "text-[2rem] sm:text-[2.6rem] lg:text-[2.8rem]",
+  xl: "text-[2.4rem] sm:text-[3.1rem] lg:text-[3.8rem]",
 };
 
 /** Eyebrow + title (heading font) + optional intro (body font). */
@@ -25,7 +25,7 @@ export function SectionHeading({ eyebrow, title, intro, align = "left", as: Tag 
       {eyebrow && (
         <p className="eyebrow mb-4">{eyebrow}</p>
       )}
-      <Tag id={id} className={cn("font-heading leading-[1.15]", SIZE[size])}>
+      <Tag id={id} className={cn("font-heading leading-[1.35]", SIZE[size])}>
         {title}
       </Tag>
       {intro && <div className={cn("mt-6 max-w-xl text-[1.05rem] leading-relaxed", align === "center" && "mx-auto")}>{intro}</div>}

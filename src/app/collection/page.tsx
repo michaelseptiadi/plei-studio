@@ -34,7 +34,7 @@ export default function CollectionPage() {
             <p className="eyebrow enter" style={d(0)}>
               the collection · {products.length} pieces
             </p>
-            <h1 id="collection-title" className="enter mt-5 font-display text-[3.8rem] leading-[0.95] sm:text-[5.3rem] lg:text-[5.9rem]" style={d(80)}>
+            <h1 id="collection-title" className="enter mt-5 font-display text-[3rem] leading-[1.2] sm:text-[4.4rem] lg:text-[4.9rem]" style={d(80)}>
               The Collection
             </h1>
             <p className="enter mt-8 max-w-md text-lg leading-relaxed" style={d(160)}>
@@ -111,7 +111,7 @@ export default function CollectionPage() {
             </p>
             <ul className="mt-8 space-y-3" data-reveal suppressHydrationWarning style={d(160)}>
               {notes.map((n) => (
-                <li key={n} className="flex items-center gap-3 font-heading text-[1.35rem] leading-tight">
+                <li key={n} className="flex items-center gap-3 font-heading text-[1.3rem] leading-[1.5]">
                   <Bead className="h-3 w-3" fill="var(--color-paper)" />
                   {n}
                 </li>

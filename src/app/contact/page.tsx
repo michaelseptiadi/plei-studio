@@ -42,7 +42,7 @@ export default function ContactPage() {
             <p className="eyebrow enter" style={d(0)}>
               contact
             </p>
-            <h1 id="contact-title" className="enter mt-5 font-display text-[4rem] leading-[0.95] sm:text-[5.6rem] lg:text-[6.4rem]" style={d(80)}>
+            <h1 id="contact-title" className="enter mt-5 font-display text-[3.2rem] leading-[1.2] sm:text-[4.6rem] lg:text-[5.2rem]" style={d(80)}>
               Say <span className="highlight">hi!</span>
             </h1>
             <p className="enter mt-8 max-w-lg text-lg leading-relaxed" style={d(160)}>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                 <p className="font-display text-[2.4rem] leading-[0.8]" aria-hidden="true">
                   0{i + 1}
                 </p>
-                <h3 className="mt-6 font-heading text-[1.6rem] leading-[1.15]">{t.title}</h3>
+                <h3 className="mt-6 font-heading text-[1.5rem] leading-[1.35]">{t.title}</h3>
                 <p className="mt-3 text-[0.98rem] leading-relaxed">{t.body}</p>
               </li>
             ))}
