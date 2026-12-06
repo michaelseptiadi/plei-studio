@@ -43,7 +43,7 @@ const organizationJsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#73CAC3",
+  themeColor: "#4ECDC4",
   colorScheme: "light",
 };
 

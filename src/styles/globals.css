@@ -9,15 +9,15 @@
 @theme {
   /* Primary colors */
   --color-ink: #000000;
-  --color-paper: #fcf9f4;
-  --color-turquoise: #73cac3;
-  --color-oat: #f0edea;
+  --color-paper: #fdf9f3;
+  --color-turquoise: #4ecdc4;
+  --color-oat: #f1edea;
 
   /* Support colors */
-  --color-sage: #cedcc3;
-  --color-blush: #e3cccc;
-  --color-butter: #fdf2a3;
-  --color-leaf: #538031;
+  --color-sage: #cbddc1;
+  --color-blush: #e8cbcb;
+  --color-butter: #fff298;
+  --color-leaf: #448221;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);

@@ -14,17 +14,12 @@ export function BrandIntro() {
         <div className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
           <SectionHeading
             id="intro-title"
-            eyebrow="hello, nice to meet you"
             title={
               <>
                 A creative clubhouse, now at your table.
               </>
             }
           />
-          <p className="mt-6 max-w-md text-[1.05rem]" data-reveal suppressHydrationWarning style={{ "--d": "100ms" } as React.CSSProperties}>
-            Plei Studio is a playful creative clubhouse. Our cutlery gives simple spoons, forks and knives a handle full of colorful beads.
-          </p>
-
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Plei Studio in three words">
             {identityWords.map((w) => (
               <li key={w} className="rounded-full border-[1.5px] border-ink px-4 py-0.5 font-display text-[1.15rem] leading-[1.75]">

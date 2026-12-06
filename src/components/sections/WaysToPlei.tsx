@@ -69,7 +69,6 @@ export function WaysToPlei() {
         <h2 id="ways-title" className="font-heading text-[1.7rem] leading-[1.4] sm:text-[2.1rem]">
           Ways to plei
         </h2>
-        <p className="mt-2 text-[0.95rem]">Take a piece home, or make one yourself.</p>
 
         <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {columns.map((col) => (

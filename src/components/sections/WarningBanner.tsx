@@ -38,7 +38,6 @@ export function WarningBanner() {
             <h2 id="banner-title" className="mx-auto max-w-[30rem] font-heading text-[1.8rem] leading-[1.35] sm:text-[2.4rem]">
               Side effects include: beading everything in sight.
             </h2>
-            <p className="mx-auto mt-4 max-w-sm text-[0.95rem]">Questions about a piece, a workshop or a collab? Just say hi.</p>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={cn(pillLink, "mt-7 px-5 py-2.5")}>
               Chat with us
               <ArrowUpRight />

@@ -4,7 +4,7 @@ import { Photo } from "@/components/media/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { PlaceholderCopy } from "@/components/ui/Fillable";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { brandPerson, heroImages, moodWords, pillars, tableRules } from "@/data/content";
+import { brandPerson, heroImages, pillars, tableRules } from "@/data/content";
 import { BG_CLASS, cn } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -22,7 +22,6 @@ const heroPhotos = [
   { image: heroImages.storyA, caption: "set the table", tilt: "rotate-1" },
   { image: heroImages.storyC, caption: "happy little mess", tilt: "rotate-2 mt-12" },
 ];
-const MOOD_COLORS = ["bg-paper", "bg-butter", "bg-blush", "bg-sage", "bg-paper", "bg-butter"];
 
 export default function OurStoryPage() {
   return (
@@ -30,10 +29,7 @@ export default function OurStoryPage() {
       {/* ── Story hero ── */}
       <section aria-labelledby="story-title" className="pb-20 pt-12 lg:pb-28 lg:pt-20">
         <div className="shell text-center">
-          <p className="eyebrow enter" style={d(0)}>
-            our story
-          </p>
-          <h1 id="story-title" className="enter mx-auto mt-5 max-w-5xl font-display text-[2.8rem] leading-[1.2] sm:text-[4.2rem] lg:text-[5rem]" style={d(80)}>
+          <h1 id="story-title" className="enter mx-auto max-w-5xl font-display text-[2.8rem] leading-[1.2] sm:text-[4.2rem] lg:text-[5rem]" style={d(80)}>
             Hello, we&apos;re <span className="highlight">Plei.</span>
           </h1>
           <p className="enter mx-auto mt-8 max-w-xl text-lg leading-relaxed" style={d(160)}>
@@ -57,7 +53,7 @@ export default function OurStoryPage() {
       <section aria-labelledby="beginning-title" className="bg-oat py-20 lg:py-28">
         <div className="shell grid items-start gap-x-14 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading id="beginning-title" eyebrow="chapter one" title="The beginning" size="md" />
+            <SectionHeading id="beginning-title" title="The beginning" size="md" />
           </div>
 
           <div className="space-y-8 lg:col-span-7 lg:col-start-6" data-reveal suppressHydrationWarning>
@@ -75,7 +71,6 @@ export default function OurStoryPage() {
         <div className="shell">
           <SectionHeading
             id="philosophy-title"
-            eyebrow="what we believe"
             title="Four little beliefs"
           />
           <ol className="mt-14 border-t border-ink/15">
@@ -102,7 +97,7 @@ export default function OurStoryPage() {
       {/* ── The Plei personality ── */}
       <section aria-labelledby="personality-title" className="bg-turquoise py-20 lg:py-28">
         <div className="shell">
-          <SectionHeading id="personality-title" eyebrow="the plei personality" title="If Plei Studio were a person…" />
+          <SectionHeading id="personality-title" title="If Plei Studio were a person…" />
 
           <div className="mt-12 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
             {/* name tag */}
@@ -136,18 +131,6 @@ export default function OurStoryPage() {
               </div>
             </div>
           </div>
-
-          {/* moodboard words */}
-          <div className="mt-14" data-reveal suppressHydrationWarning>
-            <p className="eyebrow">our mood, in words</p>
-            <ul className="mt-4 flex flex-wrap gap-2.5">
-              {moodWords.map((w, i) => (
-                <li key={w} className={cn("rounded-full border-[1.5px] border-ink px-4 py-0.5 font-display text-[1.15rem] leading-[1.75]", MOOD_COLORS[i % MOOD_COLORS.length])}>
-                  {w}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
@@ -163,10 +146,8 @@ export default function OurStoryPage() {
           <div className="lg:col-span-4 lg:col-start-9">
             <SectionHeading
               id="discover-title"
-              eyebrow="now, the fun part"
               title="Discover the collection"
               size="md"
-              intro="Spoons, a fork and a knife with colorful beaded handles."
             />
             <div className="mt-8">
               <ButtonLink href="/collection">Explore the Collection</ButtonLink>

@@ -1,7 +1,6 @@
 import { cn } from "@/lib/brand";
 
 type SectionHeadingProps = {
-  eyebrow?: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   align?: "left" | "center";
@@ -18,13 +17,10 @@ const SIZE = {
   xl: "text-[2.4rem] sm:text-[3.1rem] lg:text-[3.8rem]",
 };
 
-/** Eyebrow + title (heading font) + optional intro (body font). */
-export function SectionHeading({ eyebrow, title, intro, align = "left", as: Tag = "h2", size = "lg", className, id }: SectionHeadingProps) {
+/** Title (heading font) + optional intro (body font). */
+export function SectionHeading({ title, intro, align = "left", as: Tag = "h2", size = "lg", className, id }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)} data-reveal suppressHydrationWarning>
-      {eyebrow && (
-        <p className="eyebrow mb-4">{eyebrow}</p>
-      )}
       <Tag id={id} className={cn("font-heading leading-[1.35]", SIZE[size])}>
         {title}
       </Tag>

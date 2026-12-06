@@ -104,34 +104,6 @@ export const offerings: Offering[] = [
 
 export type SocialTile = { label: string; image: ImageAsset };
 
-/** Social preview — categories from the guideline's social feed guideline. */
-export const socialTiles: SocialTile[] = [
-  {
-    label: "workshop shots",
-    image: { src: photos.storyBeads, alt: "Blue floral, red and mint beads in a tray beside two beaded spoon handles" },
-  },
-  {
-    label: "kits shots",
-    image: { src: photos.kits, alt: "A tray of amber, honey, orange and jade-green beads" },
-  },
-  {
-    label: "sharing experiences",
-    image: { src: photos.tableSet, alt: "A beaded cutlery set laid out on a white table", focus: "50% 45%" },
-  },
-  {
-    label: "true colors",
-    image: { src: photos.colors, alt: "Pink and lilac beads around an amber-beaded spoon handle" },
-  },
-  {
-    label: "honesty",
-    image: { src: photos.storyMess, alt: "Two beaded spoons and loose beads on a cream cushion" },
-  },
-  {
-    label: "editorial",
-    image: { src: photos.bowlDuo, alt: "Two beaded spoons in a small grey bowl", focus: "50% 45%" },
-  },
-];
-
 /** Table rules — playful house rules for the Our Story page. */
 export const tableRules = [
   "Use the good spoon on a Tuesday.",

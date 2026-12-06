@@ -6,7 +6,6 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ProductDetails } from "@/components/product/ProductDetails";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ButtonLink } from "@/components/ui/Button";
-import { Fillable } from "@/components/ui/Fillable";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { photos } from "@/data/photos";
 import { getProduct, getRelatedProducts, products } from "@/data/products";
@@ -90,11 +89,6 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
             <span className="eyebrow rounded-full border-[1.5px] border-ink px-3 py-1 text-[0.7rem]">
               No. {product.index} · {product.type}
             </span>
-            {product.isPlaceholder && (
-              <span className="pill" title="Name & details to be confirmed: edit src/data/products.ts">
-                details tbc
-              </span>
-            )}
           </div>
 
           <h1 id="product-title" className="enter mt-5 font-display text-[2.8rem] leading-[1.2] sm:text-[3.8rem]" style={{ "--d": "140ms" } as React.CSSProperties}>
@@ -107,16 +101,17 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
           <div className="enter mt-8" style={{ "--d": "260ms" } as React.CSSProperties}>
             <p className="text-[1.05rem] leading-relaxed">
               {product.description ??
-                `A ${product.type.toLowerCase()} with a handle of ${product.beads}. One of ${products.length} pieces in the Plei Studio collection.`}
+                `A ${product.type.toLowerCase()} with a handle of ${product.beads}.`}
             </p>
           </div>
 
-          <div className="enter frame mt-6 bg-butter p-6" style={{ "--d": "320ms" } as React.CSSProperties}>
-            <p className="eyebrow text-[0.7rem]">if this piece were a person…</p>
-            <p className="mt-3 font-heading text-[1.25rem] leading-[1.5]">
-              <Fillable value={product.personality} placeholder="…they'd be [personality to come]." />
-            </p>
-          </div>
+          {/* Shown once the piece has a personality line in src/data/products.ts */}
+          {product.personality && (
+            <div className="enter frame mt-6 bg-butter p-6" style={{ "--d": "320ms" } as React.CSSProperties}>
+              <p className="eyebrow text-[0.7rem]">if this piece were a person…</p>
+              <p className="mt-3 font-heading text-[1.25rem] leading-[1.5]">{product.personality}</p>
+            </div>
+          )}
 
           <div className="enter mt-9" style={{ "--d": "380ms" } as React.CSSProperties}>
             <ButtonLink href={whatsappLink(`Hi Plei Studio! I'm curious about ${product.name}.`)} external>
@@ -134,7 +129,7 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
       <section aria-labelledby="in-use-title" className="section">
         <div className="shell grid items-end gap-x-6 gap-y-12 lg:grid-cols-12">
           <div className="self-center lg:order-last lg:col-span-4 lg:col-start-9">
-            <SectionHeading id="in-use-title" eyebrow="in real life" title="Made for crumbs & chatter." size="md" />
+            <SectionHeading id="in-use-title" title="Made for crumbs & chatter." size="md" />
           </div>
           <div className="grid grid-cols-5 items-end gap-4 lg:col-span-7" data-reveal suppressHydrationWarning>
             {inUse && (
@@ -155,7 +150,7 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
       <section aria-labelledby="related-title" className="section">
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading id="related-title" eyebrow="keep exploring" title="You might also like" size="md" />
+            <SectionHeading id="related-title" title="You might also like" size="md" />
             <ButtonLink href="/collection" variant="secondary">
               All pieces
             </ButtonLink>

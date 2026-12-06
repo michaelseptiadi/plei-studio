@@ -79,10 +79,10 @@ Colors come from the **Plei Studio brand color palette**. The logo comes from th
 
 | Primary | | Support | |
 | --- | --- | --- | --- |
-| `#000000` | ink (`ink`) | `#CEDCC3` | sage (`sage`) |
-| `#FCF9F4` | paper (`paper`) | `#E3CCCC` | blush (`blush`) |
-| `#73CAC3` | turquoise (`turquoise`) | `#FDF2A3` | butter (`butter`) |
-| `#F0EDEA` | oat (`oat`) | `#538031` | leaf (`leaf`) |
+| `#000000` | ink (`ink`) | `#CBDDC1` | sage (`sage`) |
+| `#FDF9F3` | paper (`paper`) | `#E8CBCB` | blush (`blush`) |
+| `#4ECDC4` | turquoise (`turquoise`) | `#FFF298` | butter (`butter`) |
+| `#F1EDEA` | oat (`oat`) | `#448221` | leaf (`leaf`) |
 
 To change a color, edit the `@theme` block in `src/styles/globals.css`. Every component reads from there.
 

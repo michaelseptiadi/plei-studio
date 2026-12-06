@@ -19,12 +19,9 @@ export function FeaturedCollection() {
   return (
     <section id="collection" aria-labelledby="featured-title" className="pb-16 lg:pb-24">
       <div className="shell flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div>
-          <h2 id="featured-title" className="font-heading text-[1.7rem] leading-[1.4] sm:text-[2.1rem]">
-            Which one feels like you?
-          </h2>
-          <p className="mt-2 text-[0.95rem]">Every piece has its own mix of beads.</p>
-        </div>
+        <h2 id="featured-title" className="font-heading text-[1.7rem] leading-[1.4] sm:text-[2.1rem]">
+          Which one feels like you?
+        </h2>
         <div className="flex items-center gap-3">
           <Link href="/collection" className={pillLink}>
             See all {products.length}
@@ -39,10 +36,7 @@ export function FeaturedCollection() {
           <li key={p.slug} className={CELL}>
             <Link href={`/collection/${p.slug}`} className="group flex h-full flex-col p-3.5 transition-colors duration-200 hover:bg-oat focus-visible:-outline-offset-4 sm:p-4">
               <p className="text-[1.05rem] font-bold leading-none">No. {p.index}</p>
-              <p className="mt-1.5 text-[0.75rem] leading-snug text-ink/70">
-                {p.type}
-                {p.isPlaceholder && " · details tbc"}
-              </p>
+              <p className="mt-1.5 text-[0.75rem] leading-snug text-ink/70">{p.type}</p>
               <div className="relative mt-4">
                 <Photo
                   image={p.images[0]}

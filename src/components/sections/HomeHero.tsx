@@ -20,7 +20,7 @@ export function HomeHero() {
           your little world.
         </h1>
         <p className="enter mx-auto mt-5 max-w-[34rem] text-center text-[0.95rem] leading-relaxed sm:text-base" style={d(80)}>
-          Spoons, forks and knives with colorful beaded handles. Take some home, or bead your own with us.
+          Spoons, forks and knives with colorful beaded handles.
         </p>
 
         <div className="enter" style={d(160)}>

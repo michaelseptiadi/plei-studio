@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Bead } from "@/components/brand/Bead";
 import { CircleSticker } from "@/components/brand/Sticker";
 import { SocialIcon } from "@/components/layout/SocialIcon";
 import { Photo } from "@/components/media/Photo";
@@ -19,15 +18,8 @@ export const metadata: Metadata = {
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-const includeList = ["the piece you love", "what you're dreaming up", "a little about you"];
-
 export default function ContactPage() {
   const colors = ["butter", "turquoise", "blush"] as const;
-  const notes: Record<string, string> = {
-    WhatsApp: "for questions & collabs",
-    Instagram: "see what's new",
-    TikTok: "come play along",
-  };
   const channels = [
     { platform: "WhatsApp", value: site.contact.whatsapp, url: whatsappUrl },
     ...site.socials.flatMap((s) => (s.url ? [{ platform: s.platform, value: s.handle ?? s.platform, url: s.url }] : [])),
@@ -39,10 +31,7 @@ export default function ContactPage() {
       <section aria-labelledby="contact-title" className="pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-20">
         <div className="shell grid items-center gap-x-14 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="eyebrow enter" style={d(0)}>
-              contact
-            </p>
-            <h1 id="contact-title" className="enter mt-5 font-display text-[3.2rem] leading-[1.2] sm:text-[4.6rem] lg:text-[5.2rem]" style={d(80)}>
+            <h1 id="contact-title" className="enter font-display text-[3.2rem] leading-[1.2] sm:text-[4.6rem] lg:text-[5.2rem]" style={d(80)}>
               Say <span className="highlight">hi!</span>
             </h1>
             <p className="enter mt-8 max-w-lg text-lg leading-relaxed" style={d(160)}>
@@ -61,7 +50,6 @@ export default function ContactPage() {
           <div className="enter relative lg:col-span-5" style={d(160)}>
             <figure className="rotate-[1.5deg]">
               <Photo image={heroImages.contact} sizes="(min-width: 1024px) 38vw, 100vw" className="frame aspect-[4/5]" priority />
-              <figcaption className="mt-2 font-hand text-[1.15rem] leading-[1.6]">come say hi</figcaption>
             </figure>
             <div className="absolute -left-4 -top-8 w-28 sm:-left-10 sm:w-32">
               <CircleSticker id="contact-sticker" text="write us a note ✿ write us a note ✿ " color="turquoise" rotate={-10} />
@@ -73,7 +61,7 @@ export default function ContactPage() {
       {/* ── Contact information ── */}
       <section aria-labelledby="info-title" className="bg-oat py-20 lg:py-28">
         <div className="shell">
-          <SectionHeading id="info-title" eyebrow="find us" title="Where to reach us" size="md" />
+          <SectionHeading id="info-title" title="Where to reach us" size="md" />
           <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:gap-5">
             {channels.map((c, i) => (
               <li key={c.platform} data-reveal suppressHydrationWarning style={d(i * 80)}>
@@ -91,7 +79,6 @@ export default function ContactPage() {
                     <span className="whitespace-nowrap text-[1.15rem] underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
                       {c.value}
                     </span>
-                    {notes[c.platform] && <span className="mt-auto pt-6 font-hand text-[1.05rem] leading-[1.6]">{notes[c.platform]}</span>}
                   </span>
                   <span className="sr-only">{" (opens in a new tab)"}</span>
                 </a>
@@ -107,22 +94,8 @@ export default function ContactPage() {
           <div className="lg:col-span-5">
             <SectionHeading
               id="collab-title"
-              eyebrow="collaborations & inquiries"
               title="Let's make something together."
             />
-            <div className="mt-10" data-reveal suppressHydrationWarning>
-              <div className="frame bg-paper p-7">
-                <p className="font-hand text-[1.4rem] leading-[1.6]">in your note, tell us…</p>
-                <ul className="mt-4 space-y-2.5">
-                  {includeList.map((t) => (
-                    <li key={t} className="flex gap-3">
-                      <Bead className="mt-[0.45em] h-2.5 w-2.5" fill="var(--color-butter)" />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
           </div>
 
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
@@ -138,7 +111,6 @@ export default function ContactPage() {
                   0{i + 1}
                 </p>
                 <h3 className="mt-6 font-heading text-[1.5rem] leading-[1.35]">{t.title}</h3>
-                <p className="mt-3 text-[0.98rem] leading-relaxed">{t.body}</p>
               </li>
             ))}
           </ul>

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { ButtonLink } from "@/components/ui/Button";
 import { mainNav, site, whatsappUrl } from "@/data/site";
 import { SocialIcon } from "./SocialIcon";
 
@@ -17,10 +16,6 @@ export function SiteFooter() {
             <br />
             your little world.
           </p>
-          <p className="mt-6">Beaded cutlery for everyday tables.</p>
-          <div className="mt-8">
-            <ButtonLink href="/collection">Explore the Collection</ButtonLink>
-          </div>
         </div>
 
         <nav aria-labelledby="footer-explore" className="lg:col-span-2">
