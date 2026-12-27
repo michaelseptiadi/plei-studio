@@ -1,24 +1,29 @@
-import { BrandIntro } from "@/components/sections/BrandIntro";
-import { FeaturedCollection } from "@/components/sections/FeaturedCollection";
-import { HomeHero } from "@/components/sections/HomeHero";
+import { BeadPreview } from "@/components/sections/BeadPreview";
+import { CutleryRow } from "@/components/sections/CutleryRow";
+import { IdentityNote } from "@/components/sections/IdentityNote";
+import { MoodboardHero } from "@/components/sections/MoodboardHero";
+import { Offerings } from "@/components/sections/Offerings";
 import { SocialPreview } from "@/components/sections/SocialPreview";
-import { WarningBanner } from "@/components/sections/WarningBanner";
-import { WaysToPlei } from "@/components/sections/WaysToPlei";
 
+/**
+ * Home follows the Plei Studio brand moodboard: crumpled paper, a photo
+ * collage with mood words, the brand words, then the cutlery, the bead
+ * library, everything else Plei does and the social feed.
+ */
 export default function HomePage() {
   return (
-    <>
-      <HomeHero />
+    <div className="paper-texture">
+      <MoodboardHero />
 
-      <WaysToPlei />
+      <IdentityNote />
 
-      <FeaturedCollection />
+      <CutleryRow />
 
-      <BrandIntro />
+      <BeadPreview />
+
+      <Offerings />
 
       <SocialPreview />
-
-      <WarningBanner />
-    </>
+    </div>
   );
 }

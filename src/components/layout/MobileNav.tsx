@@ -46,7 +46,7 @@ export function MobileNav() {
     <>
       <button
         type="button"
-        className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-ink/20 px-4 py-2.5 md:hidden"
+        className="eyebrow inline-flex items-center gap-2.5 border border-ink/30 px-3.5 py-2.5 md:hidden"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -68,14 +68,14 @@ export function MobileNav() {
         className="menu-dialog m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-paper p-0 text-ink backdrop:bg-ink/30 md:hidden"
       >
         <div className="shell flex min-h-full flex-col pb-10">
-          <div className="flex h-[4.5rem] items-center justify-between">
-            <Link href="/" onClick={close} className="w-[9.5rem]" aria-label="Plei Studio home">
+          <div className="flex h-[4.75rem] items-center justify-between">
+            <Link href="/" onClick={close} className="w-[8.25rem] sm:w-[9.25rem]" aria-label="Plei Studio home">
               <Logo boxed />
             </Link>
             <button
               type="button"
               onClick={close}
-              className="eyebrow inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2.5"
+              className="eyebrow inline-flex items-center gap-2 border border-ink/30 px-3.5 py-2.5"
               autoFocus
             >
               Close
@@ -106,7 +106,7 @@ export function MobileNav() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={close}
-            className="mt-8 inline-flex items-center justify-center gap-2.5 rounded-full border-[1.5px] border-ink bg-ink px-6 py-3.5 font-bold text-paper"
+            className="mt-8 inline-flex items-center justify-center gap-2.5 border border-ink bg-ink px-6 py-3.5 font-bold text-paper"
           >
             <SocialIcon platform="WhatsApp" className="h-5 w-5" />
             Chat with us

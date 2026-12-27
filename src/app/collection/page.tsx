@@ -1,115 +1,55 @@
 import type { Metadata } from "next";
-import { CircleSticker } from "@/components/brand/Sticker";
-import { Photo } from "@/components/media/Photo";
-import { ProductCard } from "@/components/product/ProductCard";
+import { BeadPreview } from "@/components/sections/BeadPreview";
+import { CutleryGrid } from "@/components/sections/CutleryGrid";
 import { InquiryCTA } from "@/components/sections/InquiryCTA";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { heroImages } from "@/data/content";
-import { products } from "@/data/products";
+import { whatsappLink } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "The Collection",
+  title: "The Cutlery Collection",
   description:
-    "Meet the Plei Studio collection: playful, nostalgic beaded spoons, forks and knives for everyday tables.",
+    "The Plei Studio cutlery collection: forks, spoons, butter knives and a beer opener with colorful beaded handles.",
   alternates: { canonical: "/collection" },
-  openGraph: { title: "The Collection · Plei Studio", url: "/collection" },
+  openGraph: { title: "The Cutlery Collection · Plei Studio", url: "/collection" },
 };
 
-const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+const STEPS = ["Find your favourite piece.", "Pick beads from the bead library.", "Send us both on WhatsApp."];
 
 export default function CollectionPage() {
-  const placeholderCount = products.filter((p) => p.isPlaceholder).length;
-  const spoons = products.filter((p) => p.type === "Spoon").length;
-  const storyPieces = [products[0], products[4], products[2]];
-
   return (
     <>
-      {/* ── Hero ── */}
-      <section aria-labelledby="collection-title" className="section pt-10 sm:pt-14 lg:pt-20">
-        <div className="shell grid items-center gap-x-14 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h1 id="collection-title" className="enter font-display text-[3rem] leading-[1.2] sm:text-[4.4rem] lg:text-[4.9rem]" style={d(80)}>
-              The Collection
-            </h1>
-            <p className="enter mt-8 max-w-md text-lg leading-relaxed" style={d(160)}>
-              Everyday cutlery with handles of colorful beads.
-            </p>
-            <ul className="enter mt-8 flex flex-wrap gap-2" style={d(240)} aria-label="In the collection">
-              {[`${spoons} spoons`, "1 fork", "1 knife"].map((t, i) => (
-                <li key={t} className={`eyebrow rounded-full border-[1.5px] border-ink px-3 py-1 text-[0.7rem] ${["bg-turquoise", "bg-butter", "bg-blush"][i]}`}>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <CutleryGrid />
 
-          <div className="enter relative lg:col-span-5 lg:col-start-8" style={d(160)}>
-            <Photo image={heroImages.collection} className="frame aspect-[4/5] rotate-[1.5deg]" sizes="(min-width: 1024px) 38vw, 100vw" priority />
-            <div className="absolute -bottom-8 -left-6 w-28 sm:-left-10 sm:w-32">
-              <CircleSticker id="collection-sticker" text="playful ✿ nostalgic ✿ expressive ✿ " color="blush" rotate={10} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Product showcase ── */}
-      <section aria-labelledby="pieces-title" className="section">
+      {/* ── How it comes together ── */}
+      <section aria-labelledby="steps-title" className="section">
         <div className="shell">
-          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ink/10 pb-8">
-            <SectionHeading id="pieces-title" title="Meet the pieces" size="md" />
-            {placeholderCount > 0 && (
-              <p className="flex items-center gap-2.5 text-sm">
-                <span className="pill">details tbc</span>
-                names & specs coming soon
-              </p>
-            )}
-          </div>
-
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-8">
-            {products.map((p, i) => (
-              <li key={p.slug}>
-                <ProductCard product={p} index={i} sizes="(min-width: 1024px) 30vw, 50vw" />
+          <h2 id="steps-title" className="sr-only">
+            How to ask for a piece
+          </h2>
+          <ol className="grid border-y border-ink/15 sm:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li
+                key={s}
+                className="flex items-baseline gap-4 border-ink/15 py-6 not-last:border-b sm:block sm:px-6 sm:py-9 sm:text-center sm:not-last:border-b-0 sm:not-last:border-r"
+                data-reveal
+                suppressHydrationWarning
+                style={{ "--d": `${i * 80}ms` } as React.CSSProperties}
+              >
+                <span className="font-display text-[1.6rem] leading-none sm:text-[2rem]" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <p className="sm:mt-4">{s}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      {/* ── Collection story ── */}
-      <section aria-labelledby="collection-story-title" className="bg-sage py-20 lg:py-28">
-        <div className="shell grid items-center gap-x-16 gap-y-12 lg:grid-cols-12">
-          <ul className="grid grid-cols-3 gap-3 sm:gap-4 lg:col-span-6" aria-label="Close-ups of the beaded handles">
-            {storyPieces.map((p, i) => (
-              <li key={p.slug} data-reveal suppressHydrationWarning style={d(i * 80)}>
-                <figure>
-                  <Photo image={p.images[1]} sizes="(min-width: 1024px) 15vw, 33vw" className="frame aspect-[3/4] bg-paper" />
-                  <figcaption className="mt-2 font-hand text-[1.05rem] leading-[1.6]">no. {p.index}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-
-          <div className="lg:col-span-5 lg:col-start-8">
-            <SectionHeading
-              id="collection-story-title"
-              title={
-                <>
-                  Everyday objects deserve <span className="highlight [--hl:var(--color-butter)]">a little personality.</span>
-                </>
-              }
-              size="md"
-            />
-            <p className="mt-6" data-reveal suppressHydrationWarning style={d(100)}>
-              Simple cutlery, dressed up with beads in every color and pattern.
-            </p>
-          </div>
-        </div>
-      </section>
+      <BeadPreview />
 
       <InquiryCTA
-        title="Ask us about a piece."
+        title="Found your favourite?"
         cta="Ask about a piece"
-        color="blush"
+        href={whatsappLink("Hi Plei Studio! I'd love to ask about a piece from the cutlery collection.")}
       />
     </>
   );

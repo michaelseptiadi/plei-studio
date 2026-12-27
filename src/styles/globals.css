@@ -2,8 +2,13 @@
 
 /* ==========================================================================
    Plei Studio design tokens
-   Colors are the exact values from the Plei Studio brand color palette.
-   Only these eight colors (plus transparency) are used across the site.
+   Colors are the exact values from the Plei Studio brand color palette; the
+   turquoise and paper match PLEI STUDIO_CATALOGUE 2026. Only these eight
+   colors (plus transparency) are used across the site.
+
+   Look (from the 2026 catalogue): paper pages, a turquoise cover band,
+   handwritten titles set left, and square photos without frames, each with a
+   short centered caption underneath. Flat: no outlines, shadows or tilts.
    ========================================================================== */
 
 @theme {
@@ -21,9 +26,6 @@
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  /* Flat "printed" offset shadow, used on hover */
-  --shadow-pop: 4px 4px 0 0 #000;
 
   --breakpoint-xs: 30rem;
 }
@@ -122,6 +124,10 @@
     position: relative;
     display: flex;
     overflow-x: auto;
+    /* overflow-x: auto would quietly make the row scroll vertically too, as
+       soon as anything inside pokes out below it (e.g. a card mid-animation),
+       and the row would then steal the page's wheel scroll. */
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     padding-inline: var(--row-pad);
@@ -167,26 +173,67 @@
     text-transform: uppercase;
   }
 
-  /* Thin ink outline with rounded corners, like the swatches in the brand guideline */
-  .frame {
-    border: 1.5px solid var(--color-ink);
-    border-radius: 1rem;
-    overflow: hidden;
+  /* Centered caption under a square photo, like the catalogue's
+     "Regular Fork" and "BC - 2461" labels */
+  .caption {
+    margin-top: 0.7rem;
+    text-align: center;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+  @media (width >= 40rem) {
+    .caption {
+      font-size: 1rem;
+    }
   }
 
-  /* Highlighter stroke behind a key word. Set --hl to change the color.
-     The band sits mid-height because Homemade Apple's letters ride high in
-     its tall line box. */
-  .highlight {
-    background-image: linear-gradient(
-      transparent 38%,
-      var(--hl, var(--color-turquoise)) 38%,
-      var(--hl, var(--color-turquoise)) 64%,
-      transparent 64%
-    );
-    padding-inline: 0.08em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+  /* Crumpled paper from the brand guideline slides (public/textures/paper.webp,
+     tinted to --color-paper and mirrored so it repeats down the page without a
+     seam). Used behind the moodboard-style home page. */
+  .paper-texture {
+    background-color: var(--color-paper);
+    background-image: url("/textures/paper.webp");
+    background-size: 100% auto;
+    background-repeat: repeat-y;
+  }
+  @media (width < 48rem) {
+    .paper-texture {
+      background-size: 180% auto;
+      background-position: center top;
+    }
+  }
+
+  /* A photo printed and laid on the paper: a thin paper border and a soft,
+     layered shadow so it reads as a real snapshot, not a flat tile. Padding
+     in % follows the collage width, so the border scales with it. */
+  .print {
+    padding: 1.1%;
+    background: linear-gradient(165deg, var(--color-paper), color-mix(in oklab, var(--color-oat) 70%, var(--color-paper)));
+    box-shadow:
+      0 0.5px 1px rgb(0 0 0 / 0.12),
+      0 2px 4px rgb(0 0 0 / 0.07),
+      0 8px 16px -4px rgb(0 0 0 / 0.12),
+      0 18px 32px -12px rgb(0 0 0 / 0.18);
+  }
+  @media (width >= 64rem) {
+    .print {
+      padding: 0.45%;
+    }
+  }
+
+  /* Small lowercase mono label scattered around the collages, like the words
+     on the brand moodboard ("cozy", "scrapbook nostalgia") */
+  .mood-label {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  @media (width >= 64rem) {
+    .mood-label {
+      font-size: 0.95rem;
+    }
   }
 
   /* Small rounded label that flags placeholder content, e.g. "Details TBC" */
@@ -252,15 +299,17 @@
   }
 }
 
-/* Home hero switcher (src/components/sections/HeroSwitcher.tsx): the thin line
-   under the current thumbnail fills over the 5 seconds before the next piece. */
-.progress-fill {
-  transform-origin: left;
-  animation: plei-progress 5s linear both;
+/* Bead builder (src/components/beads): a bead slides onto the handle */
+@media (prefers-reduced-motion: no-preference) {
+  .bead-drop {
+    transform-box: fill-box;
+    animation: plei-bead-drop 0.45s var(--ease-bouncy) both;
+  }
 }
-@keyframes plei-progress {
+@keyframes plei-bead-drop {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+    transform: translateX(-14px);
   }
 }
 

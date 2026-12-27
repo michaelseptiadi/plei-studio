@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import { CircleSticker } from "@/components/brand/Sticker";
 import { SocialIcon } from "@/components/layout/SocialIcon";
 import { Photo } from "@/components/media/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { heroImages, inquiryTopics } from "@/data/content";
 import { site, whatsappUrl } from "@/data/site";
-import { BG_CLASS, cn } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Say hi to Plei Studio. Questions about a piece, collaborations, gatherings or just hello.",
+  description: "Say hi to Plei Studio. Questions about a piece, collaborations, gatherings or just hello.",
   alternates: { canonical: "/contact" },
   openGraph: { title: "Contact · Plei Studio", url: "/contact" },
 };
@@ -19,7 +16,6 @@ export const metadata: Metadata = {
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function ContactPage() {
-  const colors = ["butter", "turquoise", "blush"] as const;
   const channels = [
     { platform: "WhatsApp", value: site.contact.whatsapp, url: whatsappUrl },
     ...site.socials.flatMap((s) => (s.url ? [{ platform: s.platform, value: s.handle ?? s.platform, url: s.url }] : [])),
@@ -28,57 +24,45 @@ export default function ContactPage() {
   return (
     <>
       {/* ── Intro ── */}
-      <section aria-labelledby="contact-title" className="pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-20">
-        <div className="shell grid items-center gap-x-14 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h1 id="contact-title" className="enter font-display text-[3.2rem] leading-[1.2] sm:text-[4.6rem] lg:text-[5.2rem]" style={d(80)}>
-              Say <span className="highlight">hi!</span>
+      <section aria-labelledby="contact-title" className="section pt-10 sm:pt-14 lg:pt-16">
+        <div className="shell grid items-center gap-x-16 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h1 id="contact-title" className="enter font-display text-[clamp(2.8rem,6.4vw,5.2rem)] leading-[1.25]" style={d(0)}>
+              Say hi!
             </h1>
-            <p className="enter mt-8 max-w-lg text-lg leading-relaxed" style={d(160)}>
-              Ask about our beaded cutlery, plan a collab or just say hello.
+            <p className="enter mt-5 max-w-lg text-[1rem] leading-relaxed sm:text-[1.1rem]" style={d(80)}>
+              Ask about a piece or a bead, plan a collab or just say hello.
             </p>
-            <div className="enter mt-9 flex flex-wrap items-start gap-x-7 gap-y-4" style={d(240)}>
+            <div className="enter mt-9 flex flex-wrap items-center gap-x-7 gap-y-4" style={d(160)}>
               <ButtonLink href={whatsappUrl} external>
                 Chat on WhatsApp
               </ButtonLink>
-              <ButtonLink href="#ways-to-collaborate" variant="text" arrow={false} className="mt-2.5">
+              <ButtonLink href="#ways-to-collaborate" variant="text" arrow={false}>
                 Ways to work together
               </ButtonLink>
             </div>
           </div>
 
-          <div className="enter relative lg:col-span-5" style={d(160)}>
-            <figure className="rotate-[1.5deg]">
-              <Photo image={heroImages.contact} sizes="(min-width: 1024px) 38vw, 100vw" className="frame aspect-[4/5]" priority />
-            </figure>
-            <div className="absolute -left-4 -top-8 w-28 sm:-left-10 sm:w-32">
-              <CircleSticker id="contact-sticker" text="write us a note ✿ write us a note ✿ " color="turquoise" rotate={-10} />
-            </div>
+          <div className="enter lg:col-span-5 lg:col-start-8" style={d(160)}>
+            <Photo image={heroImages.contact} sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-square" priority />
           </div>
         </div>
       </section>
 
       {/* ── Contact information ── */}
-      <section aria-labelledby="info-title" className="bg-oat py-20 lg:py-28">
+      <section aria-labelledby="info-title" className="section">
         <div className="shell">
           <SectionHeading id="info-title" title="Where to reach us" size="md" />
-          <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:gap-5">
+          <ul className="mt-8 grid gap-x-8 md:grid-cols-3 lg:gap-x-10">
             {channels.map((c, i) => (
-              <li key={c.platform} data-reveal suppressHydrationWarning style={d(i * 80)}>
-                <a
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="frame group flex h-full flex-col bg-paper transition-[translate,box-shadow] duration-300 ease-[var(--ease-bouncy)] hover:-translate-y-1 hover:shadow-[var(--shadow-pop)]"
-                >
-                  <span className={cn("eyebrow flex items-center gap-2 border-b-[1.5px] border-ink px-7 py-3", BG_CLASS[colors[i % colors.length]])}>
+              <li key={c.platform} className="border-t border-ink/15" data-reveal suppressHydrationWarning style={d(i * 80)}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-6 md:block md:py-8">
+                  <span className="eyebrow flex items-center gap-2 font-normal">
                     <SocialIcon platform={c.platform} className="h-4 w-4" />
                     {c.platform}
                   </span>
-                  <span className="flex flex-1 flex-col p-7">
-                    <span className="whitespace-nowrap text-[1.15rem] underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
-                      {c.value}
-                    </span>
+                  <span className="ml-auto whitespace-nowrap text-[1.05rem] underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink md:ml-0 md:mt-3 md:block">
+                    {c.value}
                   </span>
                   <span className="sr-only">{" (opens in a new tab)"}</span>
                 </a>
@@ -90,30 +74,25 @@ export default function ContactPage() {
 
       {/* ── Collaboration / inquiries ── */}
       <section id="ways-to-collaborate" aria-labelledby="collab-title" className="section">
-        <div className="shell grid gap-x-14 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              id="collab-title"
-              title="Let's make something together."
-            />
-          </div>
-
-          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
+        <div className="shell">
+          <SectionHeading id="collab-title" title="Let's make something together." />
+          <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-x-10">
             {inquiryTopics.map((t, i) => (
               <li
                 key={t.title}
-                className={cn("frame p-7 transition-[translate,box-shadow] duration-300 ease-[var(--ease-bouncy)] hover:-translate-y-1 hover:shadow-[var(--shadow-pop)]", BG_CLASS[t.color])}
+                className="border-t border-ink/15 py-8"
                 data-reveal
                 suppressHydrationWarning
-                style={d((i % 2) * 80)}
+                style={d(i * 70)}
               >
-                <p className="font-display text-[2.4rem] leading-[0.8]" aria-hidden="true">
+                <span className="font-display text-[1.6rem] leading-none" aria-hidden="true">
                   0{i + 1}
-                </p>
-                <h3 className="mt-6 font-heading text-[1.5rem] leading-[1.35]">{t.title}</h3>
+                </span>
+                <h3 className="mt-5 font-heading text-[1.35rem] leading-[1.4]">{t.title}</h3>
+                <p className="mt-2 text-[0.95rem]">{t.body}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
     </>

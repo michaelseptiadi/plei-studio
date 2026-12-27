@@ -1,77 +1,49 @@
 import Link from "next/link";
 import { Photo } from "@/components/media/Photo";
-import { BG_CLASS, cn } from "@/lib/brand";
+import { cn } from "@/lib/brand";
 import type { Product } from "@/lib/types";
 
 /**
- * Product card: the photo sits in a frame of the piece's own color. On hover
- * the card lifts, the photo cross-fades to a close-up of the handle and a
- * little handwritten note pops up.
+ * A piece as it appears in the catalogue: a square photo with no frame and
+ * its name centered underneath. On hover the photo zooms in a touch and the
+ * name is underlined.
  */
 export function ProductCard({
   product,
   index = 0,
-  sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  sizes = "(min-width: 1024px) 30vw, 50vw",
   className,
   headingLevel = "h3",
+  priority,
+  reveal = true,
 }: {
   product: Product;
   index?: number;
   sizes?: string;
   className?: string;
   headingLevel?: "h2" | "h3";
+  priority?: boolean;
+  /** Fade in on scroll. Turn off inside a horizontal .scroll-row, which reveals as a whole. */
+  reveal?: boolean;
 }) {
   const Heading = headingLevel;
-  const [main, alt] = product.images;
 
   return (
     <article
       className={cn("group", className)}
-      data-reveal
+      data-reveal={reveal ? "" : undefined}
       suppressHydrationWarning
-      style={{ "--d": `${(index % 4) * 80}ms` } as React.CSSProperties}
+      style={reveal ? ({ "--d": `${(index % 3) * 80}ms` } as React.CSSProperties) : undefined}
     >
-      <Link href={`/collection/${product.slug}`} className="block rounded-2xl focus-visible:outline-offset-8">
-        <div className="relative">
-          <div
-            className={cn(
-              "frame p-2.5 transition-[translate,box-shadow] duration-300 ease-[var(--ease-bouncy)] group-hover:-translate-x-0.5 group-hover:-translate-y-1 group-hover:shadow-[var(--shadow-pop)] sm:p-3",
-              BG_CLASS[product.color],
-            )}
-          >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[0.6rem]">
-              <Photo
-                image={main}
-                sizes={sizes}
-                className="absolute inset-0"
-                imgClassName="transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03]"
-              />
-              {alt && (
-                <Photo
-                  image={{ ...alt, alt: "" }}
-                  sizes={sizes}
-                  className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-                />
-              )}
-              <span className="eyebrow absolute left-2.5 top-2.5 rounded-full border-[1.5px] border-ink bg-paper px-2.5 py-0.5 text-[0.66rem]">
-                No. {product.index}
-              </span>
-            </div>
-          </div>
-
-          {/* handwritten note that pops up on hover */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-2 -top-4 z-10 translate-y-2 rotate-[4deg] scale-90 rounded-md border-[1.5px] border-ink bg-paper px-2.5 pb-0.5 pt-1 font-hand text-[1rem] leading-[1.6] opacity-0 transition-[opacity,translate,scale] duration-300 ease-[var(--ease-bouncy)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100"
-          >
-            {product.note}
-          </span>
-        </div>
-
-        <div className="mt-5">
-          <Heading className="font-heading text-[1.3rem] leading-[1.35] sm:text-[1.5rem]">{product.name}</Heading>
-          <p className="mt-2 text-[0.88rem] leading-snug sm:text-[0.95rem]">{product.tagline}</p>
-        </div>
+      <Link href={`/collection/${product.slug}`} className="block focus-visible:outline-offset-4">
+        <Photo
+          image={product.image}
+          sizes={sizes}
+          className="aspect-square"
+          imgClassName="transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+          priority={priority}
+        />
+        <Heading className="caption underline-offset-4 decoration-1 group-hover:underline">{product.name}</Heading>
       </Link>
     </article>
   );

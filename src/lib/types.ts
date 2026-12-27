@@ -11,46 +11,46 @@ export type ImageAsset = {
    */
   src?: StaticImageData | string;
   alt: string;
-  /** Short label for galleries, e.g. "Close-up of the handle". */
-  label?: string;
   /** CSS object-position focal point when the frame crops the photo, e.g. "50% 30%". */
   focus?: string;
 };
 
-export type ProductDetails = {
-  /** `null` = not provided yet → rendered as "to be confirmed". */
-  material: string | null;
-  dimensions: string | null;
-  colors: string[] | null;
-  features: string[] | null;
-  care: string[] | null;
-};
-
+/** A piece from "The cutlery collection" page of the 2026 catalogue. */
 export type Product = {
   slug: string;
-  /** Display number, e.g. "01". */
-  index: string;
+  /** Name exactly as printed in the catalogue, e.g. "Butter Knife A". */
   name: string;
-  /** Kind of piece, e.g. "Spoon". */
-  type: string;
-  /** True while the entry is placeholder content awaiting real product data. */
-  isPlaceholder: boolean;
-  featured: boolean;
-  /** Card / backdrop color. */
-  color: BrandColor;
-  /** One playful line shown on cards. */
-  tagline: string;
-  /** Short handwritten note that pops up on hover. */
-  note: string;
-  /** The beads on the handle, as seen in the photos, e.g. "pink, cream-marbled and peach beads". */
-  beads: string;
-  /** Longer description — `null` until written. */
-  description: string | null;
-  /** "If this piece were a person…" — `null` until written. */
-  personality: string | null;
-  details: ProductDetails;
-  /** [0] main, [1] close-up, [2+] the piece in use / styled. */
-  images: ImageAsset[];
+  /** One plain line saying what the piece is, from what the photo shows. */
+  line: string;
+  /** The catalogue photo (square). */
+  image: ImageAsset;
+};
+
+/**
+ * How a bead is drawn in the bead builder, seen from the side on the handle.
+ *   round · small (round, smaller) · disc (flat rondelle) · ring (thin) ·
+ *   tube · oval (long along the handle) · cube
+ */
+export type BeadShape = "round" | "small" | "disc" | "ring" | "tube" | "oval" | "cube";
+
+export type BeadLook = {
+  shape: BeadShape;
+  /** Main color. A "mix" set lists several and each bead on the handle takes the next one. */
+  colors: string[];
+  /** Second color for the pattern. */
+  accent?: string;
+  /** Plain when left out. */
+  pattern?: "swirl" | "speckle" | "stripe" | "ribbed" | "metal" | "mix";
+};
+
+/** A bead from "The Bead library" pages of the 2026 catalogue. */
+export type Bead = {
+  /** Unique key. Usually the code; the catalogue prints BC-2271 twice, so the second is "2271-b". */
+  id: string;
+  /** Code as printed in the catalogue, e.g. "BC-2461". */
+  code: string;
+  image: ImageAsset;
+  look: BeadLook;
 };
 
 export type NavItem = { label: string; href: string };

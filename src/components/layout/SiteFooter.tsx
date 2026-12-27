@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { mainNav, site, whatsappUrl } from "@/data/site";
+import { mainNav, site } from "@/data/site";
 import { SocialIcon } from "./SocialIcon";
 
 const linkClass = "underline-offset-4 hover:underline";
-const pillClass = "inline-flex items-center gap-2 rounded-full border border-ink px-4 py-2 transition-colors hover:bg-ink hover:text-paper";
+const pillClass = "inline-flex items-center gap-2 border border-ink px-4 py-2 transition-colors hover:bg-ink hover:text-paper";
 
 export function SiteFooter() {
   return (
@@ -54,7 +54,7 @@ export function SiteFooter() {
                 ) : (
                   <li key={s.platform}>
                     <span
-                      className="inline-flex items-center gap-2 rounded-full border border-dashed border-ink/50 px-4 py-2"
+                      className="inline-flex items-center gap-2 border border-dashed border-ink/50 px-4 py-2"
                       title="Placeholder: add the profile URL in src/data/site.ts"
                     >
                       <SocialIcon platform={s.platform} />

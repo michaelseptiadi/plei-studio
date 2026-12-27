@@ -1,6 +1,6 @@
 import { cn } from "@/lib/brand";
 
-/** Small ↗ arrow for pill links. Nudges up and right when its `group` parent is hovered. */
+/** Small ↗ arrow for text links. Nudges up and right when its `group` parent is hovered. */
 export function ArrowUpRight({ className }: { className?: string }) {
   return (
     <svg
@@ -21,6 +21,6 @@ export function ArrowUpRight({ className }: { className?: string }) {
   );
 }
 
-/** Small rounded pill link style (like "See all ↗"). Add `group` so the arrow moves on hover. */
-export const pillLink =
-  "group inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-paper px-4 py-2 text-[0.8rem] font-bold leading-none transition-colors duration-200 hover:bg-butter";
+/** Small underlined text link with an arrow (like "See all 7 ↗"). Add `group` so the arrow moves on hover. */
+export const textLink =
+  "group inline-flex items-center gap-1.5 text-[0.85rem] font-bold leading-none underline decoration-ink/40 decoration-1 underline-offset-[5px] transition-colors duration-200 hover:decoration-ink";

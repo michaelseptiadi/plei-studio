@@ -38,7 +38,7 @@ export function ScrollButtons({ targetId, className }: { targetId: string; class
   };
 
   const btn =
-    "grid h-11 w-11 place-items-center rounded-full border-[1.5px] border-ink bg-paper transition-[translate,box-shadow,opacity] duration-300 ease-[var(--ease-bouncy)] enabled:hover:-translate-y-0.5 enabled:hover:shadow-[2px_2px_0_0_var(--color-ink)] disabled:opacity-30";
+    "grid h-10 w-10 place-items-center border border-ink bg-paper transition-[background-color,color,opacity] duration-200 enabled:hover:bg-ink enabled:hover:text-paper disabled:opacity-30";
 
   return (
     <div className={cn("flex gap-2", className)}>

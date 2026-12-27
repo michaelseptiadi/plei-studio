@@ -3,14 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/media/Photo";
 import { ProductCard } from "@/components/product/ProductCard";
-import { ProductDetails } from "@/components/product/ProductDetails";
-import { ProductGallery } from "@/components/product/ProductGallery";
+import { BeadPreview } from "@/components/sections/BeadPreview";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { photos } from "@/data/photos";
 import { getProduct, getRelatedProducts, products } from "@/data/products";
 import { whatsappLink } from "@/data/site";
-import type { ImageAsset } from "@/lib/types";
 
 /**
  * Every product in src/data/products.ts is prerendered at build time.
@@ -28,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/collection/[slug]
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: "Piece not found" };
-  const description = `${product.name}: a ${product.type.toLowerCase()} with a handle of ${product.beads}. ${product.tagline}`;
+  const description = `${product.name} by Plei Studio. ${product.line}`;
   return {
     title: product.name,
     description,
@@ -37,12 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/collection/[slug]
   };
 }
 
-/** Shown beside the lifestyle photo when a piece has only one. */
-const BEAD_TRAY_DETAIL: ImageAsset = {
-  src: photos.kits,
-  alt: "A tray of amber, honey, orange and jade-green beads",
-  label: "Fresh off the bead tray",
-};
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default async function ProductPage({ params }: PageProps<"/collection/[slug]">) {
   const { slug } = await params;
@@ -50,17 +41,15 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
   if (!product) notFound();
 
   const related = getRelatedProducts(product.slug, 3);
-  const [, , inUse, styled = BEAD_TRAY_DETAIL] = product.images;
 
   return (
     <article>
-      {/* breadcrumb */}
-      <div className="shell pt-8">
+      <div className="shell pt-8 lg:pt-10">
         <nav aria-label="Breadcrumb">
-          <ol className="eyebrow flex flex-wrap items-center gap-2 text-[0.7rem]">
+          <ol className="eyebrow flex flex-wrap items-center gap-2 text-[0.7rem] font-normal">
             <li>
               <Link href="/collection" className="underline-offset-4 hover:underline">
-                Collection
+                The cutlery collection
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -69,99 +58,59 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
         </nav>
       </div>
 
-      {/* ── Gallery + introduction ── */}
-      <section aria-labelledby="product-title" className="shell grid gap-12 pb-24 pt-8 lg:grid-cols-12 lg:gap-14">
-        <div className="enter lg:col-span-7">
-          <ProductGallery
-            productName={product.name}
-            labels={product.images.map((img, i) => img.label ?? `Image ${i + 1}`)}
-            slides={product.images.map((img, i) => (
-              <Photo key={i} image={img} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full" priority={i === 0} />
-            ))}
-            thumbs={product.images.map((img, i) => (
-              <Photo key={i} image={{ ...img, alt: "" }} sizes="96px" className="h-full w-full" />
-            ))}
-          />
+      {/* ── Photo + introduction ── */}
+      <section aria-labelledby="product-title" className="section shell grid items-center gap-x-16 gap-y-10 pt-8 lg:grid-cols-12">
+        <div className="enter lg:col-span-6">
+          <Photo image={product.image} sizes="(min-width: 1024px) 46vw, 100vw" className="aspect-square" priority />
         </div>
 
-        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <div className="enter flex flex-wrap items-center gap-3" style={{ "--d": "80ms" } as React.CSSProperties}>
-            <span className="eyebrow rounded-full border-[1.5px] border-ink px-3 py-1 text-[0.7rem]">
-              No. {product.index} · {product.type}
-            </span>
-          </div>
-
-          <h1 id="product-title" className="enter mt-5 font-display text-[2.8rem] leading-[1.2] sm:text-[3.8rem]" style={{ "--d": "140ms" } as React.CSSProperties}>
+        <div className="lg:col-span-5 lg:col-start-8">
+          <h1 id="product-title" className="enter font-display text-[2.8rem] leading-[1.25] sm:text-[3.8rem]" style={d(80)}>
             {product.name}
           </h1>
-          <p className="enter mt-4 font-heading text-[1.4rem] leading-[1.4]" style={{ "--d": "200ms" } as React.CSSProperties}>
-            {product.tagline}
+          <p className="enter mt-5 text-[1.05rem] leading-relaxed" style={d(140)}>
+            {product.line}
+          </p>
+          <p className="enter mt-2 text-[1.05rem] leading-relaxed" style={d(180)}>
+            Pick your beads from the{" "}
+            <Link href="/beads" className="underline decoration-ink/40 underline-offset-4 hover:decoration-ink">
+              bead library
+            </Link>
+            .
           </p>
 
-          <div className="enter mt-8" style={{ "--d": "260ms" } as React.CSSProperties}>
-            <p className="text-[1.05rem] leading-relaxed">
-              {product.description ??
-                `A ${product.type.toLowerCase()} with a handle of ${product.beads}.`}
-            </p>
-          </div>
-
-          {/* Shown once the piece has a personality line in src/data/products.ts */}
-          {product.personality && (
-            <div className="enter frame mt-6 bg-butter p-6" style={{ "--d": "320ms" } as React.CSSProperties}>
-              <p className="eyebrow text-[0.7rem]">if this piece were a person…</p>
-              <p className="mt-3 font-heading text-[1.25rem] leading-[1.5]">{product.personality}</p>
-            </div>
-          )}
-
-          <div className="enter mt-9" style={{ "--d": "380ms" } as React.CSSProperties}>
-            <ButtonLink href={whatsappLink(`Hi Plei Studio! I'm curious about ${product.name}.`)} external>
+          <div className="enter mt-9 flex flex-wrap items-center gap-4" style={d(240)}>
+            <ButtonLink href={whatsappLink(`Hi Plei Studio! I'd love to ask about the ${product.name}.`)} external>
               Ask about this piece
             </ButtonLink>
-            <p className="mt-3 text-sm">Opens a chat with us on WhatsApp.</p>
+            <ButtonLink href={`/beads?piece=${product.slug}`} variant="secondary" arrow={false}>
+              Try beads on it
+            </ButtonLink>
           </div>
+          <p className="enter mt-4 text-sm text-ink/70" style={d(240)}>
+            Opens a chat with us on WhatsApp.
+          </p>
         </div>
       </section>
 
-      {/* ── Details ── */}
-      <ProductDetails details={product.details} />
+      <BeadPreview title="Pick your beads" />
 
-      {/* ── In use ── */}
-      <section aria-labelledby="in-use-title" className="section">
-        <div className="shell grid items-end gap-x-6 gap-y-12 lg:grid-cols-12">
-          <div className="self-center lg:order-last lg:col-span-4 lg:col-start-9">
-            <SectionHeading id="in-use-title" title="Made for crumbs & chatter." size="md" />
-          </div>
-          <div className="grid grid-cols-5 items-end gap-4 lg:col-span-7" data-reveal suppressHydrationWarning>
-            {inUse && (
-              <figure className="col-span-3 -rotate-1">
-                <Photo image={inUse} sizes="(min-width: 1024px) 34vw, 60vw" className="frame aspect-[4/5]" />
-                <figcaption className="mt-2 font-hand text-[1.15rem] leading-[1.6]">in its happy place</figcaption>
-              </figure>
-            )}
-            <figure className="col-span-2 rotate-2">
-              <Photo image={styled} sizes="(min-width: 1024px) 22vw, 40vw" className="frame aspect-[3/4]" />
-              {styled.label && <figcaption className="mt-2 font-hand text-[1.15rem] leading-[1.6]">{styled.label.toLowerCase()}</figcaption>}
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Related ── */}
+      {/* ── More pieces ── */}
       <section aria-labelledby="related-title" className="section">
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading id="related-title" title="You might also like" size="md" />
-            <ButtonLink href="/collection" variant="secondary">
-              All pieces
+            <h2 id="related-title" className="font-heading text-[2.1rem] leading-[1.3] sm:text-[2.8rem]" data-reveal suppressHydrationWarning>
+              More from the collection
+            </h2>
+            <ButtonLink href="/collection" variant="text">
+              All {products.length} pieces
             </ButtonLink>
           </div>
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-8">
+          <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 lg:mt-11 lg:grid-cols-3 lg:gap-x-12">
             {related.map((p, i) => (
-              <li key={p.slug}>
-                <ProductCard product={p} index={i} sizes="(min-width: 1024px) 30vw, 50vw" />
-              </li>
+              <ProductCard key={p.slug} product={p} index={i} sizes="(min-width: 1024px) 28vw, 50vw" className={i === 2 ? "hidden lg:block" : undefined} />
             ))}
-          </ul>
+          </div>
         </div>
       </section>
     </article>

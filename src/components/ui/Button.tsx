@@ -3,16 +3,17 @@ import { cn } from "@/lib/brand";
 
 type Variant = "primary" | "secondary" | "turquoise" | "text";
 
+/** Flat rectangles, like the logo tag on the catalogue pages: no rounded corners, lifts or shadows. */
 const base =
-  "group/btn inline-flex items-center justify-center gap-2.5 font-body text-[0.95rem] font-bold tracking-wide transition-[translate,box-shadow,background-color,color] duration-300 ease-[var(--ease-bouncy)]";
+  "group/btn inline-flex items-center justify-center gap-2.5 font-body text-[0.92rem] font-bold tracking-wide transition-colors duration-200";
 
-const lift = "hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-0 active:shadow-none";
+const box = "border border-ink px-6 py-3.5";
 
 const variants: Record<Variant, string> = {
-  primary: `rounded-full border-[1.5px] border-ink bg-ink px-6 py-3.5 text-paper hover:shadow-[4px_4px_0_0_var(--color-turquoise)] ${lift}`,
-  turquoise: `rounded-full border-[1.5px] border-ink bg-turquoise px-6 py-3.5 text-ink hover:shadow-[var(--shadow-pop)] ${lift}`,
-  secondary: `rounded-full border-[1.5px] border-ink bg-paper px-6 py-3.5 text-ink hover:bg-butter hover:shadow-[var(--shadow-pop)] ${lift}`,
-  text: "py-1 text-ink underline decoration-1 underline-offset-[6px] hover:decoration-turquoise hover:decoration-[3px]",
+  primary: `${box} bg-ink text-paper hover:bg-turquoise hover:text-ink`,
+  turquoise: `${box} bg-turquoise text-ink hover:bg-ink hover:text-paper`,
+  secondary: `${box} bg-transparent text-ink hover:bg-ink hover:text-paper`,
+  text: "py-1 text-ink underline decoration-1 underline-offset-[6px] hover:decoration-[2px]",
 };
 
 function Arrow() {
@@ -51,7 +52,7 @@ export function ButtonLink({ href, children, variant = "primary", arrow = true, 
   if (!href) {
     return (
       <span className="inline-flex flex-col items-start gap-2">
-        <span className={cn(cls, "pointer-events-none cursor-not-allowed opacity-50 shadow-none")} aria-disabled="true">
+        <span className={cn(cls, "pointer-events-none cursor-not-allowed opacity-50")} aria-disabled="true">
           {children}
         </span>
         <span className="pill">{placeholderNote ?? "link to be added"}</span>

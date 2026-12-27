@@ -26,7 +26,7 @@ export function Fillable({
 /** Block-level placeholder for missing copy (stories, descriptions). */
 export function PlaceholderCopy({ children, label = "placeholder", className }: { children: React.ReactNode; label?: string; className?: string }) {
   return (
-    <div className={cn("rounded-2xl border border-dashed border-ink/40 px-5 py-4 text-[0.98rem]", className)}>
+    <div className={cn("border border-dashed border-ink/40 px-5 py-4 text-[0.98rem]", className)}>
       <p className="mb-3">
         <span className="pill">{label}</span>
       </p>

@@ -15,11 +15,11 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         <button
           type="button"
           onClick={reset}
-          className="rounded-full border border-ink bg-ink px-6 py-3.5 font-bold text-paper transition-colors hover:bg-paper hover:text-ink"
+          className="border border-ink bg-ink px-6 py-3.5 font-bold text-paper transition-colors hover:bg-turquoise hover:text-ink"
         >
           Try again
         </button>
-        <Link href="/" className="rounded-full border border-ink px-6 py-3.5 font-bold transition-colors hover:bg-ink hover:text-paper">
+        <Link href="/" className="border border-ink px-6 py-3.5 font-bold transition-colors hover:bg-ink hover:text-paper">
           Back home
         </Link>
       </div>

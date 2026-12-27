@@ -2,10 +2,22 @@
  * All Plei Studio photography, imported statically so next/image knows each
  * photo's size and can show a blurred preview while it loads.
  *
- * Files live in src/assets/photos/. The four originals are full frames; the
- * rest are crops of them, one per layout slot or product.
+ * Files live in src/assets/photos/:
+ *   - catalogue/  the cover and cutlery shots from PLEI STUDIO_CATALOGUE 2026.pdf
+ *   - beads/      the bead library shots from the same catalogue (see src/data/beads.ts)
+ *   - the rest    the four original photo shoots and crops of them
  * To add a photo: drop the file in src/assets/photos/ and import it here.
  */
+
+// Catalogue 2026
+import catalogueCover from "@/assets/photos/catalogue/cover.jpg";
+import beerOpener from "@/assets/photos/catalogue/beer-opener.jpg";
+import butterKnifeA from "@/assets/photos/catalogue/butter-knife-a.jpg";
+import butterKnifeB from "@/assets/photos/catalogue/butter-knife-b.jpg";
+import regularFork from "@/assets/photos/catalogue/regular-fork.jpg";
+import regularSpoon from "@/assets/photos/catalogue/regular-spoon.jpg";
+import sugarSpoon from "@/assets/photos/catalogue/sugar-spoon.jpg";
+import teaSpoon from "@/assets/photos/catalogue/tea-spoon.jpg";
 
 // Full frames
 import beadTray from "@/assets/photos/bead-tray.jpg";
@@ -17,30 +29,22 @@ import tableSet from "@/assets/photos/table-set.jpg";
 import allTheColors from "@/assets/photos/all-the-colors.jpg";
 import collectionHandles from "@/assets/photos/collection-handles.jpg";
 import collectionHero from "@/assets/photos/collection-hero.jpg";
-import colors from "@/assets/photos/colors.jpg";
 import contact from "@/assets/photos/contact.jpg";
-import homeHero from "@/assets/photos/home-hero.jpg";
-import homeHeroDetail from "@/assets/photos/home-hero-detail.jpg";
 import introTray from "@/assets/photos/intro-tray.jpg";
-import kits from "@/assets/photos/kits.jpg";
 import storyBeads from "@/assets/photos/story-beads.jpg";
 import storyMess from "@/assets/photos/story-mess.jpg";
 
-// Products
-import spoon01Main from "@/assets/photos/products/spoon-no-01-main.jpg";
-import spoon01Closeup from "@/assets/photos/products/spoon-no-01-closeup.jpg";
-import spoon02Main from "@/assets/photos/products/spoon-no-02-main.jpg";
-import spoon02Closeup from "@/assets/photos/products/spoon-no-02-closeup.jpg";
-import fork03Main from "@/assets/photos/products/fork-no-03-main.jpg";
-import fork03Closeup from "@/assets/photos/products/fork-no-03-closeup.jpg";
-import knife04Main from "@/assets/photos/products/knife-no-04-main.jpg";
-import knife04Closeup from "@/assets/photos/products/knife-no-04-closeup.jpg";
-import spoon05Main from "@/assets/photos/products/spoon-no-05-main.jpg";
-import spoon05Closeup from "@/assets/photos/products/spoon-no-05-closeup.jpg";
-import spoon06Main from "@/assets/photos/products/spoon-no-06-main.jpg";
-import spoon06Closeup from "@/assets/photos/products/spoon-no-06-closeup.jpg";
-
 export const photos = {
+  catalogue: {
+    cover: catalogueCover,
+    regularFork,
+    regularSpoon,
+    butterKnifeA,
+    butterKnifeB,
+    teaSpoon,
+    sugarSpoon,
+    beerOpener,
+  },
   beadTray,
   bowlDuo,
   cushionDuo,
@@ -48,26 +52,8 @@ export const photos = {
   allTheColors,
   collectionHandles,
   collectionHero,
-  colors,
   contact,
-  homeHero,
-  homeHeroDetail,
   introTray,
-  kits,
   storyBeads,
   storyMess,
-  products: {
-    spoon01Main,
-    spoon01Closeup,
-    spoon02Main,
-    spoon02Closeup,
-    fork03Main,
-    fork03Closeup,
-    knife04Main,
-    knife04Closeup,
-    spoon05Main,
-    spoon05Closeup,
-    spoon06Main,
-    spoon06Closeup,
-  },
 };

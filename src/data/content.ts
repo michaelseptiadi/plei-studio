@@ -1,9 +1,10 @@
-import type { BrandColor, ImageAsset } from "@/lib/types";
+import type { ImageAsset } from "@/lib/types";
 import { photos } from "./photos";
 
 /**
  * Editorial content & imagery for the brand pages.
- * Copy marked "from guideline" is quoted from the Plei Studio Brand Guideline v1.0.
+ * Copy marked "from guideline" is quoted from the Plei Studio Brand Guideline v1.0,
+ * copy marked "from catalogue" from PLEI STUDIO_CATALOGUE 2026.
  * Photography lives in src/data/photos.ts.
  */
 
@@ -14,95 +15,59 @@ export const brandPerson =
 /** From guideline — "Brand identity in a words". */
 export const identityWords = ["playful", "nostalgic", "expressive"];
 
-/** From guideline — moodboard keywords. */
-export const moodWords = [
-  "scrapbook nostalgia",
-  "playful whimsy",
-  "eclectic editorial",
-  "personal sentimentality",
-  "cozy",
-  "creative expression",
-];
+/** From catalogue — the note on every bead library page. */
+export const beadNote =
+  "Stones and patterned beads have individual variations. Each piece is unique, and the actual bead may differ slightly from the photos.";
 
-export type Pillar = {
-  title: string;
-  body: string;
-  color: BrandColor;
-};
+export type Pillar = { title: string; body: string };
 
 /** Brand philosophy, written from the guideline's personality & moodboard. */
 export const pillars: Pillar[] = [
-  {
-    title: "Playful expression",
-    body: "Mix and match pieces at your table.",
-    color: "turquoise",
-  },
-  {
-    title: "Nostalgia",
-    body: "A nod to grandma's good cutlery.",
-    color: "butter",
-  },
-  {
-    title: "Personal sentimentality",
-    body: "The spoon you always reach for.",
-    color: "blush",
-  },
-  {
-    title: "Imperfect beauty",
-    body: "No two handles are quite the same.",
-    color: "sage",
-  },
+  { title: "Playful expression", body: "Mix and match pieces at your table." },
+  { title: "Nostalgia", body: "A nod to grandma's good cutlery." },
+  { title: "Personal sentimentality", body: "The spoon you always reach for." },
+  { title: "Imperfect beauty", body: "No two handles are quite the same." },
 ];
 
 export type Offering = {
   title: string;
   body: string;
-  /** Typed into WhatsApp when the card is tapped */
+  /** Typed into WhatsApp when the tile is tapped */
   message: string;
-  color: BrandColor;
   image: ImageAsset;
 };
 
-/** "More ways to play" on the homepage: everything Plei does besides the cutlery. */
+/** "More ways to plei" on the homepage: everything Plei does besides the cutlery. */
 export const offerings: Offering[] = [
   {
     title: "DIY bead kits",
     body: "Bead your own cutlery at home.",
     message: "Hi Plei Studio! I'd love to know more about the DIY bead kits.",
-    color: "butter",
     image: { src: photos.allTheColors, alt: "A tray compartment full of amber, honey and jade-green beads next to a spoon" },
   },
   {
     title: "Workshops",
     body: "Come bead your own cutlery with us.",
     message: "Hi Plei Studio! I'd love to join a workshop.",
-    color: "turquoise",
-    image: {
-      src: photos.beadTray,
-      alt: "Two beaded spoons lying in a tray of sorted beads in blue floral, pink, mint and amber",
-    },
+    image: { src: photos.beadTray, alt: "Two beaded spoons lying in a tray of sorted beads in blue floral, pink, mint and amber" },
   },
   {
     title: "Custom & gifts",
     body: "A set made just for someone special.",
     message: "Hi Plei Studio! I'd like to ask about a custom or gift order.",
-    color: "blush",
-    image: {
-      src: photos.cushionDuo,
-      alt: "Two beaded spoons on a cream quilted cushion surrounded by loose beads",
-      focus: "50% 45%",
-    },
+    image: { src: photos.cushionDuo, alt: "Two beaded spoons on a cream quilted cushion surrounded by loose beads", focus: "50% 45%" },
   },
   {
     title: "Pop-ups & events",
     body: "Find us at pop-ups and markets.",
     message: "Hi Plei Studio! Where's your next pop-up?",
-    color: "sage",
     image: { src: photos.collectionHandles, alt: "Four colorful beaded cutlery handles side by side on a white table" },
   },
 ];
 
-export type SocialTile = { label: string; image: ImageAsset };
+/** From guideline — the clubhouse line in "Brand identity in a words". */
+export const brandIdentity =
+  "Plei Studio is a playful, nostalgia-inspired creative clubhouse that brings people together through hands-on experiences, self-expression and the joy of making imperfectly beautiful things.";
 
 /** Table rules — playful house rules for the Our Story page. */
 export const tableRules = [
@@ -113,45 +78,22 @@ export const tableRules = [
 ];
 
 export const inquiryTopics = [
-  {
-    title: "Questions about a piece",
-    body: "Ask us anything about the cutlery.",
-    color: "turquoise" as BrandColor,
-  },
-  {
-    title: "Collaborations",
-    body: "Brands, cafés and fellow makers.",
-    color: "butter" as BrandColor,
-  },
-  {
-    title: "Gatherings & experiences",
-    body: "Hands-on moments to make together.",
-    color: "blush" as BrandColor,
-  },
-  {
-    title: "Press & just saying hi",
-    body: "Our DMs are a friendly place.",
-    color: "sage" as BrandColor,
-  },
+  { title: "Questions about a piece", body: "Ask us anything about the cutlery." },
+  { title: "Collaborations", body: "Brands, cafés and fellow makers." },
+  { title: "Gatherings & experiences", body: "Hands-on moments to make together." },
+  { title: "Press & just saying hi", body: "Our DMs are a friendly place." },
 ];
 
 /** Key editorial images used across the pages. */
 export const heroImages = {
-  homeMain: {
-    src: photos.homeHero,
-    alt: "Two beaded spoons, one in pinks and creams and one with a speckled bead and mint green, resting in a small grey bowl",
+  cover: {
+    src: photos.catalogue.cover,
+    alt: "Two spoons with beaded handles on a steel tray, resting on a Plei Studio card that reads: Growing up doesn't mean outgrowing play",
+    focus: "50% 58%",
   },
-  homeDetail: {
-    src: photos.homeHeroDetail,
-    alt: "Close-up of two beaded spoon handles on a bead tray: one with blue floral and pink beads, one with amber, mint and speckled beads",
-  },
-  introA: {
+  intro: {
     src: photos.introTray,
     alt: "A tray of beads sorted by color with two finished beaded spoons resting in it",
-  },
-  collection: {
-    src: photos.collectionHero,
-    alt: "The Plei Studio pieces lined up: a spoon, fork, smaller spoon and knife with colorful beaded handles",
   },
   handles: {
     src: photos.collectionHandles,

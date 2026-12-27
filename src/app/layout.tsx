@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import "@/styles/globals.css";
-import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { RevealObserver } from "@/components/motion/RevealObserver";
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  keywords: ["Plei Studio", "cutlery", "beaded cutlery", "playful tableware", "creative studio", "nostalgic", "handmade gifts"],
+  keywords: ["Plei Studio", "cutlery", "beaded cutlery", "bead library", "beaded handles", "playful tableware", "creative studio"],
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <AnnouncementBar />
         <SiteHeader />
         <main id="main" className="flex-1 overflow-x-clip">
           {children}

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { CircleSticker } from "@/components/brand/Sticker";
 import { Photo } from "@/components/media/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { PlaceholderCopy } from "@/components/ui/Fillable";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brandPerson, heroImages, pillars, tableRules } from "@/data/content";
-import { BG_CLASS, cn } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -18,50 +16,50 @@ export const metadata: Metadata = {
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 const heroPhotos = [
-  { image: heroImages.storyB, caption: "bead by bead", tilt: "-rotate-2 mt-8" },
-  { image: heroImages.storyA, caption: "set the table", tilt: "rotate-1" },
-  { image: heroImages.storyC, caption: "happy little mess", tilt: "rotate-2 mt-12" },
+  { image: heroImages.storyB, caption: "bead by bead" },
+  { image: heroImages.storyA, caption: "set the table" },
+  { image: heroImages.storyC, caption: "happy little mess" },
 ];
 
 export default function OurStoryPage() {
   return (
     <>
       {/* ── Story hero ── */}
-      <section aria-labelledby="story-title" className="pb-20 pt-12 lg:pb-28 lg:pt-20">
-        <div className="shell text-center">
-          <h1 id="story-title" className="enter mx-auto max-w-5xl font-display text-[2.8rem] leading-[1.2] sm:text-[4.2rem] lg:text-[5rem]" style={d(80)}>
-            Hello, we&apos;re <span className="highlight">Plei.</span>
+      <section aria-labelledby="story-title" className="section pt-10 sm:pt-14 lg:pt-16">
+        <div className="shell">
+          <h1 id="story-title" className="enter font-display text-[clamp(2.6rem,6.2vw,5rem)] leading-[1.25]" style={d(0)}>
+            Hello, we&apos;re Plei.
           </h1>
-          <p className="enter mx-auto mt-8 max-w-xl text-lg leading-relaxed" style={d(160)}>
+          <p className="enter mt-5 max-w-xl text-[1rem] leading-relaxed sm:text-[1.1rem]" style={d(80)}>
             A playful creative clubhouse, now making beaded cutlery for everyday tables.
           </p>
-        </div>
 
-        <ul className="shell enter mt-14 grid grid-cols-3 gap-3 sm:gap-5" style={d(240)}>
-          {heroPhotos.map((p, i) => (
-            <li key={p.caption} className={p.tilt}>
-              <figure>
-                <Photo image={p.image} sizes="(min-width: 1280px) 400px, 33vw" className="frame aspect-[4/5]" priority={i === 1} />
-                <figcaption className="mt-2 font-hand text-[0.9rem] leading-[1.6] sm:text-[1.25rem]">{p.caption}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+          <ul className="enter mt-12 grid grid-cols-3 gap-3 sm:gap-8 lg:mt-16 lg:gap-12" style={d(160)}>
+            {heroPhotos.map((p, i) => (
+              <li key={p.caption}>
+                <figure>
+                  <Photo image={p.image} sizes="(min-width: 1280px) 380px, 32vw" className="aspect-square" priority={i === 1} />
+                  <figcaption className="caption text-[0.78rem] sm:text-[1rem]">{p.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* ── The beginning ── */}
-      <section aria-labelledby="beginning-title" className="bg-oat py-20 lg:py-28">
-        <div className="shell grid items-start gap-x-14 gap-y-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeading id="beginning-title" title="The beginning" size="md" />
-          </div>
-
-          <div className="space-y-8 lg:col-span-7 lg:col-start-6" data-reveal suppressHydrationWarning>
-            <p className="font-heading text-[1.5rem] leading-[1.45] sm:text-[1.75rem]">
-              Hands-on experiences, self-expression and the joy of making imperfectly beautiful things.
-            </p>
-            <PlaceholderCopy label="origin story to come">Our origin story will go here.</PlaceholderCopy>
-            <p className="font-hand text-[1.3rem] leading-[1.6]">with love, the Plei Studio team</p>
+      <section aria-labelledby="beginning-title" className="section">
+        <div className="shell">
+          <div className="grid items-start gap-x-14 gap-y-8 border-t border-ink/15 pt-16 sm:pt-20 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHeading id="beginning-title" title="The beginning" size="md" />
+            </div>
+            <div className="space-y-8 lg:col-span-7 lg:col-start-6" data-reveal suppressHydrationWarning>
+              <p className="font-heading text-[1.45rem] leading-[1.5] sm:text-[1.7rem]">
+                Hands-on experiences, self-expression and the joy of making imperfectly beautiful things.
+              </p>
+              <PlaceholderCopy label="origin story to come">Our origin story will go here.</PlaceholderCopy>
+            </div>
           </div>
         </div>
       </section>
@@ -69,25 +67,21 @@ export default function OurStoryPage() {
       {/* ── Philosophy ── */}
       <section aria-labelledby="philosophy-title" className="section">
         <div className="shell">
-          <SectionHeading
-            id="philosophy-title"
-            title="Four little beliefs"
-          />
-          <ol className="mt-14 border-t border-ink/15">
+          <SectionHeading id="philosophy-title" title="Four little beliefs" />
+          <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-x-10">
             {pillars.map((p, i) => (
               <li
                 key={p.title}
-                className="grid gap-x-8 gap-y-3 border-b border-ink/15 py-8 sm:grid-cols-[5rem_1fr] lg:grid-cols-[5rem_1fr_1fr] lg:items-baseline"
+                className="border-t border-ink/15 py-8"
                 data-reveal
                 suppressHydrationWarning
+                style={d(i * 70)}
               >
-                <span className={cn("grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-ink font-display text-[1.35rem]", BG_CLASS[p.color])} aria-hidden="true">
+                <span className="font-display text-[1.6rem] leading-none" aria-hidden="true">
                   0{i + 1}
                 </span>
-                <div>
-                  <h3 className="font-heading text-[1.6rem] leading-[1.35] sm:text-[1.8rem]">{p.title}</h3>
-                </div>
-                <p className="max-w-xl sm:col-start-2 lg:col-start-3">{p.body}</p>
+                <h3 className="mt-5 font-heading text-[1.35rem] leading-[1.4]">{p.title}</h3>
+                <p className="mt-2 text-[0.95rem]">{p.body}</p>
               </li>
             ))}
           </ol>
@@ -96,61 +90,40 @@ export default function OurStoryPage() {
 
       {/* ── The Plei personality ── */}
       <section aria-labelledby="personality-title" className="bg-turquoise py-20 lg:py-28">
-        <div className="shell">
-          <SectionHeading id="personality-title" title="If Plei Studio were a person…" />
+        <div className="shell grid items-start gap-x-16 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-7" data-reveal suppressHydrationWarning>
+            <h2 id="personality-title" className="font-heading text-[2.1rem] leading-[1.3] sm:text-[2.8rem]">
+              If Plei Studio were a person…
+            </h2>
+            <blockquote className="mt-7 max-w-[36rem] text-[1.05rem] leading-relaxed">
+              <p>“{brandPerson}”</p>
+            </blockquote>
+          </div>
 
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* name tag */}
-            <div className="lg:col-span-7" data-reveal suppressHydrationWarning>
-              <div className="frame bg-paper">
-                <div className="bg-blush px-6 pb-4 pt-5 text-center">
-                  <p className="text-[2rem] font-bold leading-none tracking-[0.14em]">HELLO</p>
-                  <p className="eyebrow mt-2">my name is</p>
-                </div>
-                <div className="border-y-[1.5px] border-ink px-6 py-6 text-center">
-                  <p className="font-hand text-[2.9rem] leading-[1.6]">Plei</p>
-                </div>
-                <blockquote className="px-7 py-6 text-[1.05rem] leading-relaxed sm:px-9">
-                  <p>“{brandPerson}”</p>
-                </blockquote>
-              </div>
-            </div>
-
-            {/* table rules */}
-            <div className="lg:col-span-5" data-reveal suppressHydrationWarning style={d(100)}>
-              <div className="frame bg-butter p-7 sm:p-8">
-                <h3 className="font-heading text-[1.9rem] leading-none">Table rules</h3>
-                <ol className="mt-5">
-                  {tableRules.map((r, i) => (
-                    <li key={r} className="flex gap-3 border-b border-dashed border-ink/30 py-3 font-hand text-[1.1rem] leading-[1.6] last:border-b-0">
-                      <span>{i + 1}.</span>
-                      <span>{r}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
+          <div className="lg:col-span-4 lg:col-start-9" data-reveal suppressHydrationWarning style={d(100)}>
+            <h3 className="font-heading text-[1.7rem] leading-[1.3]">Table rules</h3>
+            <ol className="mt-4 border-t border-ink/25">
+              {tableRules.map((r, i) => (
+                <li key={r} className="flex gap-3 border-b border-ink/25 py-3.5">
+                  <span>{i + 1}.</span>
+                  <span>{r}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
       {/* ── Discover the collection ── */}
       <section aria-labelledby="discover-title" className="section">
-        <div className="shell grid items-center gap-x-14 gap-y-10 lg:grid-cols-12">
-          <div className="relative lg:col-span-7" data-reveal suppressHydrationWarning>
-            <Photo image={heroImages.handles} sizes="(min-width: 1024px) 55vw, 100vw" className="frame aspect-[16/10]" />
-            <div className="absolute -right-3 -top-10 w-28 sm:w-32">
-              <CircleSticker id="story-cta-sticker" text="come say hi ✿ come say hi ✿ " rotate={12} />
-            </div>
+        <div className="shell grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-6" data-reveal suppressHydrationWarning>
+            <Photo image={heroImages.handles} sizes="(min-width: 1024px) 46vw, 100vw" className="aspect-square" />
           </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <SectionHeading
-              id="discover-title"
-              title="Discover the collection"
-              size="md"
-            />
+          <div className="lg:col-span-5 lg:col-start-8">
+            <SectionHeading id="discover-title" title="Discover the collection" size="md" />
             <div className="mt-8">
-              <ButtonLink href="/collection">Explore the Collection</ButtonLink>
+              <ButtonLink href="/collection">See the collection</ButtonLink>
             </div>
           </div>
         </div>

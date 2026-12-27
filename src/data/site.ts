@@ -6,15 +6,13 @@ export const site = {
   descriptor: "Creative Experience Studio",
   tagline: "Your table, your little world.",
   description:
-    "Spoons, forks and knives with colorful beaded handles, made for everyday tables. By Plei Studio, a playful creative clubhouse.",
+    "Forks, spoons, butter knives and bottle openers with colorful beaded handles, plus a library of beads to choose from. By Plei Studio, a playful creative clubhouse.",
 
   /** Production URL, used for SEO metadata. Set NEXT_PUBLIC_SITE_URL in your environment. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   /** Update yearly (kept static so pages can be fully prerendered). */
   copyrightYear: 2026,
-
-  announcement: "meet our beaded cutlery collection",
 
   contact: {
     /** WhatsApp number as displayed. Links use the digits only (see whatsappUrl). */
@@ -30,6 +28,7 @@ export const site = {
 
 export const mainNav: NavItem[] = [
   { label: "Collection", href: "/collection" },
+  { label: "Bead Library", href: "/beads" },
   { label: "Our Story", href: "/our-story" },
   { label: "Contact", href: "/contact" },
 ];
